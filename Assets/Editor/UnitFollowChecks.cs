@@ -25,6 +25,47 @@ public static class UnitFollowChecks
         Debug.Log("[UnitFollowChecks] " + message);
     }
 
+    [MenuItem("DivineWar/Validation/Unit Follow/Edge Scroll")]
+    public static void EdgeScroll()
+    {
+        var direction = typeof(신들의전쟁).GetMethod("화면끝이동방향", BindingFlags.Static | BindingFlags.NonPublic);
+        int checks = 0;
+        void Check(Vector2 point, Rect viewport, Vector2 screen, Vector2 expected)
+        {
+            var actual = (Vector2)direction.Invoke(null, new object[] { point, viewport, screen });
+            Require(actual == expected, $"Edge scroll at {point}, viewport {viewport}, screen {screen}: expected {expected}, got {actual}.");
+            checks++;
+        }
+
+        foreach (var resolution in new[] { new Vector2(1920, 1080), new Vector2(1920, 1200), new Vector2(1600, 1200),
+            new Vector2(2560, 1080), new Vector2(5120, 1440), new Vector2(3840, 2160), new Vector2(606, 341) })
+        {
+            var viewport = new Rect(Vector2.zero, resolution);
+            var center = viewport.center;
+            Check(center, viewport, resolution, Vector2.zero);
+            Check(new Vector2(15, center.y), viewport, resolution, Vector2.left);
+            Check(new Vector2(resolution.x - 15, center.y), viewport, resolution, Vector2.right);
+            Check(new Vector2(center.x, 15), viewport, resolution, Vector2.down);
+            Check(new Vector2(center.x, resolution.y - 15), viewport, resolution, Vector2.up);
+            Check(new Vector2(resolution.x - 1, resolution.y - 1), viewport, resolution, Vector2.one);
+            Check(new Vector2(-49, center.y), viewport, resolution, Vector2.zero);
+        }
+
+        var tallScreen = new Vector2(1920, 1200);
+        var tallViewport = new Rect(0, 60, 1920, 1080);
+        Check(new Vector2(960, 61), tallViewport, tallScreen, Vector2.down);
+        Check(new Vector2(960, 1139), tallViewport, tallScreen, Vector2.up);
+        Check(new Vector2(960, 1), tallViewport, tallScreen, Vector2.down);
+        var wideScreen = new Vector2(2560, 1080);
+        var wideViewport = new Rect(320, 0, 1920, 1080);
+        Check(new Vector2(321, 540), wideViewport, wideScreen, Vector2.left);
+        Check(new Vector2(2239, 540), wideViewport, wideScreen, Vector2.right);
+        Check(new Vector2(2559, 540), wideViewport, wideScreen, Vector2.right);
+        Check(new Vector2(380, 540), wideViewport, wideScreen, Vector2.zero);
+        Check(new Vector2(3810, 1080), new Rect(0, 0, 3840, 2160), new Vector2(3840, 2160), Vector2.right);
+        Report($"PASS: {checks} edge-scroll checks across window sizes, high DPI, and inset viewports.");
+    }
+
     [MenuItem("DivineWar/Validation/Unit Follow/Open Main")]
     public static void OpenMain()
     {

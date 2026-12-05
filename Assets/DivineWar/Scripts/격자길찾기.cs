@@ -93,14 +93,15 @@ public sealed class 격자길찾기
 
     internal bool 건설지형가능(Vector2 위치) => 정적통행가능(위치) && 지형?.건설가능(위치) != false;
 
-    internal bool 건설자원간격가능(Vector2 위치, 자원지점[] 자원들)
+    internal bool 건설자원간격가능(Vector2 위치, 자원지점[] 자원들, int[] 잔량)
     {
         var 칸 = 바닥.WorldToCell(위치);
         if (지형?.채집물인접칸(칸) == true) return false;
 
-        foreach (var 지점 in 자원들)
+        for (int i = 0; i < 자원들.Length; i++)
         {
-            if (지점.숲나무) continue;
+            var 지점 = 자원들[i];
+            if (지점.숲나무 || 잔량[i] < 0) continue;
             var 차이 = 바닥.WorldToCell(지점.위치) - 칸;
             if (Mathf.Abs(차이.x) <= 1 && Mathf.Abs(차이.y) <= 1) return false;
         }
@@ -161,6 +162,24 @@ public sealed class 격자길찾기
         int 칸 = 위치칸(위치);
         if (칸 < 0 || 통행[칸] == !있음) return;
         통행[칸] = !있음;
+        지도버전++;
+    }
+
+    internal void 채집원제거(Vector2 위치, bool 숲나무)
+    {
+        if (숲나무) { 숲나무반영(위치, false); return; }
+        if (지형 == null) return;
+        지형.채집원제거(위치);
+        var 기준 = 바닥.WorldToCell(위치);
+        for (int y = -3; y <= 3; y++)
+        for (int x = -3; x <= 3; x++)
+        {
+            var 칸 = 기준 + new Vector3Int(x, y, 0);
+            int 번호 = 칸번호(칸);
+            if (번호 < 0) continue;
+            채집물중심차단[번호] = 지형.채집물에막힘(중심[번호]);
+            채집물인접[번호] = 지형.채집물인접칸(칸);
+        }
         지도버전++;
     }
 
@@ -244,11 +263,43 @@ public sealed class 격자길찾기
         }
     }
 
-    public void 구하기(Vector2 시작위치, Vector2 목표위치, List<Vector2> 결과)
+    internal float 보행시간(Vector2 시작, Vector2 끝, float 속도, List<Vector2> 경로, Vector2? 열린울타리 = null)
+    {
+        구하기(시작, 끝, 경로, 열린울타리);
+        if (위치칸(경로.Count > 0 ? 경로[^1] : 시작) != 위치칸(끝)) return float.PositiveInfinity;
+        float 시간 = 0;
+        var 이전 = 시작;
+        foreach (var 점 in 경로)
+        {
+            시간 += 구간(이전, 점);
+            이전 = 점;
+        }
+        return 시간 + 구간(이전, 끝);
+
+        float 구간(Vector2 a, Vector2 b) => Vector2.Distance(a, b) / 속도
+            * (.5f / 이동속도배율(a) + .5f / 이동속도배율(b));
+    }
+
+    internal bool 직선통행(Vector2 시작, Vector2 끝)
+    {
+        int 수 = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(시작, 끝) * 4));
+        var 이전 = 시작;
+        for (int i = 1; i <= 수; i++)
+        {
+            var 점 = Vector2.Lerp(시작, 끝, (float)i / 수);
+            if (방향이동(이전, 점) != 점) return false;
+            이전 = 점;
+        }
+        return true;
+    }
+
+    public void 구하기(Vector2 시작위치, Vector2 목표위치, List<Vector2> 결과, Vector2? 열린울타리 = null)
     {
         결과.Clear();
         int 시작 = 위치칸(시작위치), 목표 = 위치칸(목표위치);
         if (시작 < 0 || 목표 < 0 || 시작 == 목표) return;
+        int 개방칸 = 열린울타리.HasValue ? 위치칸(열린울타리.Value) : -1;
+        bool 통과(int 칸) => 통행가능(칸) || 칸 >= 0 && 칸 == 개방칸 && 통행[칸] && !채집물중심차단[칸];
         Array.Fill(거리, int.MaxValue);
         Array.Clear(닫힘, 0, 닫힘.Length);
         후보.Clear();
@@ -288,10 +339,10 @@ public sealed class 격자길찾기
             {
                 int 다음 = 칸번호(좌표 + new Vector3Int(방향.x, 방향.y, 0));
                 bool 마지막 = 정확한목표 && 다음 == 목표;
-                if ((!마지막 && !통행가능(다음)) || 닫힘[다음]) continue;
+                if ((!마지막 && !통과(다음)) || 닫힘[다음]) continue;
                 bool 대각 = 방향.x != 0 && 방향.y != 0;
-                if (대각 && (!통행가능(칸번호(좌표 + new Vector3Int(방향.x, 0, 0)))
-                    || !통행가능(칸번호(좌표 + new Vector3Int(0, 방향.y, 0))))) continue;
+                if (대각 && (!통과(칸번호(좌표 + new Vector3Int(방향.x, 0, 0)))
+                    || !통과(칸번호(좌표 + new Vector3Int(0, 방향.y, 0))))) continue;
                 if (채집물인접[지금] && 지형.채집물이동차단(지금 == 시작 ? 시작위치 : 중심[지금],
                     마지막 ? 목표위치 : 중심[다음])) continue;
                 // 칸 중심 사이의 두 절반을 각각의 지형 비용으로 계산한다.

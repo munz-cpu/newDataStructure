@@ -4,12 +4,13 @@ Shader "Divine War/Battle Fog"
     {
         [PerRendererData] _MainTex ("Fog Pattern", 2D) = "white" {}
         [NoScaleOffset] _Exploration ("Exploration", 2D) = "black" {}
+        _ShadowProgress ("Shadow Progress", Range(0, 1)) = 1
     }
 
     SubShader
     {
         Tags { "Queue" = "Transparent" "RenderType" = "Transparent" "RenderPipeline" = "UniversalPipeline" }
-        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
+        Blend One OneMinusSrcAlpha
         Cull Off
         ZWrite Off
 
@@ -28,6 +29,7 @@ Shader "Divine War/Battle Fog"
             SAMPLER(sampler_MainTex);
             TEXTURE2D(_Exploration);
             SAMPLER(sampler_Exploration);
+            half _ShadowProgress;
 
             Varyings Vert(Attributes input)
             {
@@ -41,16 +43,21 @@ Shader "Divine War/Battle Fog"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                half edge = SAMPLE_TEXTURE2D(_Exploration, sampler_LinearClamp, input.uv).a;
-                half opacity = smoothstep(0.0, 0.55, edge);
+                half4 explored = SAMPLE_TEXTURE2D(_Exploration, sampler_LinearClamp, input.uv);
+                half fogOpacity = smoothstep(0.0, 0.55, explored.a);
+                half shadow = lerp(explored.r, explored.g, smoothstep(0.0, 1.0, _ShadowProgress));
+                half shadowOpacity = 0.36 * shadow * (1.0 - fogOpacity);
+                half opacity = fogOpacity + shadowOpacity;
                 clip(opacity - 0.001);
+                if (fogOpacity <= 0.0) return half4(0, 0, 0, opacity);
 
                 float2 drift = _Time.y * float2(0.003, 0.001);
                 float2 uv = input.uv * float2(1.6, 2.2);
                 half distant = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv + drift).g;
                 half nearMist = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv * 1.7 - drift).g;
                 half density = saturate((distant + nearMist) * 0.7);
-                return half4(lerp(half3(0.085, 0.12, 0.14), half3(0.19, 0.24, 0.25), density), opacity);
+                half3 fogColor = lerp(half3(0.085, 0.12, 0.14), half3(0.19, 0.24, 0.25), density);
+                return half4(fogColor * fogOpacity, opacity);
             }
             ENDHLSL
         }

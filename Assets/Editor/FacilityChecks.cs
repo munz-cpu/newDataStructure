@@ -234,7 +234,7 @@ public static class FacilityChecks
                     currentState.SetValue(game, savedState);
                 }
             });
-            int deepMiningStart = 전장규칙.전체칸 - 12;
+            int deepMiningStart = 전장규칙.천막시작칸 - 12;
             Check("Sawmill construction, settlement, limits and demolition", () =>
                 ResourceEconomy(0, 대상종류.제재소, 0, 10, 2, 3, deepMiningStart - 2));
             int miningStart = 전장규칙.채굴시설시작칸;
@@ -246,6 +246,41 @@ public static class FacilityChecks
                 ResourceEconomy(전장규칙.철광산건설, 대상종류.철광산, 3, 4, deepMiningStart, deepMiningStart + 1, deepMiningStart + 2));
             Check("Mineral extractor construction, settlement, limits and demolition", () =>
                 ResourceEconomy(전장규칙.미네랄채굴장건설, 대상종류.미네랄채굴장, 4, 2, deepMiningStart + 3, deepMiningStart + 4, deepMiningStart + 5));
+            Check("Tents hide nearby allies after completion, reveal on approach, and cap construction at three", () => {
+                var f = new Fixture();
+                const int kind = 전장규칙.천막건설;
+                var firstPoint = f.BuildPoint(kind);
+                void Build(Vector2 point) => f.Rules.명령(0, new 전장명령 { 종류 = 명령종류.건설, 값 = kind, 위치 = point });
+                Build(firstPoint);
+                var tent = f.State.대상들[전장규칙.천막시작칸];
+                Require(tent is { 종류: 대상종류.천막, 건물: true, 완공대기: > 0 }, "Tent did not reserve its building slot");
+                var ally = f.Unit(6, 0, firstPoint + Vector2.up);
+                var observer = f.Unit(전장규칙.왕번호(1) + 6, 1, firstPoint + Vector2.up * 4);
+                var visible = typeof(전장규칙).GetMethod("전투대상보임", BindingFlags.Static | BindingFlags.NonPublic);
+                bool Visible(전장대상 target, int team = 1) => (bool)visible.Invoke(null, new object[] { f.State, null, team, target });
+                Require(Visible(ally), "An unfinished tent provided concealment");
+                f.Step(6.1f);
+                ally.위치 = firstPoint + Vector2.up;
+                observer.위치 = firstPoint + Vector2.up * 4;
+                Require(tent.완공대기 <= 0 && !Visible(ally) && Visible(ally, 0) && Visible(tent),
+                    "A finished tent must hide allies from enemies while keeping the tent and friendly units visible");
+                observer.위치 = firstPoint + Vector2.up * 3.5f;
+                Require(Visible(ally), "A nearby enemy did not reveal the sheltered ally");
+                observer.위치 = firstPoint + Vector2.up * 4;
+                Require(!Visible(ally), "The ally did not hide again when the observer left");
+                ally.위치 = firstPoint + Vector2.up * 2.1f;
+                Require(Visible(ally), "Tent hid an ally outside its radius");
+                ally.위치 = firstPoint + Vector2.up;
+                tent.체력 = 0;
+                Require(Visible(ally), "Destroyed tent continued to hide allies");
+
+                for (int i = 0; i < 3; i++) Build(f.BuildPoint(kind));
+                Require(전장규칙.건설수량(f.State, 0, kind) == 3, "Expected three tents after reusing the destroyed slot");
+                int[] balance = (int[])f.State.진영들[0].재화.Clone();
+                Build(firstPoint + Vector2.right);
+                Require(전장규칙.건설수량(f.State, 0, kind) == 3 && balance.SequenceEqual(f.State.진영들[0].재화),
+                    "A fourth tent was built or charged");
+            });
             Check("Scene references, directional art and authored menu entries", () => {
                 var game = UnityEngine.Object.FindFirstObjectByType<신들의전쟁>();
                 var slots = (SpriteRenderer[])Field(game, "시설슬롯");
@@ -277,6 +312,14 @@ public static class FacilityChecks
                     && button.transform.parent == menu.transform && button.onClick.GetPersistentEventCount() == 0
                     && button.transform.Find("건물 그림")?.GetComponent<UnityEngine.UI.Image>()?.sprite?.name == spriteNames[i]).All(valid => valid),
                     "Mining buttons are missing, miswired, or use the wrong icon");
+                var tents = (SpriteRenderer[])Field(game, "천막슬롯");
+                var tentButton = (메뉴버튼)Field(game, "천막버튼");
+                Require(tents.Length == 6 && tents.Distinct().Count() == 6 && tents.Select((slot, i) => slot != null
+                    && !slot.enabled && slot.sprite?.name == $"tent_{i / 3}" && slot.sprite.pixelsPerUnit == 48f
+                    && slot.sprite.texture.filterMode == FilterMode.Point).All(valid => valid), "Authored tent slots or imported art are incomplete");
+                Require(tentButton != null && tentButton.transform.parent == menu.transform && tentButton.onClick.GetPersistentEventCount() == 0
+                    && tentButton.transform.Find("건물 그림")?.GetComponent<UnityEngine.UI.Image>()?.sprite?.name == "tent_0",
+                    "Tent button is not wired into the construction menu");
             });
             results.Add("ALL PASSED");
         }

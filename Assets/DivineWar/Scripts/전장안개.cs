@@ -4,14 +4,17 @@ using UnityEngine;
 
 sealed class 전장안개 : IDisposable
 {
-    const int 칸밀도 = 2;
-    public const float 시야반경 = 6;
+    const int 칸밀도 = 전장시야.칸밀도;
+    public const float 시야반경 = 6f;
     const float 갱신간격 = .1f;
     const float 안개걷힘시간 = .55f;
-    static readonly Color32 미탐사 = new(15, 20, 30, 255);
+    const float 그늘전환시간 = .15f;
+    static readonly int 그늘진행속성 = Shader.PropertyToID("_ShadowProgress");
+    static readonly Color32 미탐사 = new(0, 0, 0, 255);
     static readonly Color32 지도미탐사 = new(39, 27, 20, 255);
 
     readonly Rect 전장범위;
+    readonly 전장지형 지형;
     readonly int 너비, 높이;
     readonly Color32[] 픽셀, 지도픽셀, 지형색;
     readonly bool[] 탐사한칸, 바다칸;
@@ -19,7 +22,8 @@ sealed class 전장안개 : IDisposable
     readonly Material 재질;
     readonly Sprite 구름;
     readonly SpriteRenderer 안개그림;
-    float 다음갱신;
+    float 다음갱신, 그늘변경시각 = float.NegativeInfinity;
+    bool 그늘픽셀변경;
 
     public Texture2D 탐사지도 { get; }
     public Texture2D 전장지도 { get; }
@@ -27,12 +31,13 @@ sealed class 전장안개 : IDisposable
     public 전장안개(Transform 부모, Rect 전장범위, 전장지형 지형)
     {
         this.전장범위 = 전장범위;
+        this.지형 = 지형;
         너비 = Mathf.CeilToInt(전장범위.width * 칸밀도);
         높이 = Mathf.CeilToInt(전장범위.height * 칸밀도);
         픽셀 = new Color32[너비 * 높이];
         탐사한칸 = new bool[픽셀.Length];
         Array.Fill(픽셀, 미탐사);
-        탐사지도 = new Texture2D(너비, 높이, TextureFormat.RGBA32, false)
+        탐사지도 = new Texture2D(너비, 높이, TextureFormat.RGBA32, false, true)
         {
             name = "전장 탐사 지도",
             filterMode = FilterMode.Point,
@@ -88,15 +93,16 @@ sealed class 전장안개 : IDisposable
         return x >= 0 && x < 너비 && y >= 0 && y < 높이 && 탐사한칸[y * 너비 + x];
     }
 
-    public bool 갱신(전장대상[] 대상들, int 내팀, float 현재시간, IReadOnlyList<스킬지대> 지대들 = null)
+    public bool 갱신(전장상태 상태, int 내팀, float 현재시간)
     {
         if (현재시간 < 다음갱신) return false;
         다음갱신 = 현재시간 + 갱신간격;
 
+        그늘갱신(지형.수풀뒤시야(상태, 내팀), 현재시간);
         bool 변경 = false;
-        foreach (var 대상 in 대상들)
-            if (대상 != null && 대상.팀 == 내팀 && 대상.생존 && !대상.울타리 && !대상.연습허수아비) 탐사(대상.위치, 시야반경);
-        if (지대들 != null) foreach (var 지대 in 지대들)
+        foreach (var 대상 in 상태.대상들)
+            if (전장시야.아군시야원(대상, 내팀)) 탐사(대상.위치, 시야반경);
+        foreach (var 지대 in 상태.지대들)
             if (지대.팀 == 내팀 && 지대.종류 == 지대종류.시야) 탐사(지대.위치, 지대.반경);
         void 탐사(Vector2 위치, float 거리)
         {
@@ -121,6 +127,47 @@ sealed class 전장안개 : IDisposable
         return 변경;
     }
 
+    public void 제거된수풀반영(List<Vector2> 칸들, int 시작)
+    {
+        for (int i = 시작; i < 칸들.Count; i++)
+        {
+            var 중심 = (칸들[i] - 전장범위.min) * 칸밀도;
+            int 왼쪽 = Mathf.Max(0, Mathf.FloorToInt(중심.x - 칸밀도 * .5f));
+            int 오른쪽 = Mathf.Min(너비, Mathf.CeilToInt(중심.x + 칸밀도 * .5f));
+            int 아래 = Mathf.Max(0, Mathf.FloorToInt(중심.y - 칸밀도 * .5f));
+            int 위 = Mathf.Min(높이, Mathf.CeilToInt(중심.y + 칸밀도 * .5f));
+            for (int y = 아래; y < 위; y++)
+            for (int x = 왼쪽; x < 오른쪽; x++)
+            {
+                int 번호 = y * 너비 + x;
+                var 위치 = 전장범위.min + new Vector2(x + .5f, y + .5f) / 칸밀도;
+                지형색[번호] = 지형.지도색(위치);
+                지도픽셀[번호] = Color32.Lerp(지형색[번호], 지도미탐사, 픽셀[번호].a / 255f);
+            }
+        }
+        전장지도.SetPixels32(지도픽셀);
+        전장지도.Apply();
+    }
+
+    void 그늘갱신(전장시야 시야, float 현재시간)
+    {
+        for (int i = 0; i < 픽셀.Length; i++)
+        {
+            if (픽셀[i].g == 시야.그늘(i)) continue;
+
+            float 진행 = Mathf.SmoothStep(0, 1, (현재시간 - 그늘변경시각) / 그늘전환시간);
+            // Preserve the currently displayed value when a new sight update interrupts a fade.
+            for (int 번호 = 0; 번호 < 픽셀.Length; 번호++)
+            {
+                픽셀[번호].r = (byte)Mathf.RoundToInt(Mathf.LerpUnclamped(픽셀[번호].r, 픽셀[번호].g, 진행));
+                픽셀[번호].g = 시야.그늘(번호);
+            }
+            그늘변경시각 = 현재시간;
+            그늘픽셀변경 = true;
+            return;
+        }
+    }
+
     public bool 페이드갱신(float 현재시간)
     {
         bool 변경 = false;
@@ -139,9 +186,14 @@ sealed class 전장안개 : IDisposable
 
         // 발견한 순서로 추가하므로 완료한 칸은 항상 목록 앞에 있다.
         if (완료한칸 > 0) 걷히는칸.RemoveRange(0, 완료한칸);
+        재질.SetFloat(그늘진행속성, Mathf.Clamp01((현재시간 - 그늘변경시각) / 그늘전환시간));
+        if (변경 || 그늘픽셀변경)
+        {
+            탐사지도.SetPixels32(픽셀);
+            탐사지도.Apply();
+            그늘픽셀변경 = false;
+        }
         if (!변경) return false;
-        탐사지도.SetPixels32(픽셀);
-        탐사지도.Apply();
         전장지도.SetPixels32(지도픽셀);
         전장지도.Apply();
         return true;

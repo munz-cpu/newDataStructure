@@ -1,0 +1,3889 @@
+fileFormatVersion: 2
+guid: efb592ff88868154e97f25d851e95cbc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3256238366078845275
+    second: worker_lime_0
+  - first:
+      213: -3471284338235730852
+    second: worker_lime_1
+  - first:
+      213: -8392661052405038010
+    second: worker_lime_2
+  - first:
+      213: 8670298747508182567
+    second: worker_lime_3
+  - first:
+      213: 4774880331244917796
+    second: worker_lime_4
+  - first:
+      213: 4096627044466224523
+    second: worker_lime_5
+  - first:
+      213: -6684096144610114703
+    second: worker_lime_6
+  - first:
+      213: -2959369430030492453
+    second: worker_lime_7
+  - first:
+      213: -3719176377220349540
+    second: worker_lime_8
+  - first:
+      213: 2225936384218476579
+    second: worker_lime_9
+  - first:
+      213: -172130381893976573
+    second: worker_lime_10
+  - first:
+      213: -2445403584944285094
+    second: worker_lime_11
+  - first:
+      213: -3180554558041730154
+    second: worker_lime_12
+  - first:
+      213: -3566370859972275823
+    second: worker_lime_13
+  - first:
+      213: -3990772943143518969
+    second: worker_lime_14
+  - first:
+      213: -3457070513919541404
+    second: worker_lime_15
+  - first:
+      213: 3200459318141197177
+    second: worker_lime_16
+  - first:
+      213: -9203282133336047914
+    second: worker_lime_17
+  - first:
+      213: 1506112812945155233
+    second: worker_lime_18
+  - first:
+      213: 3927105339392811900
+    second: worker_lime_19
+  - first:
+      213: 8149017521316408717
+    second: worker_lime_20
+  - first:
+      213: -6575162787919041103
+    second: worker_lime_21
+  - first:
+      213: 2573468919453454133
+    second: worker_lime_22
+  - first:
+      213: -4770890772826412354
+    second: worker_lime_23
+  - first:
+      213: -7980818934385592465
+    second: worker_lime_24
+  - first:
+      213: -3887426474703652584
+    second: worker_lime_25
+  - first:
+      213: 2617085664716478597
+    second: worker_lime_26
+  - first:
+      213: -8706230726695085067
+    second: worker_lime_27
+  - first:
+      213: -2704554586472313339
+    second: worker_lime_28
+  - first:
+      213: 6105214686345890906
+    second: worker_lime_29
+  - first:
+      213: 8815401824853690568
+    second: worker_lime_30
+  - first:
+      213: -5616021197736804074
+    second: worker_lime_31
+  - first:
+      213: -7998592146749928597
+    second: worker_lime_32
+  - first:
+      213: 3697635947735149579
+    second: worker_lime_33
+  - first:
+      213: -378458287083087136
+    second: worker_lime_34
+  - first:
+      213: 8708172198992494461
+    second: worker_lime_35
+  - first:
+      213: -4365936637953914493
+    second: worker_lime_36
+  - first:
+      213: -7938192027122819334
+    second: worker_lime_37
+  - first:
+      213: 4991629191727039486
+    second: worker_lime_38
+  - first:
+      213: 7668566475646520689
+    second: worker_lime_39
+  - first:
+      213: -5777706842457159299
+    second: worker_lime_40
+  - first:
+      213: 5759685495882964697
+    second: worker_lime_41
+  - first:
+      213: 6783822920649452838
+    second: worker_lime_42
+  - first:
+      213: 154136757331090718
+    second: worker_lime_43
+  - first:
+      213: -4073511571842372163
+    second: worker_lime_44
+  - first:
+      213: -8067450925281545756
+    second: worker_lime_45
+  - first:
+      213: -5479315315042574463
+    second: worker_lime_46
+  - first:
+      213: 6646287040404113452
+    second: worker_lime_47
+  - first:
+      213: -6616660989054108435
+    second: worker_lime_48
+  - first:
+      213: -4210400710842752212
+    second: worker_lime_49
+  - first:
+      213: -2423210965478882119
+    second: worker_lime_50
+  - first:
+      213: 4141890573457633560
+    second: worker_lime_51
+  - first:
+      213: -5592066668382704475
+    second: worker_lime_52
+  - first:
+      213: -1314297084379542590
+    second: worker_lime_53
+  - first:
+      213: -1077826044315954048
+    second: worker_lime_54
+  - first:
+      213: -8522420865907331857
+    second: worker_lime_55
+  - first:
+      213: -2433553651808311214
+    second: worker_lime_56
+  - first:
+      213: 5455428913832322350
+    second: worker_lime_57
+  - first:
+      213: -8033489872478661427
+    second: worker_lime_58
+  - first:
+      213: -556117671346223688
+    second: worker_lime_59
+  - first:
+      213: 1230415759884494570
+    second: worker_lime_60
+  - first:
+      213: -6189842686040677715
+    second: worker_lime_61
+  - first:
+      213: -12178833988716511
+    second: worker_lime_62
+  - first:
+      213: 3825366017778806782
+    second: worker_lime_63
+  - first:
+      213: 7119288728312676590
+    second: worker_lime_64
+  - first:
+      213: -6246243504969408821
+    second: worker_lime_65
+  - first:
+      213: -1083896204630399931
+    second: worker_lime_66
+  - first:
+      213: 2784329750009994270
+    second: worker_lime_67
+  - first:
+      213: 6234182769842171768
+    second: worker_lime_68
+  - first:
+      213: -6050724653089156602
+    second: worker_lime_69
+  - first:
+      213: -7509031671015011491
+    second: worker_lime_70
+  - first:
+      213: -6568625078221966777
+    second: worker_lime_71
+  - first:
+      213: 6424251916517741318
+    second: worker_lime_72
+  - first:
+      213: 2734671953056989563
+    second: worker_lime_73
+  - first:
+      213: -7912131038989332589
+    second: worker_lime_74
+  - first:
+      213: 5513835802836152091
+    second: worker_lime_75
+  - first:
+      213: 2731719654729011726
+    second: worker_lime_76
+  - first:
+      213: 6552675110401333169
+    second: worker_lime_77
+  - first:
+      213: 8818968019480733184
+    second: worker_lime_78
+  - first:
+      213: 4739643133690312396
+    second: worker_lime_79
+  - first:
+      213: -8712171532225232819
+    second: worker_lime_80
+  - first:
+      213: 8621052054552465285
+    second: worker_lime_81
+  - first:
+      213: -4583782032552128009
+    second: worker_lime_82
+  - first:
+      213: -7474328032383068410
+    second: worker_lime_83
+  - first:
+      213: -6998579876851870395
+    second: worker_lime_84
+  - first:
+      213: -4314268925563798989
+    second: worker_lime_85
+  - first:
+      213: 4290059328693019412
+    second: worker_lime_86
+  - first:
+      213: -5704006013650246286
+    second: worker_lime_87
+  - first:
+      213: -1058503610784857248
+    second: worker_lime_88
+  - first:
+      213: -4620603524999306964
+    second: worker_lime_89
+  - first:
+      213: -8312301433032703096
+    second: worker_lime_90
+  - first:
+      213: 2271700889950885956
+    second: worker_lime_91
+  - first:
+      213: 3115286555678652498
+    second: worker_lime_92
+  - first:
+      213: 7011182100164880025
+    second: worker_lime_93
+  - first:
+      213: -5773947040658160709
+    second: worker_lime_94
+  - first:
+      213: 2839825020949057925
+    second: worker_lime_95
+  - first:
+      213: -2850828525971241777
+    second: worker_lime_96
+  - first:
+      213: 4678137586268983107
+    second: worker_lime_97
+  - first:
+      213: -4041710017122309408
+    second: worker_lime_98
+  - first:
+      213: -3420403061781621933
+    second: worker_lime_99
+  - first:
+      213: 2482479881826054097
+    second: worker_lime_100
+  - first:
+      213: 2675124948899349755
+    second: worker_lime_101
+  - first:
+      213: -5275677796088096414
+    second: worker_lime_102
+  - first:
+      213: -4700847094043910023
+    second: worker_lime_103
+  - first:
+      213: 2951988010192771998
+    second: worker_lime_104
+  - first:
+      213: -5665116674218296207
+    second: worker_lime_105
+  - first:
+      213: -7745544888495905889
+    second: worker_lime_106
+  - first:
+      213: 4871105664191739239
+    second: worker_lime_107
+  - first:
+      213: 1875610702667781392
+    second: worker_lime_108
+  - first:
+      213: 8887626986995753844
+    second: worker_lime_109
+  - first:
+      213: 5826518161928275083
+    second: worker_lime_110
+  - first:
+      213: -8003311574787723639
+    second: worker_lime_111
+  - first:
+      213: 5399951264327075911
+    second: worker_lime_112
+  - first:
+      213: 7636125190045240111
+    second: worker_lime_113
+  - first:
+      213: -5713376422374557622
+    second: worker_lime_114
+  - first:
+      213: -4875928371327279000
+    second: worker_lime_115
+  - first:
+      213: -4060051164578251871
+    second: worker_lime_116
+  - first:
+      213: -4733740665590684624
+    second: worker_lime_117
+  - first:
+      213: -7789165013286408104
+    second: worker_lime_118
+  - first:
+      213: 8287781608584466550
+    second: worker_lime_119
+  - first:
+      213: -1764368060533436489
+    second: worker_lime_120
+  - first:
+      213: 4885615771180273942
+    second: worker_lime_121
+  - first:
+      213: 8289876111148933476
+    second: worker_lime_122
+  - first:
+      213: -8267458160475203072
+    second: worker_lime_123
+  - first:
+      213: -3210180621131345740
+    second: worker_lime_124
+  - first:
+      213: -7625874937452324912
+    second: worker_lime_125
+  - first:
+      213: -142778148223993626
+    second: worker_lime_126
+  - first:
+      213: 3749969468913410654
+    second: worker_lime_127
+  - first:
+      213: -1814484748013803141
+    second: worker_lime_128
+  - first:
+      213: -7724154278300439064
+    second: worker_lime_129
+  - first:
+      213: 6170682398950509911
+    second: worker_lime_130
+  - first:
+      213: -2717397571503235067
+    second: worker_lime_131
+  - first:
+      213: -4762313872396928314
+    second: worker_lime_132
+  - first:
+      213: -3619435920083625025
+    second: worker_lime_133
+  - first:
+      213: -6664954219772633512
+    second: worker_lime_134
+  - first:
+      213: 5261492806057651745
+    second: worker_lime_135
+  - first:
+      213: 3948086658573310461
+    second: worker_lime_136
+  - first:
+      213: 4378692756669642731
+    second: worker_lime_137
+  - first:
+      213: 310591924417680621
+    second: worker_lime_138
+  - first:
+      213: -7530077804996311097
+    second: worker_lime_139
+  - first:
+      213: 6030096766177794778
+    second: worker_lime_140
+  - first:
+      213: 8870507329532368660
+    second: worker_lime_141
+  - first:
+      213: -4334312034422329220
+    second: worker_lime_142
+  - first:
+      213: 66394896904380317
+    second: worker_lime_143
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: worker_lime_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 1337
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae3fd555748fc2d0800000000000000
+      internalID: -3256238366078845275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c541519394583dfc0800000000000000
+      internalID: -3471284338235730852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_2
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64444233d37478b80800000000000000
+      internalID: -8392661052405038010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_3
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 1337
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e4dbd06c6135870800000000000000
+      internalID: 8670298747508182567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_4
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1337
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4245ad4ec58c34240800000000000000
+      internalID: 4774880331244917796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_5
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1337
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8deaa297942ad830800000000000000
+      internalID: 4096627044466224523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_6
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1336
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 173c4f768f15d33a0800000000000000
+      internalID: -6684096144610114703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_7
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdcd1ebce253ee6d0800000000000000
+      internalID: -2959369430030492453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_8
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1342
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91c1ca3ac4d26cc0800000000000000
+      internalID: -3719176377220349540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_9
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 1244
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320b5f1195d14ee10800000000000000
+      internalID: 2225936384218476579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_10
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1247
+        width: 31
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e382464587c9df0800000000000000
+      internalID: -172130381893976573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_11
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 1250
+        width: 31
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5adde2556e201ed0800000000000000
+      internalID: -2445403584944285094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_12
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1248
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6935c231b766cd3d0800000000000000
+      internalID: -3180554558041730154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_13
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 1249
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1915c0a2994b18ec0800000000000000
+      internalID: -3566370859972275823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_14
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1245
+        width: 32
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70db0b8f62ded98c0800000000000000
+      internalID: -3990772943143518969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_15
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1246
+        width: 31
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f39561fa40600d0800000000000000
+      internalID: -3457070513919541404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_16
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1248
+        width: 30
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b15e70bc05a6c20800000000000000
+      internalID: 3200459318141197177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_17
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1252
+        width: 33
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de3eca29af574080800000000000000
+      internalID: -9203282133336047914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_18
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1156
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4a247af99c6e410800000000000000
+      internalID: 1506112812945155233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_19
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 1161
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c736c0edf71ef7630800000000000000
+      internalID: 3927105339392811900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_20
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1159
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8daf72a240271170800000000000000
+      internalID: 8149017521316408717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_21
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 1156
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bde7b5f74450c4a0800000000000000
+      internalID: -6575162787919041103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_22
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1161
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f0880f85cc6b320800000000000000
+      internalID: 2573468919453454133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_23
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1159
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eba2e7f8e146acdb0800000000000000
+      internalID: -4770890772826412354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_24
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1160
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f673c3f967f6e3190800000000000000
+      internalID: -7980818934385592465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_25
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1162
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 819f6dcb7361d0ac0800000000000000
+      internalID: -3887426474703652584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_26
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 1166
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5885130db81c15420800000000000000
+      internalID: 2617085664716478597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_27
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 1072
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb9fba18414d2780800000000000000
+      internalID: -8706230726695085067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_28
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 1073
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e0aa5deed777ad0800000000000000
+      internalID: -2704554586472313339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_29
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1069
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c052119641ab450800000000000000
+      internalID: 6105214686345890906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_30
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1068
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c80cb2f049965a70800000000000000
+      internalID: 8815401824853690568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_31
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1071
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61185d1c972ef02b0800000000000000
+      internalID: -5616021197736804074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_32
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1074
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6bcdb522da4ff090800000000000000
+      internalID: -7998592146749928597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_33
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 1071
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ce775bd44a05330800000000000000
+      internalID: 3697635947735149579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_34
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 1073
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea1c1c61327fbaf0800000000000000
+      internalID: -378458287083087136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_35
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1077
+        width: 34
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7f31e32a74a9d870800000000000000
+      internalID: 8708172198992494461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_36
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 985
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389c4ee62c31963c0800000000000000
+      internalID: -4365936637953914493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_37
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 985
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe9180e860e5d190800000000000000
+      internalID: -7938192027122819334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_38
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 985
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef34c579d44d54540800000000000000
+      internalID: 4991629191727039486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_39
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 985
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d416d64983c6a60800000000000000
+      internalID: 7668566475646520689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_40
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d794ff60d3671dfa0800000000000000
+      internalID: -5777706842457159299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_41
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ded21041738eef40800000000000000
+      internalID: 5759685495882964697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_42
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 984
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62da67c010bf42e50800000000000000
+      internalID: 6783822920649452838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_43
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ddc8b609a932200800000000000000
+      internalID: 154136757331090718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_44
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 990
+        width: 29
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd64ebcecaf777c0800000000000000
+      internalID: -4073511571842372163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_45
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 894
+        width: 34
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e172bb6028aa0090800000000000000
+      internalID: -8067450925281545756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_46
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 895
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f978a60cf85f3b0800000000000000
+      internalID: -5479315315042574463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_47
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 899
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c28c19689da5c3c50800000000000000
+      internalID: 6646287040404113452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_48
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 898
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: decbe3413e5ec24a0800000000000000
+      internalID: -6616660989054108435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_49
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 900
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c236a247cd6a195c0800000000000000
+      internalID: -4210400710842752212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_50
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 898
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4ccc237760f5ed0800000000000000
+      internalID: -2423210965478882119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_51
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 897
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8113b792883fa7930800000000000000
+      internalID: 4141890573457633560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_52
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 899
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac2fbe3efcf462b0800000000000000
+      internalID: -5592066668382704475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_53
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 902
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cbc934e3cda2cde0800000000000000
+      internalID: -1314297084379542590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_54
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 807
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08412ea5ceaca01f0800000000000000
+      internalID: -1077826044315954048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 810
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec673d40674ab980800000000000000
+      internalID: -8522420865907331857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_56
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 812
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2586c12e8d74a3ed0800000000000000
+      internalID: -2433553651808311214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_57
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 807
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25ee5a61b395bb40800000000000000
+      internalID: 5455428913832322350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_58
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 810
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc41634368f438090800000000000000
+      internalID: -8033489872478661427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_59
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 812
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b54712ace54848f0800000000000000
+      internalID: -556117671346223688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_60
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 812
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae625f55d90531110800000000000000
+      internalID: 1230415759884494570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_61
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 814
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2eefa4fd2491aa0800000000000000
+      internalID: -6189842686040677715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_62
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 817
+        width: 34
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128f25e3a6bb4dff0800000000000000
+      internalID: -12178833988716511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_63
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 722
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff6e81202e661530800000000000000
+      internalID: 3825366017778806782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_64
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 724
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee00588f06bccc260800000000000000
+      internalID: 7119288728312676590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_65
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 722
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce15b150a2e059a0800000000000000
+      internalID: -6246243504969408821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_66
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 718
+        width: 35
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5446c95052a35f0f0800000000000000
+      internalID: -1083896204630399931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_67
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 719
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1cd5e6d72de3a620800000000000000
+      internalID: 2784329750009994270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_68
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 723
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87fad45f234448650800000000000000
+      internalID: 6234182769842171768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_69
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 721
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6021ce27cf1870ca0800000000000000
+      internalID: -6050724653089156602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_70
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 724
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b0ef1da7f8ac790800000000000000
+      internalID: -7509031671015011491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_71
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 727
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7427bdd1b4e87d4a0800000000000000
+      internalID: -6568625078221966777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_72
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 633
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60399a7b417872950800000000000000
+      internalID: 6424251916517741318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_73
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b718f2307a183f520800000000000000
+      internalID: 2734671953056989563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_74
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fc2b48db6723290800000000000000
+      internalID: -7912131038989332589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_75
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 633
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f21e9f274158c40800000000000000
+      internalID: 5513835802836152091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_76
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 633
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02531e7d8409e520800000000000000
+      internalID: 2731719654729011726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_77
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 633
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7d30c9b47cfea50800000000000000
+      internalID: 6552675110401333169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_78
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 632
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006eda650b4436a70800000000000000
+      internalID: 8818968019480733184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_79
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6fab1815896c140800000000000000
+      internalID: 4739643133690312396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_80
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 638
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40c1778626281780800000000000000
+      internalID: -8712171532225232819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_81
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 540
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f40c5da2124a770800000000000000
+      internalID: 8621052054552465285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_82
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 543
+        width: 31
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f199edf6822360c0800000000000000
+      internalID: -4583782032552128009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_83
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 546
+        width: 31
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6071017514ad54890800000000000000
+      internalID: -7474328032383068410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_84
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 544
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5451c0c9eac00ee90800000000000000
+      internalID: -6998579876851870395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_85
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 545
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a734a2543a024c0800000000000000
+      internalID: -4314268925563798989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_86
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 541
+        width: 32
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4132910da3a598b30800000000000000
+      internalID: 4290059328693019412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_87
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 542
+        width: 31
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2756faf60cc47d0b0800000000000000
+      internalID: -5704006013650246286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_88
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 544
+        width: 30
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06343bdf2907f41f0800000000000000
+      internalID: -1058503610784857248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_89
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 548
+        width: 33
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21af74339150efb0800000000000000
+      internalID: -4620603524999306964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_90
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 452
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8838d1a13e5c4ac80800000000000000
+      internalID: -8312301433032703096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_91
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 457
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44816756ce3b68f10800000000000000
+      internalID: 2271700889950885956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_92
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 455
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258b6cced98bb3b20800000000000000
+      internalID: 3115286555678652498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_93
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 452
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 996a7e729f8bc4160800000000000000
+      internalID: 7011182100164880025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_94
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 457
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb307a912c1dedfa0800000000000000
+      internalID: -5773947040658160709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_95
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 455
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5815fed7fc5196720800000000000000
+      internalID: 2839825020949057925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_96
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 456
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc40fe95f82df68d0800000000000000
+      internalID: -2850828525971241777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_97
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 458
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34f47ff49551ce040800000000000000
+      internalID: 4678137586268983107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_98
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 462
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea69404726f8e7c0800000000000000
+      internalID: -4041710017122309408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_99
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 368
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35319d199894880d0800000000000000
+      internalID: -3420403061781621933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_100
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 369
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dfab4ebc4a837220800000000000000
+      internalID: 2482479881826054097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_101
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 365
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf44ee4b7f3ff1520800000000000000
+      internalID: 2675124948899349755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_102
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 364
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269d0c60ff609c6b0800000000000000
+      internalID: -5275677796088096414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_103
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 367
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 970e510697c33ceb0800000000000000
+      internalID: -4700847094043910023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_104
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 370
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b90c8747197f820800000000000000
+      internalID: 2951988010192771998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_105
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 367
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c731e56667161b0800000000000000
+      internalID: -5665116674218296207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_106
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 369
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93eb5926fb428490800000000000000
+      internalID: -7745544888495905889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_107
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 373
+        width: 34
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765ba891bc4a99340800000000000000
+      internalID: 4871105664191739239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_108
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 281
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0151f652ff1870a10800000000000000
+      internalID: 1875610702667781392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_109
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 281
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473ae00f7a1375b70800000000000000
+      internalID: 8887626986995753844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_110
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 281
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b84c817e563fbd050800000000000000
+      internalID: 5826518161928275083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_111
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 281
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e610ea6868ee090800000000000000
+      internalID: -8003311574787723639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_112
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74803a2901b70fa40800000000000000
+      internalID: 5399951264327075911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_113
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b0f050767f8f960800000000000000
+      internalID: 7636125190045240111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_114
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 280
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48b5442a6206b0b0800000000000000
+      internalID: -5713376422374557622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_115
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860e9c4eaf8355cb0800000000000000
+      internalID: -4875928371327279000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_116
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 286
+        width: 29
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1abf6651afcc7a7c0800000000000000
+      internalID: -4060051164578251871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_117
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 190
+        width: 34
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03465a0f1ff5e4eb0800000000000000
+      internalID: -4733740665590684624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_118
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 191
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850b92e60b357e390800000000000000
+      internalID: -7789165013286408104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_119
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 195
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67051b3667d140370800000000000000
+      internalID: 8287781608584466550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_120
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 194
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf0cd2d894b387e0800000000000000
+      internalID: -1764368060533436489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_121
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 196
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6111f36a8a13dc340800000000000000
+      internalID: 4885615771180273942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_122
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 194
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4616705c66e8b0370800000000000000
+      internalID: 8289876111148933476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_123
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 193
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a987d1b96144d80800000000000000
+      internalID: -8267458160475203072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_124
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 195
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b09f9cbbb52373d0800000000000000
+      internalID: -3210180621131345740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_125
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 198
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d79993e5237b2690800000000000000
+      internalID: -7625874937452324912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_126
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 103
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8bb69d700c40ef0800000000000000
+      internalID: -142778148223993626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_127
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 106
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52e4212d519a0430800000000000000
+      internalID: 3749969468913410654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_128
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 108
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79e5483cb7a1d6e0800000000000000
+      internalID: -1814484748013803141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_129
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 103
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eda693bb9a4ec490800000000000000
+      internalID: -7724154278300439064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_130
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 106
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d433bb2faa2a550800000000000000
+      internalID: 6170682398950509911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_131
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 108
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5006a0d5e4dd94ad0800000000000000
+      internalID: -2717397571503235067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_132
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 108
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cabddec3ccd8edb0800000000000000
+      internalID: -4762313872396928314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_133
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 110
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb5020153e25cdc0800000000000000
+      internalID: -3619435920083625025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_134
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 113
+        width: 34
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e163613735183a0800000000000000
+      internalID: -6664954219772633512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_135
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 18
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ee65d94d3940940800000000000000
+      internalID: 5261492806057651745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_136
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 20
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df998bae5eb6ac630800000000000000
+      internalID: 3948086658573310461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_137
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 18
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be7bed5ecdd34cc30800000000000000
+      internalID: 4378692756669642731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_138
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 14
+        width: 35
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4550da5b17f4400800000000000000
+      internalID: 310591924417680621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_139
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 15
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c74426e12acf7790800000000000000
+      internalID: -7530077804996311097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_140
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 19
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada524d5f053fa350800000000000000
+      internalID: 6030096766177794778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_141
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 17
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41796421b6f5a1b70800000000000000
+      internalID: 8870507329532368660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_142
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 20
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c707e8a3b2e69d3c0800000000000000
+      internalID: -4334312034422329220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_lime_143
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 23
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f52e49ec1ebe000800000000000000
+      internalID: 66394896904380317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      worker_lime_0: -3256238366078845275
+      worker_lime_1: -3471284338235730852
+      worker_lime_10: -172130381893976573
+      worker_lime_100: 2482479881826054097
+      worker_lime_101: 2675124948899349755
+      worker_lime_102: -5275677796088096414
+      worker_lime_103: -4700847094043910023
+      worker_lime_104: 2951988010192771998
+      worker_lime_105: -5665116674218296207
+      worker_lime_106: -7745544888495905889
+      worker_lime_107: 4871105664191739239
+      worker_lime_108: 1875610702667781392
+      worker_lime_109: 8887626986995753844
+      worker_lime_11: -2445403584944285094
+      worker_lime_110: 5826518161928275083
+      worker_lime_111: -8003311574787723639
+      worker_lime_112: 5399951264327075911
+      worker_lime_113: 7636125190045240111
+      worker_lime_114: -5713376422374557622
+      worker_lime_115: -4875928371327279000
+      worker_lime_116: -4060051164578251871
+      worker_lime_117: -4733740665590684624
+      worker_lime_118: -7789165013286408104
+      worker_lime_119: 8287781608584466550
+      worker_lime_12: -3180554558041730154
+      worker_lime_120: -1764368060533436489
+      worker_lime_121: 4885615771180273942
+      worker_lime_122: 8289876111148933476
+      worker_lime_123: -8267458160475203072
+      worker_lime_124: -3210180621131345740
+      worker_lime_125: -7625874937452324912
+      worker_lime_126: -142778148223993626
+      worker_lime_127: 3749969468913410654
+      worker_lime_128: -1814484748013803141
+      worker_lime_129: -7724154278300439064
+      worker_lime_13: -3566370859972275823
+      worker_lime_130: 6170682398950509911
+      worker_lime_131: -2717397571503235067
+      worker_lime_132: -4762313872396928314
+      worker_lime_133: -3619435920083625025
+      worker_lime_134: -6664954219772633512
+      worker_lime_135: 5261492806057651745
+      worker_lime_136: 3948086658573310461
+      worker_lime_137: 4378692756669642731
+      worker_lime_138: 310591924417680621
+      worker_lime_139: -7530077804996311097
+      worker_lime_14: -3990772943143518969
+      worker_lime_140: 6030096766177794778
+      worker_lime_141: 8870507329532368660
+      worker_lime_142: -4334312034422329220
+      worker_lime_143: 66394896904380317
+      worker_lime_15: -3457070513919541404
+      worker_lime_16: 3200459318141197177
+      worker_lime_17: -9203282133336047914
+      worker_lime_18: 1506112812945155233
+      worker_lime_19: 3927105339392811900
+      worker_lime_2: -8392661052405038010
+      worker_lime_20: 8149017521316408717
+      worker_lime_21: -6575162787919041103
+      worker_lime_22: 2573468919453454133
+      worker_lime_23: -4770890772826412354
+      worker_lime_24: -7980818934385592465
+      worker_lime_25: -3887426474703652584
+      worker_lime_26: 2617085664716478597
+      worker_lime_27: -8706230726695085067
+      worker_lime_28: -2704554586472313339
+      worker_lime_29: 6105214686345890906
+      worker_lime_3: 8670298747508182567
+      worker_lime_30: 8815401824853690568
+      worker_lime_31: -5616021197736804074
+      worker_lime_32: -7998592146749928597
+      worker_lime_33: 3697635947735149579
+      worker_lime_34: -378458287083087136
+      worker_lime_35: 8708172198992494461
+      worker_lime_36: -4365936637953914493
+      worker_lime_37: -7938192027122819334
+      worker_lime_38: 4991629191727039486
+      worker_lime_39: 7668566475646520689
+      worker_lime_4: 4774880331244917796
+      worker_lime_40: -5777706842457159299
+      worker_lime_41: 5759685495882964697
+      worker_lime_42: 6783822920649452838
+      worker_lime_43: 154136757331090718
+      worker_lime_44: -4073511571842372163
+      worker_lime_45: -8067450925281545756
+      worker_lime_46: -5479315315042574463
+      worker_lime_47: 6646287040404113452
+      worker_lime_48: -6616660989054108435
+      worker_lime_49: -4210400710842752212
+      worker_lime_5: 4096627044466224523
+      worker_lime_50: -2423210965478882119
+      worker_lime_51: 4141890573457633560
+      worker_lime_52: -5592066668382704475
+      worker_lime_53: -1314297084379542590
+      worker_lime_54: -1077826044315954048
+      worker_lime_55: -8522420865907331857
+      worker_lime_56: -2433553651808311214
+      worker_lime_57: 5455428913832322350
+      worker_lime_58: -8033489872478661427
+      worker_lime_59: -556117671346223688
+      worker_lime_6: -6684096144610114703
+      worker_lime_60: 1230415759884494570
+      worker_lime_61: -6189842686040677715
+      worker_lime_62: -12178833988716511
+      worker_lime_63: 3825366017778806782
+      worker_lime_64: 7119288728312676590
+      worker_lime_65: -6246243504969408821
+      worker_lime_66: -1083896204630399931
+      worker_lime_67: 2784329750009994270
+      worker_lime_68: 6234182769842171768
+      worker_lime_69: -6050724653089156602
+      worker_lime_7: -2959369430030492453
+      worker_lime_70: -7509031671015011491
+      worker_lime_71: -6568625078221966777
+      worker_lime_72: 6424251916517741318
+      worker_lime_73: 2734671953056989563
+      worker_lime_74: -7912131038989332589
+      worker_lime_75: 5513835802836152091
+      worker_lime_76: 2731719654729011726
+      worker_lime_77: 6552675110401333169
+      worker_lime_78: 8818968019480733184
+      worker_lime_79: 4739643133690312396
+      worker_lime_8: -3719176377220349540
+      worker_lime_80: -8712171532225232819
+      worker_lime_81: 8621052054552465285
+      worker_lime_82: -4583782032552128009
+      worker_lime_83: -7474328032383068410
+      worker_lime_84: -6998579876851870395
+      worker_lime_85: -4314268925563798989
+      worker_lime_86: 4290059328693019412
+      worker_lime_87: -5704006013650246286
+      worker_lime_88: -1058503610784857248
+      worker_lime_89: -4620603524999306964
+      worker_lime_9: 2225936384218476579
+      worker_lime_90: -8312301433032703096
+      worker_lime_91: 2271700889950885956
+      worker_lime_92: 3115286555678652498
+      worker_lime_93: 7011182100164880025
+      worker_lime_94: -5773947040658160709
+      worker_lime_95: 2839825020949057925
+      worker_lime_96: -2850828525971241777
+      worker_lime_97: 4678137586268983107
+      worker_lime_98: -4041710017122309408
+      worker_lime_99: -3420403061781621933
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

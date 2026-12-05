@@ -14,7 +14,7 @@ using UnityEngine;
 
 public sealed class 참가연결 : IDisposable
 {
-    const ushort 프로토콜 = 31;
+    const ushort 프로토콜 = 37;
     const string 버전키 = "divinewarProtocol";
     const string 명령채널 = "dw.command";
     const string 상태채널 = "dw.state";
@@ -45,6 +45,10 @@ public sealed class 참가연결 : IDisposable
     public bool 방주인 { get; }
     public bool 서버권한 => 전용서버 || 방주인;
     public int 원격팀시작 => 방주인 ? 1 : 0;
+    bool 전투시작됨;
+    public ulong? 원격참가자번호(int 팀) => 팀원[팀]?.번호;
+    public bool 원격참가자있음(int 팀) => 원격참가자번호(팀).HasValue;
+    public void 경기시작() => 전투시작됨 = true;
 #if DIVINEWAR_LOCAL_QA
     const string 로컬코드 = "LOCALQA";
     public string 코드 => 로컬코드;
@@ -204,7 +208,7 @@ public sealed class 참가연결 : IDisposable
         {
             if (번호 == NetworkManager.ServerClientId || 팀찾기(번호) >= 0) return;
             int 팀 = Array.FindIndex(팀원, 원격팀시작, 참가자 => 참가자 == null);
-            if (팀 >= 0 && 오류 == null) 팀원[팀] = new 참가자 { 번호 = 번호, 마지막확인 = Time.realtimeSinceStartup };
+            if (팀 >= 0 && 오류 == null && !전투시작됨) 팀원[팀] = new 참가자 { 번호 = 번호, 마지막확인 = Time.realtimeSinceStartup };
             else 관리자.DisconnectClient(번호);
         }
         else if (번호 == 관리자.LocalClientId) 서버접속 = true;
@@ -224,7 +228,11 @@ public sealed class 참가연결 : IDisposable
             // 다른 참가자의 알림과 내 서버 연결 종료를 구분한다.
             if (번호 == 관리자.LocalClientId || 번호 == NetworkManager.ServerClientId) 중단();
         }
-        else if (팀찾기(번호) >= 0) 중단();
+        else if (팀찾기(번호) is int 팀 && 팀 >= 0)
+        {
+            팀원[팀] = null;
+            if (전투시작됨) 중단();
+        }
     }
 
     void 서버변경(string _) => 중단();

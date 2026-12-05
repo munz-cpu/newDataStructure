@@ -15,8 +15,121 @@ public static class BattlefieldLayoutChecks
     [MenuItem("DivineWar/Validation/Brush Visibility")]
     public static void RunBrushVisibility() => Run(true);
 
+    [MenuItem("DivineWar/Validation/Brush Occlusion")]
+    public static void RunBrushOcclusion()
+    {
+        var sightType = typeof(전장규칙).Assembly.GetType("전장시야");
+        const BindingFlags methods = BindingFlags.Instance | BindingFlags.NonPublic;
+        Func<Vector2, bool> cover = point => point.x >= 5 && point.x < 6 && point.y >= 5 && point.y < 8;
+        var sight = Activator.CreateInstance(sightType, methods, null, new object[] { new Rect(0, 0, 14, 14), cover }, null);
+        var update = sightType.GetMethod("갱신", methods);
+        var hidden = sightType.GetMethod("가려짐", methods, null, new[] { typeof(Vector2) }, null);
+        var shadow = sightType.GetMethod("그늘", methods);
+        var observer = new 전장대상 { 팀 = 0, 위치 = new Vector2(3.25f, 6.25f), 체력 = 100 };
+        var farObserver = new 전장대상 { 팀 = 1, 위치 = new Vector2(8.25f, 6.25f), 체력 = 100 };
+        var state = new 전장상태 { 대상들 = new[] { observer, farObserver } };
+        var farSide = new Vector2(7.25f, 6.25f);
+        var extendedShadow = new Vector2(10.25f, 6.25f);
+        void UpdateSight()
+        {
+            state.시간 += .11f;
+            update.Invoke(sight, new object[] { state, 0 });
+        }
+        bool Hidden(Vector2 point) => (bool)hidden.Invoke(sight, new object[] { point });
+        byte Shade(Vector2 point) => (byte)shadow.Invoke(sight, new object[] { Mathf.FloorToInt(point.y * 2) * 28 + Mathf.FloorToInt(point.x * 2) });
+
+        UpdateSight();
+        var openGround = new Vector2(4.25f, 6.25f);
+        int centerShade = Shade(farSide);
+        int edgeShade = Shade(new Vector2(7.25f, 9.25f));
+        Require(Hidden(farSide) && centerShade > 200 && !Hidden(openGround) && Shade(openGround) == 0,
+            "Brush blocks the far side while leaving the near side lit");
+        Require(edgeShade > 0 && edgeShade < centerShade, "The edge of the shadow has an intermediate shade");
+        Require(Hidden(extendedShadow) && Shade(extendedShadow) > 100 && Shade(new Vector2(11.75f, 6.25f)) == 0,
+            "The shadow extends past six units and ends outside eight units");
+        farObserver.팀 = 0;
+        UpdateSight();
+        Require(!Hidden(farSide) && Shade(farSide) == 0 && !Hidden(extendedShadow) && Shade(extendedShadow) == 0,
+            "An ally beyond the brush clears both near and extended shadows");
+        farObserver.체력 = 0;
+        UpdateSight();
+        Require(Hidden(farSide), "A dead ally does not supply vision");
+        state.지대들.Add(new 스킬지대 { 종류 = 지대종류.시야, 팀 = 0, 위치 = farSide, 반경 = 1 });
+        UpdateSight();
+        Require(!Hidden(farSide) && Shade(farSide) == 0, "Scouting overrides a brush shadow");
+        state.지대들.Clear();
+        observer.위치 = new Vector2(3.25f, 11.25f);
+        var skillFarSide = new Vector2(7.25f, 11.25f);
+        UpdateSight();
+        Require(!Hidden(skillFarSide), "Ground is visible before a skill grows brush");
+        state.지대들.Add(new 스킬지대 { 종류 = 지대종류.수풀, 팀 = 1, 위치 = new Vector2(5.75f, 11.25f), 반경 = 1 });
+        UpdateSight();
+        Require(Hidden(skillFarSide), "Skill brush casts a shadow");
+        state.지대들.Clear();
+        UpdateSight();
+        Require(!Hidden(skillFarSide) && Shade(skillFarSide) == 0, "Expired skill brush releases its shadow");
+
+        var fog = Resources.Load<Shader>("전장 안개");
+        Require(fog != null && !ShaderUtil.ShaderHasError(fog), "Fog and shadow shader compiles");
+        CheckFogShadowRendering(fog);
+        Debug.Log($"Brush occlusion checks passed. Soft edge {edgeShade}, center {centerShade}, allied reveal 0.");
+    }
+
+    static void CheckFogShadowRendering(Shader fog)
+    {
+        var mask = new Texture2D(4, 1, TextureFormat.RGBA32, false, true) { wrapMode = TextureWrapMode.Clamp };
+        var material = new Material(fog);
+        var result = new Texture2D(256, 8, TextureFormat.RGBA32, false, true);
+        var target = RenderTexture.GetTemporary(result.width, result.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+        var previous = RenderTexture.active;
+        try
+        {
+            mask.SetPixels32(new Color32[] { new(255, 255, 0, 255), new(255, 255, 0, 0), new(255, 0, 0, 0), new(0, 0, 0, 0) });
+            mask.Apply();
+            material.SetTexture("_Exploration", mask);
+            Color32[] Render(float progress, Color background)
+            {
+                RenderTexture.active = target;
+                GL.Clear(false, true, background);
+                material.SetFloat("_ShadowProgress", progress);
+                Graphics.Blit(Texture2D.whiteTexture, target, material);
+                result.ReadPixels(new Rect(0, 0, result.width, result.height), 0, 0);
+                var pixels = result.GetPixels32();
+                return new[] { pixels[32], pixels[96], pixels[159], pixels[224] };
+            }
+
+            var before = Render(0, Color.clear);
+            var changing = Render(.5f, Color.clear);
+            var after = Render(1, Color.clear);
+            Require(before[0].a == 255 && after[0].a == 255 && before[1].a is >= 89 and <= 94 && before[3].a == 0,
+                "Full fog stays opaque, open shadow is subtle, and clear ground stays transparent");
+            Require(before[1].r == 0 && before[1].g == 0 && before[1].b == 0 && before[0].b > 0,
+                "Explored shadow is neutral black and unexplored fog carries its own color");
+            Require(before[2].a > changing[2].a && changing[2].a > after[2].a && after[2].a <= 2,
+                "Revealed ground fades smoothly to clear");
+            var terrain = Render(1, new Color(.36f, .65f, .27f, 1));
+            bool TerrainColorRetained(byte shaded, byte lit) => lit > 0 && Mathf.Abs(shaded / (float)lit - .64f) < .025f;
+            Require(TerrainColorRetained(terrain[1].r, terrain[3].r) && TerrainColorRetained(terrain[1].g, terrain[3].g)
+                && TerrainColorRetained(terrain[1].b, terrain[3].b), "Black shadow preserves ground color and detail");
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(target);
+            UnityEngine.Object.DestroyImmediate(result);
+            UnityEngine.Object.DestroyImmediate(material);
+            UnityEngine.Object.DestroyImmediate(mask);
+        }
+    }
+
     [MenuItem("DivineWar/Validation/Resource Footprints")]
     public static void RunResourceFootprints() => Run(false, resourceOnly: true);
+
+    [MenuItem("DivineWar/Validation/Seeded Brush Coverage")]
+    public static void RunSeededBrushCoverage()
+    {
+        foreach (int seed in new[] { 1, 374, 831, 42815 }) Run(false, seed: seed);
+    }
 
     static void CheckResourceCollision(격자길찾기 map, 자원지점[] resources, object terrain, Type terrainType)
     {
@@ -49,7 +162,7 @@ public static class BattlefieldLayoutChecks
         }
     }
 
-    static void Run(bool brushOnly, bool resourceOnly = false)
+    static void Run(bool brushOnly, bool resourceOnly = false, int seed = 0)
     {
         var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/Main.unity");
         try
@@ -72,7 +185,7 @@ public static class BattlefieldLayoutChecks
             var assembly = typeof(격자길찾기).Assembly;
             var terrainType = assembly.GetType("전장지형");
             using var terrain = (IDisposable)Activator.CreateInstance(terrainType, ground, obstacles, overlay, Field<TileBase[]>("해변타일"),
-                Field<TileBase[]>("흙타일"), resources, Field<Array>("전술지형"), true, tree, 0, shore);
+                Field<TileBase[]>("흙타일"), resources, Field<Array>("전술지형"), seed == 0, tree, seed, shore);
             var constructor = typeof(격자길찾기).GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic,
                 null, new[] { typeof(Tilemap), typeof(Tilemap), terrainType }, null);
             var canBuild = typeof(격자길찾기).GetMethod("건설지형가능", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -80,6 +193,31 @@ public static class BattlefieldLayoutChecks
             var leapCrossesForest = terrainType.GetMethod("도약이숲을가로지름");
             var arguments = new object[] { ground, obstacles, terrain };
             var map = (격자길찾기)constructor.Invoke(arguments);
+            if (seed != 0)
+            {
+                var brushMethod = terrainType.GetMethod("수풀인가", BindingFlags.Instance | BindingFlags.NonPublic);
+                var brushAt = (Func<Vector2, bool>)brushMethod.CreateDelegate(typeof(Func<Vector2, bool>), terrain);
+                int count = 0;
+                foreach (var cell in ground.cellBounds.allPositionsWithin)
+                {
+                    var point = (Vector2)ground.GetCellCenterWorld(cell);
+                    if (!brushAt(point)) continue;
+                    Require(map.정적통행가능(point), $"Brush blocks travel on seed {seed} at {cell}");
+                    count++;
+                }
+                Require(count >= 275, $"Expanded brush coverage for seed {seed}: {count}");
+
+                var generatedResources = (자원지점[])terrainType.GetProperty("자원들", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(terrain);
+                var rules = new 전장규칙(generatedResources, map, starts, 왕직업.지휘관, 왕직업.아처, seed);
+                for (int team = 0; team < 2; team++)
+                {
+                    var hall = rules.상태.대상들[전장규칙.회관번호(team)];
+                    Require((bool)canBuild.Invoke(map, new object[] { hall.위치 })
+                        && map.정적통행가능(rules.상태.대상들[전장규칙.왕번호(team)].위치), $"Open starting area for team {team} on seed {seed}");
+                }
+                Debug.Log($"Seed {seed} brush coverage passed. {count} walkable brush tiles and both starting areas clear.");
+                return;
+            }
             if (resourceOnly)
             {
                 CheckResourceCollision(map, resources, terrain, terrainType);
@@ -137,10 +275,12 @@ public static class BattlefieldLayoutChecks
                 if (map.정적통행가능(position)) brush.Add(cell);
                 else forest.Add(cell);
             }
-            Require(brush.Count > 0, "Brush remains walkable and conceals units");
+            Require(brush.Count >= 275, $"Expanded fixed-layout brush coverage: {brush.Count}");
             CheckBrushVisibility(terrain, terrainType, ground, overlay, brush, forestPosition);
+            CheckVegetationLineOfSight(terrain, ground, brush);
+            CheckVegetationLineOfSight(terrain, ground, forest);
             CheckBrushOrder(map, resources, starts, ground, brush);
-            Debug.Log("Brush visibility and tile opacity checks passed.");
+            Debug.Log($"Brush visibility and tile opacity checks passed. {brush.Count} walkable brush tiles.");
             if (brushOnly) return;
             CheckResourceCollision(map, resources, terrain, terrainType);
             var forestTrees = overlay.GetComponentsInChildren<SpriteRenderer>()
@@ -267,7 +407,11 @@ public static class BattlefieldLayoutChecks
         var visible = typeof(전장규칙).GetMethod("전투대상보임", staticMethods);
         var revealCenter = typeof(전장규칙).GetMethod("수풀시야중심", staticMethods);
         var fade = terrainType.GetMethod("수풀투명도갱신", BindingFlags.Instance | BindingFlags.NonPublic);
-        bool EnemyVisible() => (bool)visible.Invoke(null, new object[] { state, terrain, 0, enemy });
+        bool EnemyVisible()
+        {
+            state.시간 += .11f;
+            return (bool)visible.Invoke(null, new object[] { state, terrain, 0, enemy });
+        }
         void UpdateOpacity(float dt) => fade.Invoke(terrain, new[] { revealCenter.Invoke(null, new object[] { state, terrain, 0 }), dt });
 
         Require(!EnemyVisible(), "An observer outside brush cannot reveal nearby brush");
@@ -299,6 +443,34 @@ public static class BattlefieldLayoutChecks
         Require(!EnemyVisible(), "Skill bush beyond the reveal radius stays concealed");
         state.지대들.Add(new 스킬지대 { 종류 = 지대종류.시야, 위치 = enemy.위치, 반경 = 1 });
         Require(EnemyVisible(), "Scouting still reveals an enemy in distant brush");
+    }
+
+    static void CheckVegetationLineOfSight(IDisposable terrain, Tilemap ground, IEnumerable<Vector3Int> vegetation)
+    {
+        var cover = new HashSet<Vector3Int>(vegetation);
+        var concealed = terrain.GetType().GetMethod("은신지형인가");
+        Vector2 Center(Vector3Int cell) => ground.GetCellCenterWorld(cell);
+        bool OpenGround(Vector3Int cell) => ground.HasTile(cell) && !(bool)concealed.Invoke(terrain, new object[] { Center(cell) });
+        var crossing = cover.SelectMany(cell => new[] { Vector3Int.right, Vector3Int.up }.Select(direction => (cell, direction)))
+            .Where(line => OpenGround(line.cell - line.direction))
+            .Select(line => (From: line.cell - line.direction, To: Enumerable.Range(1, 4)
+                .Select(distance => line.cell + line.direction * distance).FirstOrDefault(cell => !cover.Contains(cell))))
+            .First(line => line.To != default && OpenGround(line.To));
+        var observer = new 전장대상 { 팀 = 0, 위치 = Center(crossing.From), 체력 = 100 };
+        var enemy = new 전장대상 { 팀 = 1, 위치 = Center(crossing.To), 체력 = 100 };
+        var ally = new 전장대상 { 팀 = 0, 위치 = enemy.위치, 체력 = 0 };
+        var state = new 전장상태 { 대상들 = new[] { observer, enemy, ally }, 지도시드 = -1 };
+        var visible = typeof(전장규칙).GetMethod("전투대상보임", BindingFlags.Static | BindingFlags.NonPublic);
+        bool EnemyVisible() => (bool)visible.Invoke(null, new object[] { state, terrain, 0, enemy });
+        Require(!EnemyVisible(), "An enemy at open ground across vegetation cannot be targeted");
+        enemy.종류 = 대상종류.회관;
+        Require(EnemyVisible(), "A building across vegetation stays visible and targetable");
+        enemy.종류 = 대상종류.지뢰;
+        Require(!EnemyVisible(), "An enemy land mine still requires scouting");
+        enemy.종류 = 대상종류.왕;
+        ally.체력 = 100;
+        state.시간 += .11f;
+        Require(EnemyVisible(), "An ally across vegetation restores enemy visibility and targeting");
     }
 
     static void CheckBrushOrder(격자길찾기 map, 자원지점[] resources, Vector2[] starts, Tilemap ground, List<Vector3Int> brush)

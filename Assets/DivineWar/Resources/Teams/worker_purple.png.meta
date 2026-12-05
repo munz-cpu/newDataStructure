@@ -1,0 +1,3889 @@
+fileFormatVersion: 2
+guid: ef65f0314338b7349830da9956ecd007
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5272497260838993699
+    second: worker_purple_0
+  - first:
+      213: -8101489370562088999
+    second: worker_purple_1
+  - first:
+      213: 795641232768132456
+    second: worker_purple_2
+  - first:
+      213: -7002190788379308150
+    second: worker_purple_3
+  - first:
+      213: 7571219134139666921
+    second: worker_purple_4
+  - first:
+      213: 7217168823538846869
+    second: worker_purple_5
+  - first:
+      213: 4783782370317107678
+    second: worker_purple_6
+  - first:
+      213: 5835575558570693611
+    second: worker_purple_7
+  - first:
+      213: 8412292170461598813
+    second: worker_purple_8
+  - first:
+      213: -6019236242034614076
+    second: worker_purple_9
+  - first:
+      213: -7163582433646075590
+    second: worker_purple_10
+  - first:
+      213: 1206382039897941584
+    second: worker_purple_11
+  - first:
+      213: -5929394002846089430
+    second: worker_purple_12
+  - first:
+      213: -3694416189519412769
+    second: worker_purple_13
+  - first:
+      213: 6791181751070955474
+    second: worker_purple_14
+  - first:
+      213: -2884175705237827475
+    second: worker_purple_15
+  - first:
+      213: 6648627128369748282
+    second: worker_purple_16
+  - first:
+      213: 2578317145513692038
+    second: worker_purple_17
+  - first:
+      213: 7817353677778471299
+    second: worker_purple_18
+  - first:
+      213: 7527048455260770827
+    second: worker_purple_19
+  - first:
+      213: -5668724333812051417
+    second: worker_purple_20
+  - first:
+      213: 4831961841140724048
+    second: worker_purple_21
+  - first:
+      213: 8634196863055500946
+    second: worker_purple_22
+  - first:
+      213: 3731683632103519197
+    second: worker_purple_23
+  - first:
+      213: -6617186412662607836
+    second: worker_purple_24
+  - first:
+      213: 1008313640842533941
+    second: worker_purple_25
+  - first:
+      213: -553239540837375439
+    second: worker_purple_26
+  - first:
+      213: -2784924590322376309
+    second: worker_purple_27
+  - first:
+      213: -201669862678908182
+    second: worker_purple_28
+  - first:
+      213: -6997622289053620677
+    second: worker_purple_29
+  - first:
+      213: -7778097701825817322
+    second: worker_purple_30
+  - first:
+      213: 1673134871480780555
+    second: worker_purple_31
+  - first:
+      213: -7063124346026511123
+    second: worker_purple_32
+  - first:
+      213: 136941682393064
+    second: worker_purple_33
+  - first:
+      213: -6173605994500184269
+    second: worker_purple_34
+  - first:
+      213: 7572220536882757800
+    second: worker_purple_35
+  - first:
+      213: 4388464914053972781
+    second: worker_purple_36
+  - first:
+      213: -1934304363077540255
+    second: worker_purple_37
+  - first:
+      213: -3527756270695517985
+    second: worker_purple_38
+  - first:
+      213: 1693490928103339453
+    second: worker_purple_39
+  - first:
+      213: 7881655684177903324
+    second: worker_purple_40
+  - first:
+      213: -6525534588237140830
+    second: worker_purple_41
+  - first:
+      213: -6304368972146596509
+    second: worker_purple_42
+  - first:
+      213: 104363186471364882
+    second: worker_purple_43
+  - first:
+      213: -5877256446134871173
+    second: worker_purple_44
+  - first:
+      213: -728705878873961663
+    second: worker_purple_45
+  - first:
+      213: 7186254703558487672
+    second: worker_purple_46
+  - first:
+      213: 2079458882929531394
+    second: worker_purple_47
+  - first:
+      213: 6945008875887285151
+    second: worker_purple_48
+  - first:
+      213: -6558462336702279786
+    second: worker_purple_49
+  - first:
+      213: 4724564687496774050
+    second: worker_purple_50
+  - first:
+      213: -4464015239558376343
+    second: worker_purple_51
+  - first:
+      213: 3872099541223555547
+    second: worker_purple_52
+  - first:
+      213: -8621695417229433665
+    second: worker_purple_53
+  - first:
+      213: -2357320382820416877
+    second: worker_purple_54
+  - first:
+      213: -3357853516585606056
+    second: worker_purple_55
+  - first:
+      213: -3517814463282052691
+    second: worker_purple_56
+  - first:
+      213: -7395774044673073593
+    second: worker_purple_57
+  - first:
+      213: -2000641867862618646
+    second: worker_purple_58
+  - first:
+      213: -4549224935429094275
+    second: worker_purple_59
+  - first:
+      213: -9199173614432078620
+    second: worker_purple_60
+  - first:
+      213: 942224226337103202
+    second: worker_purple_61
+  - first:
+      213: 1524702414790753716
+    second: worker_purple_62
+  - first:
+      213: 2547855245733375026
+    second: worker_purple_63
+  - first:
+      213: 7314842008821926410
+    second: worker_purple_64
+  - first:
+      213: -8090213580287870208
+    second: worker_purple_65
+  - first:
+      213: 3361911339725467372
+    second: worker_purple_66
+  - first:
+      213: -4580036990059083224
+    second: worker_purple_67
+  - first:
+      213: 3345093750479773335
+    second: worker_purple_68
+  - first:
+      213: 899166547158280758
+    second: worker_purple_69
+  - first:
+      213: -6735390516832629331
+    second: worker_purple_70
+  - first:
+      213: 3557575818266073323
+    second: worker_purple_71
+  - first:
+      213: 749892218488281417
+    second: worker_purple_72
+  - first:
+      213: -3259265573428156768
+    second: worker_purple_73
+  - first:
+      213: -4662213211360651079
+    second: worker_purple_74
+  - first:
+      213: -3636677397943681003
+    second: worker_purple_75
+  - first:
+      213: 3343527580804648838
+    second: worker_purple_76
+  - first:
+      213: 3020011301047326937
+    second: worker_purple_77
+  - first:
+      213: -9150173997646483926
+    second: worker_purple_78
+  - first:
+      213: 8560810772406073791
+    second: worker_purple_79
+  - first:
+      213: -7258571016439889343
+    second: worker_purple_80
+  - first:
+      213: 2004789669801410821
+    second: worker_purple_81
+  - first:
+      213: -7324110703491048731
+    second: worker_purple_82
+  - first:
+      213: -4574312610884430572
+    second: worker_purple_83
+  - first:
+      213: 7482001230219451679
+    second: worker_purple_84
+  - first:
+      213: 6322399408337326245
+    second: worker_purple_85
+  - first:
+      213: 4677726643726568132
+    second: worker_purple_86
+  - first:
+      213: -5420650548775245114
+    second: worker_purple_87
+  - first:
+      213: -1651470240716096803
+    second: worker_purple_88
+  - first:
+      213: -5036410274333407742
+    second: worker_purple_89
+  - first:
+      213: 2632911988229283280
+    second: worker_purple_90
+  - first:
+      213: -6788917615134638076
+    second: worker_purple_91
+  - first:
+      213: 8344922411526413206
+    second: worker_purple_92
+  - first:
+      213: -7281755614329959342
+    second: worker_purple_93
+  - first:
+      213: -8165387797942649257
+    second: worker_purple_94
+  - first:
+      213: 6959978565230427157
+    second: worker_purple_95
+  - first:
+      213: 9013863695378464434
+    second: worker_purple_96
+  - first:
+      213: -2119278318516103555
+    second: worker_purple_97
+  - first:
+      213: -6093240684456373879
+    second: worker_purple_98
+  - first:
+      213: 1008224951795267253
+    second: worker_purple_99
+  - first:
+      213: -2313613218389230507
+    second: worker_purple_100
+  - first:
+      213: 5677789859412238870
+    second: worker_purple_101
+  - first:
+      213: 5258589006887893009
+    second: worker_purple_102
+  - first:
+      213: -9125055410168776261
+    second: worker_purple_103
+  - first:
+      213: 5105728086946958942
+    second: worker_purple_104
+  - first:
+      213: -3155841697095088193
+    second: worker_purple_105
+  - first:
+      213: 625908673245738060
+    second: worker_purple_106
+  - first:
+      213: 2140314415826573758
+    second: worker_purple_107
+  - first:
+      213: 5503251847320883560
+    second: worker_purple_108
+  - first:
+      213: -7819681798112023444
+    second: worker_purple_109
+  - first:
+      213: 3281214229812639100
+    second: worker_purple_110
+  - first:
+      213: 7397116430089493752
+    second: worker_purple_111
+  - first:
+      213: 6688678162436318417
+    second: worker_purple_112
+  - first:
+      213: 7020532282637233588
+    second: worker_purple_113
+  - first:
+      213: -2984533542916581246
+    second: worker_purple_114
+  - first:
+      213: -8545580794506690025
+    second: worker_purple_115
+  - first:
+      213: -5676488032547051716
+    second: worker_purple_116
+  - first:
+      213: -7566563064758572173
+    second: worker_purple_117
+  - first:
+      213: 1094723466821876448
+    second: worker_purple_118
+  - first:
+      213: -5300947692137330633
+    second: worker_purple_119
+  - first:
+      213: -6172932656044271033
+    second: worker_purple_120
+  - first:
+      213: -8313325197103374507
+    second: worker_purple_121
+  - first:
+      213: -7786956740465664632
+    second: worker_purple_122
+  - first:
+      213: -346164949124172401
+    second: worker_purple_123
+  - first:
+      213: 9117381975286247337
+    second: worker_purple_124
+  - first:
+      213: 8683525284139048093
+    second: worker_purple_125
+  - first:
+      213: 7090341654830292238
+    second: worker_purple_126
+  - first:
+      213: 2431179543466717195
+    second: worker_purple_127
+  - first:
+      213: 2851690436933165
+    second: worker_purple_128
+  - first:
+      213: -3271556670723419158
+    second: worker_purple_129
+  - first:
+      213: 355988075825342553
+    second: worker_purple_130
+  - first:
+      213: 1563197288592995754
+    second: worker_purple_131
+  - first:
+      213: 1150649780104263568
+    second: worker_purple_132
+  - first:
+      213: -2636789224662616004
+    second: worker_purple_133
+  - first:
+      213: -2705083067262680222
+    second: worker_purple_134
+  - first:
+      213: 5315155306576825649
+    second: worker_purple_135
+  - first:
+      213: -422727188465608788
+    second: worker_purple_136
+  - first:
+      213: 8540657455487367462
+    second: worker_purple_137
+  - first:
+      213: -6922827699361183231
+    second: worker_purple_138
+  - first:
+      213: -4091145525532344088
+    second: worker_purple_139
+  - first:
+      213: -8678652455170094578
+    second: worker_purple_140
+  - first:
+      213: -6919995279747270489
+    second: worker_purple_141
+  - first:
+      213: 1724660259150216204
+    second: worker_purple_142
+  - first:
+      213: 9140195802847790472
+    second: worker_purple_143
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: worker_purple_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 1337
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f3787e25cab2940800000000000000
+      internalID: 5272497260838993699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df2b0c475ab19f80800000000000000
+      internalID: -8101489370562088999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_2
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8656cc75c7faa0b00800000000000000
+      internalID: 795641232768132456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_3
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 1337
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f8321c39833de90800000000000000
+      internalID: -7002190788379308150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_4
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1337
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e1190f30bf521960800000000000000
+      internalID: 7571219134139666921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_5
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1337
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c8e0b8ec8882460800000000000000
+      internalID: 7217168823538846869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_6
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1336
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed1078168b8636240800000000000000
+      internalID: 4783782370317107678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_7
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3de846d012cf050800000000000000
+      internalID: 5835575558570693611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_8
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1342
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54d927a8277eb470800000000000000
+      internalID: 8412292170461598813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_9
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 1244
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0ae567780677ca0800000000000000
+      internalID: -6019236242034614076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_10
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1247
+        width: 31
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a312c4b1bb7d59c90800000000000000
+      internalID: -7163582433646075590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_11
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 1250
+        width: 31
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0562787d21eedb010800000000000000
+      internalID: 1206382039897941584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_12
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1248
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ff607d19f86bda0800000000000000
+      internalID: -5929394002846089430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_13
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 1249
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd14e3bac0ccabcc0800000000000000
+      internalID: -3694416189519412769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_14
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1245
+        width: 32
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d713b542df1f3e50800000000000000
+      internalID: 6791181751070955474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_15
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1246
+        width: 31
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60dc732a7959f7d0800000000000000
+      internalID: -2884175705237827475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_16
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1248
+        width: 30
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a391186b52ba44c50800000000000000
+      internalID: 6648627128369748282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_17
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1252
+        width: 33
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b84a888c508c320800000000000000
+      internalID: 2578317145513692038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_18
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1156
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389449770c1dc7c60800000000000000
+      internalID: 7817353677778471299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_19
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 1161
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0298f6a0b2757860800000000000000
+      internalID: 7527048455260770827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_20
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1159
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7221589a045a451b0800000000000000
+      internalID: -5668724333812051417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_21
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 1156
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0517f6591b39e0340800000000000000
+      internalID: 4831961841140724048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_22
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1161
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 296173f0d44d2d770800000000000000
+      internalID: 8634196863055500946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_23
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1159
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd37ba9fd7a99c330800000000000000
+      internalID: 3731683632103519197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_24
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1160
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42034bc54080b24a0800000000000000
+      internalID: -6617186412662607836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_25
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1162
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c99900aef3efd00800000000000000
+      internalID: 1008313640842533941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_26
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 1166
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13220bc919f7258f0800000000000000
+      internalID: -553239540837375439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_27
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 1072
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81a59b17d5f959d0800000000000000
+      internalID: -2784924590322376309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_28
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 1073
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae23f111456833df0800000000000000
+      internalID: -201669862678908182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_29
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1069
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b366a946a9373ee90800000000000000
+      internalID: -6997622289053620677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_30
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1068
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615d36ea955ae0490800000000000000
+      internalID: -7778097701825817322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_31
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1071
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b074eeb0d4b283710800000000000000
+      internalID: 1673134871480780555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_32
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1074
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de43dae44ddbafd90800000000000000
+      internalID: -7063124346026511123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_33
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 1071
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef75583c8c700000800000000000000
+      internalID: 136941682393064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_34
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 1073
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3372892ae02f25aa0800000000000000
+      internalID: -6173605994500184269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_35
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1077
+        width: 34
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a080dd757ee51960800000000000000
+      internalID: 7572220536882757800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_36
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 985
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23c3779695f6ec30800000000000000
+      internalID: 4388464914053972781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_37
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 985
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166664f1e68f725e0800000000000000
+      internalID: -1934304363077540255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_38
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 985
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd07907dc54ea0fc0800000000000000
+      internalID: -3527756270695517985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_39
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 985
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db532ffc60d708710800000000000000
+      internalID: 1693490928103339453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_40
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdebc510614416d60800000000000000
+      internalID: 7881655684177903324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_41
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aca992add4a075a0800000000000000
+      internalID: -6525534588237140830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_42
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 984
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365253262d16288a0800000000000000
+      internalID: -6304368972146596509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_43
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 219e041e3c5c27100800000000000000
+      internalID: 104363186471364882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_44
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 990
+        width: 29
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b914ab66acf6ea0800000000000000
+      internalID: -5877256446134871173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_45
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 894
+        width: 34
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14b8aff2ddd13e5f0800000000000000
+      internalID: -728705878873961663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_46
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 895
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e65171494bab360800000000000000
+      internalID: 7186254703558487672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_47
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 899
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a9b0a26d8bbdc10800000000000000
+      internalID: 2079458882929531394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_48
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 898
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f935231c6c0a16060800000000000000
+      internalID: 6945008875887285151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_49
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 900
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f0514c049abf4a0800000000000000
+      internalID: -6558462336702279786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_50
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 898
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1899c2d86019140800000000000000
+      internalID: 4724564687496774050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_51
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 897
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964513e7ac1ac02c0800000000000000
+      internalID: -4464015239558376343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_52
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 899
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd1459974067cb530800000000000000
+      internalID: 3872099541223555547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_53
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 902
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb42d6e92b5995880800000000000000
+      internalID: -8621695417229433665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_54
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 807
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3928338f99d194fd0800000000000000
+      internalID: -2357320382820416877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 810
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8546e1074028661d0800000000000000
+      internalID: -3357853516585606056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_56
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 812
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1875242663e2fc0800000000000000
+      internalID: -3517814463282052691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_57
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 807
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e153cd0beec5990800000000000000
+      internalID: -7395774044673073593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_58
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 810
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed464f22da4c34e0800000000000000
+      internalID: -2000641867862618646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_59
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 812
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7446682608edd0c0800000000000000
+      internalID: -4549224935429094275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_60
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 812
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e431a44658f55080800000000000000
+      internalID: -9199173614432078620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_61
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 814
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d179511f3731d00800000000000000
+      internalID: 942224226337103202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_62
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 817
+        width: 34
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd78cd94c4d82510800000000000000
+      internalID: 1524702414790753716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_63
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 722
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23cad0dc8dccb5320800000000000000
+      internalID: 2547855245733375026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_64
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 724
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a8fe32d0a838560800000000000000
+      internalID: 7314842008821926410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_65
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 722
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b76edcc99c9bf80800000000000000
+      internalID: -8090213580287870208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_66
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 718
+        width: 35
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceea1b22d88e7ae20800000000000000
+      internalID: 3361911339725467372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_67
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 719
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a0165af907070c0800000000000000
+      internalID: -4580036990059083224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_68
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 723
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ed9b10b092c6e20800000000000000
+      internalID: 3345093750479773335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_69
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 721
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63aa84de53b7a7c00800000000000000
+      internalID: 899166547158280758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_70
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 724
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dad08a4b2061782a0800000000000000
+      internalID: -6735390516832629331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_71
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 727
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be8d44d9b5c0f5130800000000000000
+      internalID: 3557575818266073323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_72
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 633
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 949d2d6eff6286a00800000000000000
+      internalID: 749892218488281417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_73
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a6a723ba33c4c2d0800000000000000
+      internalID: -3259265573428156768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_74
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b817b529cd7c4fb0800000000000000
+      internalID: -4662213211360651079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_75
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 633
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51000ecac2de78dc0800000000000000
+      internalID: -3636677397943681003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_76
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 633
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f0596be98966e20800000000000000
+      internalID: 3343527580804648838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_77
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 633
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d85790174c39e920800000000000000
+      internalID: 3020011301047326937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_78
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 632
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ee3459a3d040180800000000000000
+      internalID: -9150173997646483926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_79
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9f9965a0c1ec670800000000000000
+      internalID: 8560810772406073791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_80
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 638
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142872c3e10644b90800000000000000
+      internalID: -7258571016439889343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_81
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 540
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501c2e5359172db10800000000000000
+      internalID: 2004789669801410821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_82
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 543
+        width: 31
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea97c6be188b5a90800000000000000
+      internalID: -7324110703491048731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_83
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 546
+        width: 31
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415d4a88ae6c480c0800000000000000
+      internalID: -4574312610884430572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_84
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 544
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d14404a7865d760800000000000000
+      internalID: 7482001230219451679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_85
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 545
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0161ea3ccadb750800000000000000
+      internalID: 6322399408337326245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_86
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 541
+        width: 32
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cac3bb499f9ae040800000000000000
+      internalID: 4677726643726568132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_87
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 542
+        width: 31
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6caa9b4bb0bf5c4b0800000000000000
+      internalID: -5420650548775245114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_88
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 544
+        width: 30
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddafcf0e09cc419e0800000000000000
+      internalID: -1651470240716096803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_89
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 548
+        width: 33
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206ca3f1a831b1ab0800000000000000
+      internalID: -5036410274333407742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_90
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 452
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd1647e08bf98420800000000000000
+      internalID: 2632911988229283280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_91
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 457
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4000284f56be8c1a0800000000000000
+      internalID: -6788917615134638076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_92
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 455
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b5a3158be1fc370800000000000000
+      internalID: 8344922411526413206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_93
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 452
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c08a269d102fa90800000000000000
+      internalID: -7281755614329959342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_94
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 457
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75eb1525f07beae80800000000000000
+      internalID: -8165387797942649257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_95
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 455
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c74e821afc69060800000000000000
+      internalID: 6959978565230427157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_96
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 456
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2beb2d0064da71d70800000000000000
+      internalID: 9013863695378464434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_97
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 458
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7619a4099fc692e0800000000000000
+      internalID: -2119278318516103555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_98
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 462
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981150081e5707ba0800000000000000
+      internalID: -6093240684456373879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_99
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 368
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b63179704fedfd00800000000000000
+      internalID: 1008224951795267253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_100
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 369
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55cf242390564efd0800000000000000
+      internalID: -2313613218389230507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_101
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 365
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612e49f7bcf8bce40800000000000000
+      internalID: 5677789859412238870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_102
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 364
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 118b35f27d24af840800000000000000
+      internalID: 5258589006887893009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_103
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 367
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb93229737a4d5180800000000000000
+      internalID: -9125055410168776261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_104
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 370
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e453ec4a03bd640800000000000000
+      internalID: 5105728086946958942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_105
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 367
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7084562b23434d0800000000000000
+      internalID: -3155841697095088193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_106
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 369
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c44f5a24f9cafa800800000000000000
+      internalID: 625908673245738060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_107
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 373
+        width: 34
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb99dfe0f9ce3bd10800000000000000
+      internalID: 2140314415826573758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_108
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 281
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861d21dc56a7f5c40800000000000000
+      internalID: 5503251847320883560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_109
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 281
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ce1f6c5d8ea7390800000000000000
+      internalID: -7819681798112023444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_110
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 281
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7570f715f6398d20800000000000000
+      internalID: 3281214229812639100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_111
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 281
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fc90b99336d7a660800000000000000
+      internalID: 7397116430089493752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_112
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4ede0c955f2dc50800000000000000
+      internalID: 6688678162436318417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_113
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd21c82ae0fd6160800000000000000
+      internalID: 7020532282637233588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_114
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 280
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28818323e8ec496d0800000000000000
+      internalID: -2984533542916581246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_115
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71247083b8ff76980800000000000000
+      internalID: -8545580794506690025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_116
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 286
+        width: 29
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37e640b5301931b0800000000000000
+      internalID: -5676488032547051716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_117
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 190
+        width: 34
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b69726bfa2ef690800000000000000
+      internalID: -7566563064758572173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_118
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 191
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eab337613d313f00800000000000000
+      internalID: 1094723466821876448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_119
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 195
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7384a3dd8204f66b0800000000000000
+      internalID: -5300947692137330633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_120
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 194
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a92167476555aa0800000000000000
+      internalID: -6172932656044271033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_121
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 196
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f595477c221ac80800000000000000
+      internalID: -8313325197103374507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_122
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 194
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88dd5330a1c2fe390800000000000000
+      internalID: -7786956740465664632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_123
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 193
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8533c510dc223bf0800000000000000
+      internalID: -346164949124172401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_124
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 195
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af6c7eb992778e70800000000000000
+      internalID: 9117381975286247337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_125
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 198
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9c1b371d34128870800000000000000
+      internalID: 8683525284139048093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_126
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 103
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d90583b24f56260800000000000000
+      internalID: 7090341654830292238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_127
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 106
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00b781f9e84db120800000000000000
+      internalID: 2431179543466717195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_128
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 108
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d26b08be8912a0000800000000000000
+      internalID: 2851690436933165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_129
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 103
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae398fa9a881992d0800000000000000
+      internalID: -3271556670723419158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_130
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 106
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95828d3d449b0f400800000000000000
+      internalID: 355988075825342553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_131
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 108
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5707cd6a791b510800000000000000
+      internalID: 1563197288592995754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_132
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 108
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097fefbe0ede7ff00800000000000000
+      internalID: 1150649780104263568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_133
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 110
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c383864ab2e386bd0800000000000000
+      internalID: -2636789224662616004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_134
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 113
+        width: 34
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26342ef484d957ad0800000000000000
+      internalID: -2705083067262680222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_135
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 18
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d4b86279933c940800000000000000
+      internalID: 5315155306576825649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_136
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 20
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca79b9e9cdb222af0800000000000000
+      internalID: -422727188465608788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_137
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 18
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 629bd9694b2868670800000000000000
+      internalID: 8540657455487367462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_138
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 14
+        width: 35
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10a875ad2ec2def90800000000000000
+      internalID: -6922827699361183231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_139
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 15
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0473202d45937c0800000000000000
+      internalID: -4091145525532344088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_140
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 19
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ac380d29b3f8780800000000000000
+      internalID: -8678652455170094578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_141
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 17
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a8b84fe4fc37ff90800000000000000
+      internalID: -6919995279747270489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_142
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 20
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0cb1e83e593fe710800000000000000
+      internalID: 1724660259150216204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_purple_143
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 23
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8854246e7af78de70800000000000000
+      internalID: 9140195802847790472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      worker_purple_0: 5272497260838993699
+      worker_purple_1: -8101489370562088999
+      worker_purple_10: -7163582433646075590
+      worker_purple_100: -2313613218389230507
+      worker_purple_101: 5677789859412238870
+      worker_purple_102: 5258589006887893009
+      worker_purple_103: -9125055410168776261
+      worker_purple_104: 5105728086946958942
+      worker_purple_105: -3155841697095088193
+      worker_purple_106: 625908673245738060
+      worker_purple_107: 2140314415826573758
+      worker_purple_108: 5503251847320883560
+      worker_purple_109: -7819681798112023444
+      worker_purple_11: 1206382039897941584
+      worker_purple_110: 3281214229812639100
+      worker_purple_111: 7397116430089493752
+      worker_purple_112: 6688678162436318417
+      worker_purple_113: 7020532282637233588
+      worker_purple_114: -2984533542916581246
+      worker_purple_115: -8545580794506690025
+      worker_purple_116: -5676488032547051716
+      worker_purple_117: -7566563064758572173
+      worker_purple_118: 1094723466821876448
+      worker_purple_119: -5300947692137330633
+      worker_purple_12: -5929394002846089430
+      worker_purple_120: -6172932656044271033
+      worker_purple_121: -8313325197103374507
+      worker_purple_122: -7786956740465664632
+      worker_purple_123: -346164949124172401
+      worker_purple_124: 9117381975286247337
+      worker_purple_125: 8683525284139048093
+      worker_purple_126: 7090341654830292238
+      worker_purple_127: 2431179543466717195
+      worker_purple_128: 2851690436933165
+      worker_purple_129: -3271556670723419158
+      worker_purple_13: -3694416189519412769
+      worker_purple_130: 355988075825342553
+      worker_purple_131: 1563197288592995754
+      worker_purple_132: 1150649780104263568
+      worker_purple_133: -2636789224662616004
+      worker_purple_134: -2705083067262680222
+      worker_purple_135: 5315155306576825649
+      worker_purple_136: -422727188465608788
+      worker_purple_137: 8540657455487367462
+      worker_purple_138: -6922827699361183231
+      worker_purple_139: -4091145525532344088
+      worker_purple_14: 6791181751070955474
+      worker_purple_140: -8678652455170094578
+      worker_purple_141: -6919995279747270489
+      worker_purple_142: 1724660259150216204
+      worker_purple_143: 9140195802847790472
+      worker_purple_15: -2884175705237827475
+      worker_purple_16: 6648627128369748282
+      worker_purple_17: 2578317145513692038
+      worker_purple_18: 7817353677778471299
+      worker_purple_19: 7527048455260770827
+      worker_purple_2: 795641232768132456
+      worker_purple_20: -5668724333812051417
+      worker_purple_21: 4831961841140724048
+      worker_purple_22: 8634196863055500946
+      worker_purple_23: 3731683632103519197
+      worker_purple_24: -6617186412662607836
+      worker_purple_25: 1008313640842533941
+      worker_purple_26: -553239540837375439
+      worker_purple_27: -2784924590322376309
+      worker_purple_28: -201669862678908182
+      worker_purple_29: -6997622289053620677
+      worker_purple_3: -7002190788379308150
+      worker_purple_30: -7778097701825817322
+      worker_purple_31: 1673134871480780555
+      worker_purple_32: -7063124346026511123
+      worker_purple_33: 136941682393064
+      worker_purple_34: -6173605994500184269
+      worker_purple_35: 7572220536882757800
+      worker_purple_36: 4388464914053972781
+      worker_purple_37: -1934304363077540255
+      worker_purple_38: -3527756270695517985
+      worker_purple_39: 1693490928103339453
+      worker_purple_4: 7571219134139666921
+      worker_purple_40: 7881655684177903324
+      worker_purple_41: -6525534588237140830
+      worker_purple_42: -6304368972146596509
+      worker_purple_43: 104363186471364882
+      worker_purple_44: -5877256446134871173
+      worker_purple_45: -728705878873961663
+      worker_purple_46: 7186254703558487672
+      worker_purple_47: 2079458882929531394
+      worker_purple_48: 6945008875887285151
+      worker_purple_49: -6558462336702279786
+      worker_purple_5: 7217168823538846869
+      worker_purple_50: 4724564687496774050
+      worker_purple_51: -4464015239558376343
+      worker_purple_52: 3872099541223555547
+      worker_purple_53: -8621695417229433665
+      worker_purple_54: -2357320382820416877
+      worker_purple_55: -3357853516585606056
+      worker_purple_56: -3517814463282052691
+      worker_purple_57: -7395774044673073593
+      worker_purple_58: -2000641867862618646
+      worker_purple_59: -4549224935429094275
+      worker_purple_6: 4783782370317107678
+      worker_purple_60: -9199173614432078620
+      worker_purple_61: 942224226337103202
+      worker_purple_62: 1524702414790753716
+      worker_purple_63: 2547855245733375026
+      worker_purple_64: 7314842008821926410
+      worker_purple_65: -8090213580287870208
+      worker_purple_66: 3361911339725467372
+      worker_purple_67: -4580036990059083224
+      worker_purple_68: 3345093750479773335
+      worker_purple_69: 899166547158280758
+      worker_purple_7: 5835575558570693611
+      worker_purple_70: -6735390516832629331
+      worker_purple_71: 3557575818266073323
+      worker_purple_72: 749892218488281417
+      worker_purple_73: -3259265573428156768
+      worker_purple_74: -4662213211360651079
+      worker_purple_75: -3636677397943681003
+      worker_purple_76: 3343527580804648838
+      worker_purple_77: 3020011301047326937
+      worker_purple_78: -9150173997646483926
+      worker_purple_79: 8560810772406073791
+      worker_purple_8: 8412292170461598813
+      worker_purple_80: -7258571016439889343
+      worker_purple_81: 2004789669801410821
+      worker_purple_82: -7324110703491048731
+      worker_purple_83: -4574312610884430572
+      worker_purple_84: 7482001230219451679
+      worker_purple_85: 6322399408337326245
+      worker_purple_86: 4677726643726568132
+      worker_purple_87: -5420650548775245114
+      worker_purple_88: -1651470240716096803
+      worker_purple_89: -5036410274333407742
+      worker_purple_9: -6019236242034614076
+      worker_purple_90: 2632911988229283280
+      worker_purple_91: -6788917615134638076
+      worker_purple_92: 8344922411526413206
+      worker_purple_93: -7281755614329959342
+      worker_purple_94: -8165387797942649257
+      worker_purple_95: 6959978565230427157
+      worker_purple_96: 9013863695378464434
+      worker_purple_97: -2119278318516103555
+      worker_purple_98: -6093240684456373879
+      worker_purple_99: 1008224951795267253
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

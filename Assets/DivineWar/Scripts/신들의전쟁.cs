@@ -49,6 +49,12 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
     [SerializeField] SpriteRenderer[] 추가제재소슬롯;
     [SerializeField] 메뉴버튼[] 채굴시설버튼;
     Sprite[] 채굴시설그림;
+    [SerializeField] SpriteRenderer[] 천막슬롯;
+    [SerializeField] 메뉴버튼 천막버튼;
+    Sprite[] 천막그림;
+    [SerializeField] SpriteRenderer[] 신규훈련소슬롯;
+    [SerializeField] 메뉴버튼[] 신규훈련소버튼;
+    Sprite[] 신규병과동작프레임, 신규훈련소그림;
     [SerializeField] Sprite[] 병과그림;
     Sprite[] 병과동작프레임;
     [SerializeField] Sprite 나무울타리가로, 나무울타리세로, 돌울타리가로, 돌울타리세로;
@@ -136,7 +142,12 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
     float 모닥불범위종료;
     VisualElement 뿌리, 전장표시, 지도;
     Label 미니맵좌표, 킬로그;
+    readonly Label[] 왕닉네임 = new Label[2];
+    readonly Dictionary<(Sprite 원본, int 색), Sprite> 진영색프레임들 = new();
+    readonly Dictionary<(string 유닛, int 색), Texture2D> 진영색그림판들 = new();
+    static readonly string[] 추가진영색이름 = { "blue", "gold", "purple", "lime" };
     string 표시좌표;
+    int 미니맵수풀제거수;
     int 표시처치순번 = -1;
     int 표시처치수 = -1;
     VisualElement 사망화면;
@@ -263,10 +274,14 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         전장표시.style.unityFont = 도움.font.sourceFontFile;
         지도 = 뿌리.Q("minimap");
         미니맵좌표 = 뿌리.Q<Label>("minimap-coordinates");
+        for (int 팀 = 0; 팀 < 왕닉네임.Length; 팀++)
+        {
+            왕닉네임[팀] = 뿌리.Q<Label>($"king-name-{팀}");
+            왕닉네임[팀].style.unityFont = 도움.font.sourceFontFile;
+        }
         킬로그 = 뿌리.Q<Label>("kill-feed");
         미니맵좌표.style.unityFont = 도움.font.sourceFontFile;
         킬로그.style.unityFont = 도움.font.sourceFontFile;
-        뿌리.Q<Label>("match-version").text = "v" + Application.version;
         if (안개 != null) 지도표시준비();
         범위룬 ??= Resources.Load<Texture2D>("range-rune");
         급발진검그림 ??= Resources.Load<Texture2D>("rapid-sword");
@@ -357,6 +372,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             발소리미리읽기(왕흙발소리);
             발소리미리읽기(왕진흙발소리);
         }
+        신규병과동작프레임 = Resources.LoadAll<Sprite>("Buildings/demolition_shield_motion").OrderBy(그림 => 그림.name, StringComparer.Ordinal).ToArray();
         병과동작프레임 = Resources.LoadAll<Sprite>("Buildings/specialist_motion");
         Array.Sort(병과동작프레임, (왼쪽, 오른쪽) => StringComparer.Ordinal.Compare(왼쪽.name, 오른쪽.name));
         건설소리준비();
@@ -397,21 +413,25 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
     void 규칙준비()
     {
         int 시드 = UnityEngine.Random.Range(1, int.MaxValue);
-        지도준비(시드);
+        지도준비(시드, 입장?.지도크기 ?? 100);
         var 위치들 = Array.ConvertAll(시작지점들, 지점 => (Vector2)지점.position);
         규칙 = new 전장규칙(전장자원들, 길찾기, 위치들, 입장?.청록직업 ?? 왕직업.지휘관,
             입장?.적색직업 ?? 왕직업.아처, 시드,
             입장?.청록장착 ?? 왕직업목록.기본장착, 입장?.적색장착 ?? 왕직업목록.기본장착,
-            디버그연습전: !멀티 && !전장입장.서버빌드 && 입장?.디버그연습전 == true);
+            디버그연습전: !멀티 && !전장입장.서버빌드 && 입장?.디버그연습전 == true,
+            자원생성률: 입장?.자원생성률 ?? 100, 회관체력률: 입장?.회관체력률 ?? 100,
+            보호시간: 입장?.보호시간 ?? 0, 지도크기: 입장?.지도크기 ?? 100);
+        규칙.상태.플레이어이름 = 입장?.닉네임들;
+        규칙.상태.진영색 = 입장?.색들;
         규칙.시련배치(Array.ConvertAll(시련들 ?? Array.Empty<시련표식>(), 표식 => (Vector2)표식.transform.position));
         상태 = 규칙.상태;
     }
 
-    void 지도준비(int 시드)
+    void 지도준비(int 시드, int 지도크기)
     {
         if (지형 != null) return;
         지형 = new 전장지형(바닥타일맵, 장애물타일맵, 지형타일맵, 해변타일, 흙타일, 자원들, 전술지형,
-            !전장입장.서버빌드, 숲나무프리팹, 시드, 해안타일맵);
+            !전장입장.서버빌드, 숲나무프리팹, 시드, 해안타일맵, 지도크기);
         길찾기 = new 격자길찾기(바닥타일맵, 장애물타일맵, 지형);
         if (전장입장.서버빌드) return;
         자원그림 = Array.ConvertAll(전장자원들, 지점 =>
@@ -435,6 +455,20 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         Array.Resize(ref 슬롯, 전장규칙.전체칸);
         깃발슬롯준비();
         채굴시설준비();
+        신규훈련소그림 = Resources.LoadAll<Sprite>("Buildings/demolition_shield_schools").OrderBy(그림 => 그림.name, StringComparer.Ordinal).ToArray();
+        천막그림 = Resources.LoadAll<Sprite>("Buildings/tents").OrderBy(그림 => 그림.name, StringComparer.Ordinal).ToArray();
+        for (int i = 0; i < 천막슬롯.Length; i++)
+        {
+            천막슬롯[i].enabled = false;
+            슬롯[전장규칙.천막시작칸 + i] = 천막슬롯[i];
+        }
+        천막버튼.onClick.AddListener(() => 행동고르기(전장규칙.천막건설));
+        for (int i = 0; i < 신규훈련소슬롯.Length; i++) 슬롯[전장규칙.신규훈련소시작칸 + i] = 신규훈련소슬롯[i];
+        for (int i = 0; i < 신규훈련소버튼.Length; i++)
+        {
+            int 건설번호 = 전장규칙.철거인건설 + i;
+            신규훈련소버튼[i].onClick.AddListener(() => 행동고르기(건설번호));
+        }
         for (int 팀 = 0; 팀 < 추가제재소슬롯.Length; 팀++)
         {
             var 그림 = 추가제재소슬롯[팀];
@@ -609,6 +643,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
 
     void OnDestroy()
     {
+        foreach (var 그림 in 진영색프레임들.Values) Destroy(그림);
         if (하단안내재질 != null) Destroy(하단안내재질);
         if (상태창?.오브젝트 != null) Destroy(상태창.오브젝트);
         안개?.Dispose();
@@ -701,8 +736,8 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             }
         }
         bool 진행중 = 상태.승자 < 0;
-        if (진행중) 규칙진행(초, false);
-        if (상태.승자 >= 0 && ((연결.방주인 || 결과확인[0]) && 결과확인[1] || (결과대기 += 초) > 15f))
+        if (진행중) 규칙진행(초, 입장?.AI상대 == true);
+        if (상태.승자 >= 0 && ((연결.방주인 && 입장?.AI상대 == true) || (연결.방주인 || 결과확인[0]) && 결과확인[1] || (결과대기 += 초) > 15f))
         {
             if (연결.전용서버)
             {
@@ -754,7 +789,8 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
                 if (받은상태?.대상들?.Length == 전장규칙.전체칸 && 받은상태.진영들?.Length == 2 && 받은상태.지도시드 > 0
                     && (상태 == null || 받은상태.지도시드 == 상태.지도시드))
                 {
-                    지도준비(받은상태.지도시드);
+                    if (받은상태.지도크기 is < 90 or > 125) return;
+                    지도준비(받은상태.지도시드, 받은상태.지도크기);
                     if (받은상태.자원잔량?.Length != 전장자원들.Length
                         || 받은상태.자원재생완료시각?.Length != 전장자원들.Length)
                     {
@@ -784,6 +820,11 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
                                 짐승.등장번호 != 0 && !짐승.전리품 && 짐승등장번호[i] == 짐승.등장번호, 보간길이);
                         }
                     }
+                    for (int i = 0; i < 전장자원들.Length; i++)
+                        if (받은상태.자원잔량[i] < 0 && (상태 == null || 상태.자원잔량[i] >= 0))
+                            길찾기.채집원제거(전장자원들[i].위치, 전장자원들[i].숲나무);
+                    for (int i = 상태?.제거된수풀?.Count ?? 0; i < (받은상태.제거된수풀?.Count ?? 0); i++)
+                        지형.수풀제거(받은상태.제거된수풀[i]);
                     상태 = 받은상태;
                     for (int i = 자원들.Length; i < 전장자원들.Length; i++)
                         길찾기.숲나무반영(전장자원들[i].위치, 상태.자원잔량[i] > 0);
@@ -958,17 +999,65 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         정보갱신(주민호버번호, 호버번호);
         선택훈련안내갱신();
         주민패널.갱신(상태, 내팀);
+        왕닉네임갱신();
         전장표시.MarkDirtyRepaint();
         지도.MarkDirtyRepaint();
+    }
+
+    int 팀색번호(int 팀) => 상태.진영색?.Length == 2 && 팀 is 0 or 1
+        ? Mathf.Clamp(상태.진영색[팀], 0, 전장입장.진영색들.Length - 1) : 팀;
+
+    Color 팀색(int 팀) => 팀 is 0 or 1 ? 전장입장.진영색들[팀색번호(팀)] : 적색;
+
+    Sprite 진영색스프라이트(Sprite 원본, string 유닛, int 색)
+    {
+        if (원본 == null || 색 is < 2 or > 5) return 원본;
+        if (진영색프레임들.TryGetValue((원본, 색), out var 프레임)) return 프레임;
+        if (!진영색그림판들.TryGetValue((유닛, 색), out var 그림판))
+        {
+            그림판 = Resources.Load<Texture2D>($"Teams/{유닛}_{추가진영색이름[색 - 2]}");
+            진영색그림판들[(유닛, 색)] = 그림판;
+        }
+        if (그림판 == null || 그림판.width != 원본.texture.width || 그림판.height != 원본.texture.height) return 원본;
+        var 크기 = 원본.rect.size;
+        프레임 = Sprite.Create(그림판, 원본.rect, 원본.pivot / 크기, 원본.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+        진영색프레임들[(원본, 색)] = 프레임;
+        return 프레임;
+    }
+
+    void 왕닉네임갱신()
+    {
+        for (int 팀 = 0; 팀 < 왕닉네임.Length; 팀++)
+        {
+            var 글 = 왕닉네임[팀];
+            var 왕 = 슬롯[전장규칙.왕번호(팀)];
+            var 이름 = 상태.플레이어이름?.Length == 2 ? 상태.플레이어이름[팀] : null;
+            bool 보임 = 멀티 && 왕.enabled && 상태.대상들[전장규칙.왕번호(팀)].생존 && !string.IsNullOrEmpty(이름);
+            var 위치 = 보임 ? 위치변환((Vector2)왕.transform.position + Vector2.up * 1.75f) : default;
+            보임 &= 전장표시.contentRect.Contains(위치);
+            글.style.display = 보임 ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!보임) continue;
+            글.text = 이름;
+            글.style.color = 팀색(팀);
+            var 패널위치 = 전장표시.ChangeCoordinatesTo(글.parent, 위치);
+            글.style.left = 패널위치.x - 110;
+            글.style.top = 패널위치.y - 11;
+        }
     }
 
     void 탐사갱신()
     {
         float 현재시간 = Time.unscaledTime;
-        if (안개.갱신(상태.대상들, 내팀, 현재시간, 상태.지대들))
+        if (안개.갱신(상태, 내팀, 현재시간))
             for (int i = 0; i < 자원그림.Length; i++)
                 if (자원그림[i] != null) 자원그림[i].forceRenderingOff = !안개.탐사됨(전장자원들[i].위치);
-        if (안개.페이드갱신(현재시간) && 지도.panel != null)
+        bool 지형변경 = 상태.제거된수풀?.Count > 미니맵수풀제거수;
+        if (지형변경)
+        {
+            안개.제거된수풀반영(상태.제거된수풀, 미니맵수풀제거수);
+            미니맵수풀제거수 = 상태.제거된수풀.Count;
+        }
+        if ((안개.페이드갱신(현재시간) || 지형변경) && 지도.panel != null)
             RuntimePanelUtils.SetTextureDirty(지도.panel, 안개.전장지도);
     }
 
@@ -1102,6 +1191,9 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         전장규칙.돌울타리건설 => 울타리그림(대상종류.돌울타리, 배치세로),
         전장규칙.모닥불건설 => 슬롯[전장규칙.모닥불번호(내팀)].sprite,
         전장규칙.깃발건설 => 깃발그림[내팀 * 8],
+        전장규칙.천막건설 => 천막그림[내팀],
+        전장규칙.철거인건설 => 신규훈련소그림[내팀],
+        전장규칙.방패병건설 => 신규훈련소그림[2 + 내팀],
         >= 전장규칙.채석장건설 and <= 전장규칙.미네랄채굴장건설 => 채굴시설그림[(종류 - 전장규칙.채석장건설) * 16 + 내팀 * 8],
         >= 전장규칙.브루저건설 and <= 전장규칙.점프건설 => 시설그림[(종류 - 전장규칙.브루저건설) * 16 + 내팀 * 8],
         _ => 슬롯[전장규칙.왕번호(내팀) + 2 + 종류 * 2].sprite
@@ -1130,6 +1222,14 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
                 {
                     var 건물 = 상태.대상들[번호];
                     명령전달(명령종류.건물철거, 건물.위치, 번호, 건물번호: 건물.건물번호);
+                }
+                else if (짐승 < 0)
+                {
+                    int 자원 = 채집대상(위치, 0, 고갈포함: true);
+                    if (자원 >= 0 && 전장규칙.건설영역안(상태, 내팀, 전장자원들[자원].위치))
+                        명령전달(명령종류.자원제거, 위치, 자원);
+                    else if (지형.수풀인가(위치) && 전장규칙.건설영역안(상태, 내팀, 길찾기.중심정렬(위치)))
+                        명령전달(명령종류.수풀제거, 위치);
                 }
             }
             else 우클릭명령(위치);
@@ -1311,6 +1411,11 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             망치커서표시(false);
             return;
         }
+        if (!지도입력 && 선택부대.Count > 0)
+        {
+            int 자원 = 채집대상(위치, 클릭여유);
+            if (자원 >= 0) { 선택부대명령(위치, 자원); return; }
+        }
         if (!지도입력 && (상호작용(0) || 상호작용(클릭여유))) return;
         if (!키보드이동) 명령전달(명령종류.이동, 위치, 지도입력: 지도입력);
 
@@ -1439,7 +1544,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
                 유닛클릭선택(대상번호, true);
             return;
         }
-        if (선택부대.Count > 1 && 전장규칙.수풀은신안(상태, 지형, 위치))
+        if (자원 < 0 && 선택부대.Count > 1 && 전장규칙.수풀은신안(상태, 지형, 위치))
         {
             int 직접 = 클릭후보(위치, 0).직접;
             if (직접 < 0 || !적클릭대상(상태.대상들[직접]))
@@ -1593,7 +1698,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         if (선택부대.Count == 0) return;
         var 부대 = new int[선택부대.Count];
         선택부대.CopyTo(부대);
-        if (자원 >= 0 && 선택주민있음())
+        if (자원 >= 0)
             명령전달(명령종류.채집, 위치, 자원, 부대);
         else 명령전달(명령종류.부대이동, 위치, 부대: 부대, 지도입력: 지도입력);
     }
@@ -1645,13 +1750,13 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         return (직접, 결과, 적유닛);
     }
 
-    int 채집대상(Vector2 위치, float 여유)
+    int 채집대상(Vector2 위치, float 여유, bool 고갈포함 = false)
     {
         int 결과 = -1;
         float 거리 = float.PositiveInfinity;
         for (int i = 0; i < 전장자원들.Length; i++)
         {
-            if (상태.자원잔량[i] <= 0 || !안개.탐사됨(전장자원들[i].위치)) continue;
+            if (상태.자원잔량[i] < (고갈포함 ? 0 : 1) || !안개.탐사됨(전장자원들[i].위치)) continue;
             float 후보 = Vector2.Distance(위치, (Vector2)전장자원들[i].위치 + Vector2.up * .5f);
             if (후보 >= 거리) continue;
             if (후보 >= 1.42f + 여유)
@@ -1793,14 +1898,9 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
     {
         if (지도포인터.HasValue) return;
         var 현재 = 전장카메라.transform.position;
-        Vector2 방향 = Vector2.zero;
-        if (Application.isFocused && Mouse.current != null && 현재마우스.x > -48 && 현재마우스.x < Screen.width + 48
-            && 현재마우스.y > -48 && 현재마우스.y < Screen.height + 48)
-        {
-            const int 여백 = 12;
-            방향.x = 현재마우스.x <= 여백 ? -1 : 현재마우스.x >= Screen.width - 여백 ? 1 : 0;
-            방향.y = 현재마우스.y <= 여백 ? -1 : 현재마우스.y >= Screen.height - 여백 ? 1 : 0;
-        }
+        var 방향 = Application.isFocused && Mouse.current != null
+            ? 화면끝이동방향(현재마우스, 전장카메라.pixelRect, new Vector2(Screen.width, Screen.height))
+            : Vector2.zero;
         if (방향 != Vector2.zero || 카메라추적번호 >= 0 && !유닛추적가능(카메라추적번호))
         {
             자동추적 = false;
@@ -1814,6 +1914,24 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         전장카메라.transform.position = 자동추적
             ? Vector3.Lerp(현재, 카메라한계(목표), 1 - Mathf.Exp(-9 * 초))
             : 카메라한계(목표);
+    }
+
+    static Vector2 화면끝이동방향(Vector2 포인터, Rect 전장영역, Vector2 화면크기)
+    {
+        const float 화면밖허용 = 48f;
+        // Include any bars around the camera viewport, but stop once the pointer leaves the game window.
+        if (전장영역.width <= 0 || 전장영역.height <= 0
+            || !(포인터.x > -화면밖허용 && 포인터.x < 화면크기.x + 화면밖허용
+                && 포인터.y > -화면밖허용 && 포인터.y < 화면크기.y + 화면밖허용)) return Vector2.zero;
+
+        static float 축방향(float 위치, float 시작, float 길이)
+        {
+            float 여백 = Mathf.Min(길이 * .25f, Mathf.Clamp(길이 * .02f, 16f, 72f));
+            if (위치 <= 시작 + 여백) return -1;
+            return 위치 >= 시작 + 길이 - 여백 ? 1 : 0;
+        }
+
+        return new Vector2(축방향(포인터.x, 전장영역.xMin, 전장영역.width), 축방향(포인터.y, 전장영역.yMin, 전장영역.height));
     }
 
     bool 대상표시(전장대상 대상) =>
@@ -1839,6 +1957,9 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
     }
 
     bool 정찰범위(Vector2 위치) => 전장규칙.정찰범위(상태, 내팀, 위치);
+
+    bool 전장위치보임(Vector2 위치) => 정찰범위(위치)
+        || 안개.탐사됨(위치) && !지형.수풀뒤시야(상태, 내팀).가려짐(위치);
 
     bool 직업대상보임(전장대상 대상) => 전장규칙.전투대상보임(상태, 지형, 내팀, 대상);
 
@@ -1915,7 +2036,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             float 거리음량 = 1;
             if (효과.팀 != 내팀 || 효과.소리 == 전투소리.점프패드발동)
             {
-                if (효과.팀 != 내팀 && (!안개.탐사됨(효과.위치)
+                if (효과.팀 != 내팀 && (!전장위치보임(효과.위치)
                     || !아처화살적중음(효과) && !슬롯[전장규칙.왕번호(효과.팀)].enabled)) continue;
                 거리음량 = 전장위치음량(효과.위치);
                 if (거리음량 <= 0) continue;
@@ -1977,7 +2098,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         foreach (var 효과 in 상태.지대들)
             if (아처화살적중음(효과) && 효과.소리순번 > 마지막전투소리순번
                 && (uint)효과.대상 < 아처화살피격.Length
-                && (효과.팀 == 내팀 || 안개.탐사됨(효과.위치) && 전장위치음량(효과.위치) > 0))
+                && (효과.팀 == 내팀 || 전장위치보임(효과.위치) && 전장위치음량(효과.위치) > 0))
                 아처화살피격[효과.대상] = true;
         bool 피격음재생 = false;
         for (int i = 0; i < 슬롯.Length; i++)
@@ -2026,8 +2147,11 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             float 표시시각 = 규칙 != null ? 상태.시간 : 추정전장시간;
             if (대상.울타리) 그림.sprite = 울타리그림(대상.종류, 대상.세로);
             if (대상.종류 == 대상종류.깃발) 그림.sprite = 깃발그림[대상.팀 * 8 + (int)(표시시각 * 4) % 2];
-            if (전장규칙.채굴시설인가(대상.종류))
+            if (대상.종류 == 대상종류.천막) 그림.sprite = 천막그림[대상.팀];
+            else if (전장규칙.채굴시설인가(대상.종류))
                 그림.sprite = 채굴시설그림[((int)대상.종류 - (int)대상종류.채석장) * 16 + 대상.팀 * 8];
+            else if (대상.종류 is 대상종류.철거인훈련소 or 대상종류.방패병훈련소)
+                그림.sprite = 신규훈련소그림[(대상.종류 == 대상종류.방패병훈련소 ? 2 : 0) + 대상.팀];
             else if (전장규칙.시설인가(대상))
             {
                 int 종류 = (int)대상.종류 - (int)대상종류.브루저훈련소;
@@ -2064,9 +2188,11 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             그림.color = 대상.효과시간 > 0 ? new Color(1, .8f, .67f)
                 : 대상.완공대기 > 0 ? new Color(1, 1, 1, .57f)
                 : 대상.종류 == 대상종류.왕 ? Color.Lerp(Color.white, 대상.팀 == 0 ? 청록 : 적색, .18f) : Color.white;
-            bool 은신중 = 대상.팀 == 내팀 && !대상.건물 && (지형.은신지형인가(대상.위치)
-                || 대상.종류 == 대상종류.왕 && 대상.은신 && 상태.진영들[대상.팀].직업 == 왕직업.암살자);
-            if (은신중) 그림.color *= new Color(1, 1, 1, .42f);
+            bool 은신중 = 전장규칙.은신중(상태, 지형, 대상);
+            if ((대상.종류 == 대상종류.왕 || 대상.종류 == 대상종류.병사 && 대상.병과 != 병과.일반)
+                && 팀색번호(대상.팀) != 대상.팀)
+                그림.color *= Color.Lerp(Color.white, 팀색(대상.팀), .52f);
+            if (은신중) 그림.color = new Color(1, 1, 1, .58f);
             if (유닛윤곽 == null) continue;
             bool 유닛선택 = (대상.종류 is 대상종류.주민 or 대상종류.병사) && 선택부대.Contains(i);
             bool 갈고리포획 = 생존 && 대상.갈고리포획종료 > 상태.시간;
@@ -2103,7 +2229,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             var 그림 = 짐승슬롯[i];
             if (그림 == null) continue;
             var 짐승 = 짐승들 != null && i < 짐승들.Length ? 짐승들[i] : default;
-            if (짐승.등장번호 == 0 || (uint)짐승.종류 >= (uint)짐승그림들.Length || !안개.탐사됨(짐승.위치))
+            if (짐승.등장번호 == 0 || (uint)짐승.종류 >= (uint)짐승그림들.Length || !전장위치보임(짐승.위치))
             {
                 그림.enabled = false;
                 continue;
@@ -2190,11 +2316,13 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         동작.이전공격대기 = 주민.공격대기;
         동작.이전체력 = 주민.체력;
 
-        int 방향번호 = 주민.팀 * 8 + 동작.방향;
+        int 색 = 팀색번호(주민.팀);
+        int 방향번호 = (색 < 2 ? 색 : 0) * 8 + 동작.방향;
         var 프레임 = 주민방향프레임[방향번호];
         if (주민동작프레임?.Length == 16 * 방향당프레임)
         {
             int 시작 = 방향번호 * 방향당프레임;
+            if (색 >= 2) 프레임 = 주민동작프레임[시작];
             if (동작.튀는시간 > 0)
             {
                 int 단계 = Mathf.Min(4, (int)((1 - 동작.튀는시간 / 튀는길이) * 5));
@@ -2206,6 +2334,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
                 프레임 = 주민동작프레임[시작 + 단계];
             }
         }
+        if (색 >= 2) 프레임 = 진영색스프라이트(프레임, "worker", 색);
         if (프레임 != 그림.sprite) 그림.sprite = 프레임;
         그림.flipX = false;
     }
@@ -2266,12 +2395,19 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         else
             번호 = Mathf.Min(대기프레임 - 1, (int)(동작.대기시간 / 대기길이 * 대기프레임));
 
-        int 방향번호 = 병사.팀 * 8 + 동작.방향;
+        int 색 = 팀색번호(병사.팀);
+        int 방향번호 = (전문병사 ? 병사.팀 : 색 < 2 ? 색 : 0) * 8 + 동작.방향;
         if (전문병사 && 병사.병과 == 병과.아처) 방향번호 += 16;
         var 프레임 = 전문병사
             ? 병과동작프레임?.Length == 32 * 방향당프레임 ? 병과동작프레임[방향번호 * 방향당프레임 + 번호]
                 : 병과그림?.Length == 32 ? 병과그림[방향번호] : 그림.sprite
             : 병사동작프레임[방향번호 * 방향당프레임 + 번호];
+        if (병사.병과 is 병과.철거인 or 병과.방패병 && 신규병과동작프레임?.Length == 32 * 방향당프레임)
+        {
+            int 신규방향 = 방향번호 + (병사.병과 == 병과.방패병 ? 16 : 0);
+            프레임 = 신규병과동작프레임[신규방향 * 방향당프레임 + 번호];
+        }
+        if (!전문병사 && 색 >= 2) 프레임 = 진영색스프라이트(프레임, "soldier", 색);
         if (프레임 != 그림.sprite) 그림.sprite = 프레임;
         그림.flipX = false;
     }
@@ -2531,8 +2667,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
     {
         var 위치 = 내왕().위치;
         var 칸 = 바닥타일맵.WorldToCell(위치);
-        var 지형이름 = 지형.지형이름(위치);
-        string 좌표 = string.IsNullOrEmpty(지형이름) ? $"X {칸.x}   Y {칸.y}" : $"X {칸.x}   Y {칸.y}   {지형이름}";
+        string 좌표 = $"X {칸.x}   Y {칸.y}";
         if (표시좌표 != 좌표)
         {
             표시좌표 = 좌표;
@@ -2659,7 +2794,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         시계.text = $"{흐른초 / 60:00}:{흐른초 % 60:00}";
         var 아군회관 = 상태.대상들[전장규칙.회관번호(내팀)];
         var 상대회관 = 상태.대상들[전장규칙.회관번호(1 - 내팀)];
-        회관체력.갱신(아군회관, 상대회관, 안개.탐사됨(상대회관.위치),
+        회관체력.갱신(아군회관, 상대회관, 대상표시(상대회관),
             전장규칙.회관피해감소율(상태, 내팀));
         if (병력주민수 != null)
             병력주민수.SetText("병력 {0:0}/{1:0}   주민 {2:0}/{3:0}",
@@ -2686,6 +2821,8 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         왕효과표시갱신(팀, 왕);
         하단안내갱신(주민호버번호, 호버번호);
         if (깃발버튼 != null) 깃발버튼.선택표시(배치 == 전장규칙.깃발건설);
+        천막버튼.선택표시(배치 == 전장규칙.천막건설);
+        for (int i = 0; i < 신규훈련소버튼.Length; i++) 신규훈련소버튼[i].선택표시(배치 == 전장규칙.철거인건설 + i);
         for (int i = 0; i < 스킬테두리.Length; i++)
         {
             float 남은시간 = 팀.쿨다운[i];
@@ -2808,11 +2945,19 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             하단안내 = 상태.대상들[호버번호].종류 == 대상종류.모닥불
                 ? "클릭하면 아군 병사 회복 범위 표시  ·  Ctrl + 우클릭 철거"
                 : "Ctrl + 우클릭 건물 철거";
+        else if (배치 < 0 && 전장가리킴(현재마우스))
+        {
+            var 위치 = 전장좌표(현재마우스);
+            if (안개.탐사됨(위치) && 전장규칙.건설영역안(상태, 내팀, 길찾기.중심정렬(위치))
+                && (지형.수풀인가(위치) || 채집대상(위치, 0, 고갈포함: true) >= 0))
+                하단안내 = "Ctrl + 우클릭으로 자원 원천 / 수풀 영구 제거";
+        }
         도움.text = 배치 < 0 ? 하단안내 + "  ·  1~4 군단 선택" : 하단안내;
     }
 
     float 자원표시비율(int 번호)
     {
+        if (상태.자원잔량[번호] < 0) return 0;
         if (상태.자원잔량[번호] > 0) return 1;
         return Mathf.Clamp01(1 - (상태.자원재생완료시각[번호] - 상태.시간) / 전장규칙.자원재생시간);
     }
@@ -2842,10 +2987,11 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             if (그림 == null || !그림.enabled || 그림.forceRenderingOff) continue;
             var 자원 = 전장자원들[i];
             int 잔량 = 상태.자원잔량[i];
-            if (잔량 >= 자원.채집한도) continue;
+            float 한도 = 전장규칙.자원저장량(상태, 자원);
+            if (잔량 >= 한도) continue;
             var 위치 = 위치변환((Vector2)자원.위치 + Vector2.down * .13f);
             if (!화면.Contains(위치)) continue;
-            float 비율 = 잔량 > 0 ? 잔량 / (float)자원.채집한도 : 자원표시비율(i);
+            float 비율 = 잔량 > 0 ? 잔량 / 한도 : 자원표시비율(i);
             var 배경 = new Rect(위치.x - 13, 위치.y, 26, 5);
             네모(펜, 배경, new Color32(45, 31, 24, 240), new Color32(122, 85, 55, 255));
             Color 채움 = 잔량 > 0 ? new Color32(225, 185, 105, 255) : new Color32(140, 184, 113, 255);
@@ -3344,30 +3490,28 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         if (맥동 > 0) 파동그리기(펜, 왕.위치, .55f + (1 - 맥동) * .36f, 맥동, new Color(.98f, .17f, .33f));
     }
 
-    void 왕지속효과그리기(Painter2D 펜)
+    void 은신발견그리기(Painter2D 펜)
     {
-        for (int 팀 = 0; 팀 < 상태.진영들.Length; 팀++)
+        for (int 번호 = 0; 번호 < 슬롯.Length; 번호++)
         {
-            int 번호 = 전장규칙.왕번호(팀);
-            var 왕 = 상태.대상들[번호];
-            if (!슬롯[번호].enabled || 왕 is not { 생존: true }) continue;
-            var 진영 = 상태.진영들[팀];
-            if (진영.직업 != 왕직업.암살자 || !왕.은신) continue;
+            var 대상 = 상태.대상들[번호];
+            if (대상 is not { 생존: true } || 대상.팀 != 내팀 || 슬롯[번호]?.enabled != true
+                || !전장규칙.은신중(상태, 지형, 대상)
+                || !전장규칙.전투대상보임(상태, 지형, 1 - 내팀, 대상)) continue;
 
-            var 색 = new Color(.46f, .72f, .37f);
-            float 시간 = 상태.시간;
-            for (int i = 0; i < 8; i++)
-            {
-                float 각 = i * .7854f + 시간 * .55f;
-                float t = Mathf.Repeat(시간 * .9f + i * .32f, 1);
-                var 밖 = new Vector2(Mathf.Cos(각), Mathf.Sin(각) * .48f);
-                var 점 = 왕.위치 + 밖 * (.72f + t * .23f) + Vector2.up * (t * .65f);
-                var 화면점 = 위치변환(점);
-                var 끝 = 위치변환(점 + new Vector2(Mathf.Cos(각) * .18f, .19f + .10f * (i % 2)));
-                var 너비 = new Vector2(-(끝 - 화면점).y, (끝 - 화면점).x).normalized * 4;
-                색.a = Mathf.Sin(t * Mathf.PI) * .72f;
-                효과쐐기(펜, 끝, 화면점, 너비, 색);
-            }
+            Vector2 중심 = 위치변환((Vector2)슬롯[번호].transform.position + Vector2.up * 1.35f);
+            펜.strokeColor = new Color(1f, .76f, .35f);
+            펜.lineWidth = 1.8f;
+            펜.BeginPath();
+            펜.MoveTo(중심 + Vector2.left * 8);
+            펜.QuadraticCurveTo(중심 + Vector2.up * 8, 중심 + Vector2.right * 8);
+            펜.QuadraticCurveTo(중심 + Vector2.down * 8, 중심 + Vector2.left * 8);
+            펜.ClosePath();
+            펜.Stroke();
+            펜.fillColor = 펜.strokeColor;
+            펜.BeginPath();
+            펜.Arc(중심, 2.3f, 0, 360);
+            펜.Fill();
         }
     }
 
@@ -3479,7 +3623,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
 
         if (지대.종류 == 지대종류.돌진궤적)
         {
-            if (!시전자보임 || !안개.탐사됨(지대.시작)) return true;
+            if (!시전자보임 || !(지대.팀 == 내팀 ? 안개.탐사됨(지대.시작) : 전장위치보임(지대.시작))) return true;
             색.a = Mathf.Clamp01(지대.남은시간 / 전장규칙.돌진잔상시간);
             var 시작 = 위치변환(지대.시작 + Vector2.up * .2f);
             var 끝 = 위치변환(지대.위치 + Vector2.up * .2f);
@@ -3632,7 +3776,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         var 펜 = 그림.painter2D;
         자원게이지그리기(펜);
         자원건물채집그리기(그림);
-        왕지속효과그리기(펜);
+        은신발견그리기(펜);
         var 왕 = 내왕();
         if (조준스킬칸 >= 0 && 왕 is { 생존: true }) 스킬조준그리기(그림, 왕);
         허수아비배치가이드그리기(그림);
@@ -3650,7 +3794,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         var 수풀시야중심 = 전장규칙.수풀시야중심(상태, 지형, 내팀);
         foreach (var 지대 in 상태.지대들)
         {
-            if (!안개.탐사됨(지대.위치) && !정찰범위(지대.위치)) continue;
+            if (지대.팀 == 내팀 ? !안개.탐사됨(지대.위치) && !정찰범위(지대.위치) : !전장위치보임(지대.위치)) continue;
             if (기술효과그리기(그림, 지대)) continue;
             if (지대.종류 is 지대종류.기본투사체 or 지대종류.근접타격)
             { 공격효과그리기(그림, 지대); continue; }
@@ -3688,9 +3832,9 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         for (int 팀 = 0; 팀 < 상태.진영들.Length; 팀++)
         {
             var 진영 = 상태.진영들[팀];
-            if (진영.음식회복시간 > 0 && 안개.탐사됨(진영.음식회복위치))
+            if (진영.음식회복시간 > 0 && (팀 == 내팀 ? 안개.탐사됨(진영.음식회복위치) : 전장위치보임(진영.음식회복위치)))
                 파동그리기(펜, 진영.음식회복위치, 전장식량.회복반경, 진영.음식회복시간, new Color(.57f, .92f, .46f));
-            if (진영.스킬표시시간 <= 0 || !안개.탐사됨(진영.스킬위치)) continue;
+            if (진영.스킬표시시간 <= 0 || !(팀 == 내팀 ? 안개.탐사됨(진영.스킬위치) : 전장위치보임(진영.스킬위치))) continue;
             if (팀 != 내팀 && 진영.스킬왕위치표시 && 지형.은신지형인가(진영.스킬위치)) continue;
             float 알파 = Mathf.Clamp01(진영.스킬표시시간 / .24f);
             var 색 = 공격효과색(팀);
@@ -3702,7 +3846,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             if (대상 == null || !대상.생존 || !슬롯[i].enabled) continue;
             bool 선택 = 선택부대.Contains(i);
             var 위치 = (Vector2)슬롯[i].transform.position;
-            var 색 = 대상.팀 == 0 ? 청록 : 적색;
+            var 색 = 팀색(대상.팀);
             if (대상.종류 == 대상종류.회관 && 전장규칙.회관피해감소율(상태, 대상.팀) > 0)
                 회관보호막그리기(그림, 위치, 대상.효과시간 > 0);
             else if (대상.종류 == 대상종류.주민)
@@ -4050,7 +4194,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             if (대상 == null || !대상.생존 || 대상.종류 == 대상종류.회관 || !미니맵대상표시(대상)) continue;
             var 점 = 지도위치(범위, 대상.위치);
             float 폭 = 대상.건물 || 대상.종류 == 대상종류.왕 ? 4 : 2;
-            네모(펜, new Rect(점.x - 폭 / 2, 점.y - 폭 / 2, 폭, 폭), 대상.팀 == 0 ? 청록 : 적색);
+            네모(펜, new Rect(점.x - 폭 / 2, 점.y - 폭 / 2, 폭, 폭), 팀색(대상.팀));
         }
         foreach (var 시련 in 상태.시련들)
         {

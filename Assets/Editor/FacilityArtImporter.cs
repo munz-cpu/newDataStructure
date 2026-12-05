@@ -5,10 +5,24 @@ public sealed class FacilityArtImporter : AssetPostprocessor
 {
     void OnPreprocessTexture()
     {
-        bool motion = assetPath == "Assets/DivineWar/Resources/Buildings/specialist_motion.png";
+        if (assetPath.StartsWith("Assets/DivineWar/Resources/Teams/") && assetPath.EndsWith(".png"))
+        {
+            var palette = (TextureImporter)assetImporter;
+            palette.textureType = TextureImporterType.Sprite;
+            palette.spriteImportMode = SpriteImportMode.Single;
+            palette.mipmapEnabled = false;
+            palette.filterMode = FilterMode.Point;
+            palette.textureCompression = TextureImporterCompression.Uncompressed;
+            palette.alphaIsTransparency = true;
+            palette.npotScale = TextureImporterNPOTScale.None;
+            return;
+        }
+        bool newTroops = assetPath == "Assets/DivineWar/Resources/Buildings/demolition_shield_motion.png";
+        bool motion = newTroops || assetPath == "Assets/DivineWar/Resources/Buildings/specialist_motion.png";
+        bool newSchools = assetPath == "Assets/DivineWar/Resources/Buildings/demolition_shield_schools.png";
         bool mining = assetPath == "Assets/DivineWar/Resources/Buildings/mining.png";
         bool deepMining = assetPath == "Assets/DivineWar/Resources/Buildings/deep_mining.png";
-        if (!motion && !mining && !deepMining && assetPath != "Assets/DivineWar/Resources/Buildings/facilities.png"
+        if (!motion && !mining && !deepMining && !newSchools && assetPath != "Assets/DivineWar/Resources/Buildings/facilities.png"
             && assetPath != "Assets/DivineWar/Resources/Buildings/specialists.png") return;
         bool units = assetPath.EndsWith("specialists.png");
         var importer = (TextureImporter)assetImporter;
@@ -35,7 +49,7 @@ public sealed class FacilityArtImporter : AssetPostprocessor
             {
                 int index = direction * frames + frame;
                 motionSprites[index] = new SpriteMetaData {
-                    name = $"specialist_motion_{index:D3}",
+                    name = $"{(newTroops ? "demolition_shield_motion" : "specialist_motion")}_{index:D3}",
                     rect = new Rect(direction * 80, (frames - frame - 1) * 88, 80, 88),
                     alignment = (int)SpriteAlignment.Custom,
                     pivot = new Vector2(34f / 80, 24f / 88)
@@ -43,6 +57,17 @@ public sealed class FacilityArtImporter : AssetPostprocessor
             }
 #pragma warning disable 618
             importer.spritesheet = motionSprites;
+#pragma warning restore 618
+            return;
+        }
+        if (newSchools)
+        {
+            var schools = new SpriteMetaData[4];
+            for (int i = 0; i < schools.Length; i++)
+                schools[i] = new SpriteMetaData { name = $"specialist_school_{i}", rect = new Rect(i * 160, 0, 160, 160),
+                    alignment = (int)SpriteAlignment.Custom, pivot = new Vector2(.5f, 30f / 160) };
+#pragma warning disable 618
+            importer.spritesheet = schools;
 #pragma warning restore 618
             return;
         }

@@ -555,10 +555,28 @@ public sealed partial class 전장규칙
         return false;
     }
 
+    internal static bool 은신중(전장상태 상태, 전장지형 지형, 전장대상 대상) =>
+        !대상.건물 && !대상.연습허수아비 && (대상.은신 || 대상.장막안
+            || 지형?.은신지형인가(대상.위치) == true || 기술수풀안(상태, 대상.위치)
+            || 천막범위안(상태, 대상));
+
+    static bool 가까운은신발견(전장상태 상태, int 팀, Vector2 위치)
+    {
+        const float 발견거리 = 2.5f;
+        foreach (var 관측자 in 상태.대상들)
+            if (관측자 is { 생존: true, 건물: false, 연습허수아비: false, 타워주둔: false, 훈련남음: <= 0 }
+                && 관측자.팀 == 팀 && (관측자.위치 - 위치).sqrMagnitude <= 발견거리 * 발견거리)
+                return true;
+        return false;
+    }
+
     internal static bool 전투대상보임(전장상태 상태, 전장지형 지형, int 팀, 전장대상 대상)
     {
         if (대상.종류 == 대상종류.지뢰 && 대상.팀 != 팀) return 정찰범위(상태, 팀, 대상.위치);
         if (팀 == 대상.팀 || 대상.건물 || 대상.연습허수아비 || 정찰범위(상태, 팀, 대상.위치)) return true;
+        if (은신중(상태, 지형, 대상) && 가까운은신발견(상태, 팀, 대상.위치)) return true;
+        if (천막에숨음(상태, 팀, 대상)) return false;
+        if (지형?.수풀뒤시야(상태, 팀).가려짐(대상.위치) == true) return false;
         if (대상.장막안 || 지형?.숲인가(대상.위치) == true) return false;
         if (수풀은신안(상태, 지형, 대상.위치))
         {
@@ -569,9 +587,6 @@ public sealed partial class 전장규칙
                     && (아군.위치 - 대상.위치).sqrMagnitude <= 전장안개.시야반경 * 전장안개.시야반경) return true;
             return false;
         }
-        if (!대상.은신) return true;
-        foreach (var 아군 in 상태.대상들)
-            if (아군 is { 생존: true } && 아군.팀 == 팀 && Vector2.Distance(아군.위치, 대상.위치) < 2.5f) return true;
-        return false;
+        return !대상.은신;
     }
 }

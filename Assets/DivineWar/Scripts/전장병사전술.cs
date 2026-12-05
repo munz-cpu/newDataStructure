@@ -152,6 +152,20 @@ public sealed partial class 전장규칙
 
     int 병사자동공격표적(전장대상 유닛, int 번호, int 전술단계, bool 원정중)
     {
+        if (유닛.병과 == 병과.철거인)
+        {
+            int 건물번호 = -1;
+            float 최단거리 = 3f * 3f;
+            for (int i = 0; i < 상태.대상들.Length; i++)
+            {
+                if (상태.대상들[i] is not { 건물: true } 건물 || !적인가(유닛.팀, i)) continue;
+                float 거리 = (유닛.위치 - 건물.위치).sqrMagnitude;
+                if (거리 >= 최단거리 || !표적보임(유닛.팀, 건물)) continue;
+                건물번호 = i;
+                최단거리 = 거리;
+            }
+            return 건물번호;
+        }
         if (유닛.병과 == 병과.브루저)
         {
             int 앞의적 = 전술공격표적(유닛, 1.05f, 가까운순: true);

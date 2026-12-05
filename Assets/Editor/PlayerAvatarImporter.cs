@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEditor.AssetImporters;
 using UnityEngine;
 
-[ScriptedImporter(6, "hdavatars")]
+[ScriptedImporter(7, "hdavatars")]
 public sealed class PlayerAvatarImporter : ScriptedImporter
 {
     public const string CataloguePath = "Assets/DivineWar/Resources/Classes/PlayerAppearances.hdavatars";
@@ -61,7 +61,9 @@ public sealed class PlayerAvatarImporter : ScriptedImporter
         for (int direction = 0; direction < DirectionCount; direction++)
         for (int frame = 0; frame < FramesPerDirection; frame++)
         {
-            var rect = new Rect(frame * cell, (DirectionCount - 1 - direction) * cell, cell, cell);
+            // The commander walk rows follow the feet, starting at south and turning clockwise.
+            int sourceDirection = character == "4Paladin" ? (direction + 6) % DirectionCount : direction;
+            var rect = new Rect(frame * cell, (DirectionCount - 1 - sourceDirection) * cell, cell, cell);
             int index = direction * FramesPerDirection + frame;
             sprites[index] = AddFrame(context, $"{prefix}_{index:D3}", texture, rect, 28f / cell, 120);
         }

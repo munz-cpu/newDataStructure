@@ -60,6 +60,14 @@ sealed class 전장지형 : IDisposable
         new[] { ".#.....", ".###...", "..####.", "...###.", ".....#." },
         new[] { ".##....", ".###...", "######.", "..####.", "....##." }
     };
+    static readonly Vector3Int[] 추가수풀중심들 =
+    {
+        new(-53, -6, 0), new(-48, 12, 0), new(-44, -19, 0), new(-43, 24, 0),
+        new(-36, -24, 0), new(-34, 18, 0), new(-31, -5, 0), new(-25, -21, 0),
+        new(-23, 24, 0), new(-19, 5, 0), new(-17, -9, 0), new(-12, 13, 0),
+        new(-10, -24, 0), new(-5, 18, 0), new(-48, -24, 0), new(-42, 5, 0),
+        new(-30, 26, 0), new(-22, -12, 0), new(-15, 25, 0)
+    };
     static readonly Vector3Int[] 방향 = { Vector3Int.up, Vector3Int.right, Vector3Int.down, Vector3Int.left };
     static readonly Vector3Int[] 흙경계방향 =
     {
@@ -77,6 +85,7 @@ sealed class 전장지형 : IDisposable
     readonly List<(Vector3Int 칸, TileBase 원본)> 잔디경계원본 = new();
     readonly Dictionary<Vector3Int, List<Bounds>> 채집물충돌 = new();
     readonly Dictionary<Vector2, Bounds> 채집물범위 = new();
+    readonly 전장시야[] 진영시야들 = new 전장시야[2];
     internal 자원지점[] 자원들 { get; }
 
     public 전장지형(Tilemap 바닥, Tilemap 장애물, Tilemap 지형맵, TileBase[] 해변타일, TileBase[] 흙타일,
@@ -84,7 +93,7 @@ sealed class 전장지형 : IDisposable
         : this(바닥, 장애물, 지형맵, 해변타일, 흙타일, 자원들, 전술구역, 그래픽표시, 숲나무프리팹, 0, null) { }
 
     public 전장지형(Tilemap 바닥, Tilemap 장애물, Tilemap 지형맵, TileBase[] 해변타일, TileBase[] 흙타일,
-        자원지점[] 자원들, 구역[] 전술구역, bool 그래픽표시, SpriteRenderer 숲나무프리팹, int 시드, Tilemap 해안맵)
+        자원지점[] 자원들, 구역[] 전술구역, bool 그래픽표시, SpriteRenderer 숲나무프리팹, int 시드, Tilemap 해안맵, int 지도크기 = 100)
     {
         this.바닥 = 바닥;
         this.지형맵 = 지형맵;
@@ -92,8 +101,11 @@ sealed class 전장지형 : IDisposable
         var 난수 = 시드 == 0 ? null : new System.Random(시드);
         var 해안 = 난수 == null ? 해안선 : Array.ConvertAll(해안선, 꼭짓점 =>
             (꼭짓점.점 + new Vector2Int(난수.Next(-2, 3), 난수.Next(-2, 3)), 꼭짓점.해변폭));
+        float 크기 = Mathf.Clamp(지도크기, 90, 125) / 100f;
+        if (지도크기 != 100)
+            해안 = Array.ConvertAll(해안, 꼭짓점 => (Vector2Int.RoundToInt((Vector2)꼭짓점.Item1 * 크기), 꼭짓점.Item2));
         var 원래구역 = 바닥.cellBounds;
-        var 여백 = new Vector3Int(36, 26, 0);
+        var 여백 = new Vector3Int(Mathf.CeilToInt(36 * 크기), Mathf.CeilToInt(26 * 크기), 0);
         var 넓힌구역 = new BoundsInt(원래구역.min - 여백, 원래구역.size + 여백 * 2);
         var 기본바닥 = Array.Find(바닥.GetTilesBlock(원래구역), 타일 => 타일 != null);
         var 바닥좌표 = new List<Vector3Int>();
@@ -147,6 +159,8 @@ sealed class 전장지형 : IDisposable
         }
 
         if (난수 != null) 강배치(넓힌구역, 장애물, 자원칸, 난수);
+        bool 지형빈칸(Vector3Int 칸) => 넓힌구역.Contains(칸) && !장애물.HasTile(칸)
+            && !자원칸.Contains(칸) && !지형칸.ContainsKey(칸);
         foreach (var (기준위치, 지형, 기본변형) in 배치)
         {
             var 중심 = 난수 == null ? 기준위치 : 기준위치 + new Vector3Int(난수.Next(-4, 5), 난수.Next(-4, 5), 0);
@@ -154,25 +168,8 @@ sealed class 전장지형 : IDisposable
             var 모양 = 모양들[난수?.Next(모양들.Length) ?? 기본변형];
             for (int 회전 = 0; 회전 < 2; 회전++)
             {
-                var 후보 = new HashSet<Vector3Int>();
-                for (int y = 0; y < 모양.Length; y++)
-                for (int x = 0; x < 모양[y].Length; x++)
-                {
-                    if (모양[y][x] != '#') continue;
-                    var 칸 = 중심 + new Vector3Int(x - 모양[y].Length / 2, 모양.Length / 2 - y, 0);
-                    if (회전 == 1) 칸 = 반대칸(칸);
-                    if (넓힌구역.Contains(칸) && !장애물.HasTile(칸) && !자원칸.Contains(칸) && !지형칸.ContainsKey(칸))
-                        후보.Add(칸);
-                }
-                var 기준칸 = 회전 == 0 ? 중심 : 반대칸(중심);
-                if (!후보.Remove(기준칸)) continue;
-
-                // 잘려 나간 칸 때문에 같은 수풀이 두 덩어리로 나뉘지 않게 한다.
-                var 연결 = new List<Vector3Int> { 기준칸 };
-                for (int i = 0; i < 연결.Count; i++)
-                    foreach (var 방향칸 in 방향)
-                        if (후보.Remove(연결[i] + 방향칸)) 연결.Add(연결[i] + 방향칸);
-                if (연결.Count < 8) continue;
+                var 연결 = 연결지형칸(중심, 모양, 회전 == 1, 지형빈칸);
+                if (연결 == null) continue;
                 foreach (var 칸 in 연결) 지형칸.Add(칸, 지형);
             }
         }
@@ -198,6 +195,28 @@ sealed class 전장지형 : IDisposable
             foreach (var 칸 in 원래구역.allPositionsWithin)
                 if (!해변칸.Contains(칸) && !장애물.HasTile(칸) && 흙무늬.Contains(바닥.GetTile(칸)))
                     지형칸.TryAdd(칸, 종류.흙길);
+        }
+
+        // Reserve the existing terrain and the approach around each resource before adding mirrored brush.
+        var 자원주변 = new HashSet<Vector3Int>();
+        foreach (var 자원 in 자원칸)
+            foreach (var 주변 in 흙경계방향) 자원주변.Add(자원 + 주변);
+        bool 수풀빈칸(Vector3Int 칸) => 지형빈칸(칸) && !해변칸.Contains(칸) && !자원주변.Contains(칸);
+        bool 대칭수풀빈칸(Vector3Int 칸) => 칸.x < 0 && 수풀빈칸(칸) && 수풀빈칸(반대칸(칸));
+        for (int i = 0; i < 추가수풀중심들.Length; i++)
+        {
+            var 기준 = 추가수풀중심들[i];
+            var 중심 = 기준;
+            if (난수 != null) 중심 += new Vector3Int(난수.Next(-2, 3), 난수.Next(-2, 3), 0);
+            var 모양 = 수풀모양[난수?.Next(수풀모양.Length) ?? i % 수풀모양.Length];
+            var 연결 = 연결지형칸(중심, 모양, false, 대칭수풀빈칸);
+            if (연결 == null && 중심 != 기준) 연결 = 연결지형칸(기준, 모양, false, 대칭수풀빈칸);
+            if (연결 == null) continue;
+            foreach (var 칸 in 연결)
+            {
+                지형칸.Add(칸, 종류.수풀);
+                지형칸.Add(반대칸(칸), 종류.수풀);
+            }
         }
 
         // 씬에 배치된 자원 번호를 유지하고, 숲 나무는 구역의 칸 순서대로 이어 붙인다.
@@ -545,6 +564,28 @@ sealed class 전장지형 : IDisposable
         return 최소거리;
     }
 
+    static List<Vector3Int> 연결지형칸(Vector3Int 중심, string[] 모양, bool 반전, Func<Vector3Int, bool> 빈칸)
+    {
+        var 후보 = new HashSet<Vector3Int>();
+        for (int y = 0; y < 모양.Length; y++)
+        for (int x = 0; x < 모양[y].Length; x++)
+        {
+            if (모양[y][x] != '#') continue;
+            var 칸 = 중심 + new Vector3Int(x - 모양[y].Length / 2, 모양.Length / 2 - y, 0);
+            if (반전) 칸 = 반대칸(칸);
+            if (빈칸(칸)) 후보.Add(칸);
+        }
+        var 기준칸 = 반전 ? 반대칸(중심) : 중심;
+        if (!후보.Remove(기준칸)) return null;
+
+        // Keep only the connected patch when terrain clips the shape.
+        var 연결 = new List<Vector3Int> { 기준칸 };
+        for (int i = 0; i < 연결.Count; i++)
+            foreach (var 방향칸 in 방향)
+                if (후보.Remove(연결[i] + 방향칸)) 연결.Add(연결[i] + 방향칸);
+        return 연결.Count >= 8 ? 연결 : null;
+    }
+
     static int 대칭좌표(int 좌표, int 최소, int 최대)
     {
         if (좌표 < 최소) return Mathf.Min(최소 + (최소 - 좌표 - 1), 최대 - 1);
@@ -661,6 +702,46 @@ sealed class 전장지형 : IDisposable
 
     public bool 은신지형인가(Vector2 위치) =>
         지형칸.TryGetValue(바닥.WorldToCell(위치), out var 지형) && 지형 is 종류.수풀 or 종류.숲;
+
+    internal 전장시야 수풀뒤시야(전장상태 상태, int 팀)
+    {
+        var 시야 = 진영시야들[팀];
+        if (시야 == null)
+        {
+            var 구역 = 바닥.cellBounds;
+            var 아래 = 바닥.CellToWorld(구역.min);
+            var 위 = 바닥.CellToWorld(구역.max);
+            시야 = 진영시야들[팀] = new 전장시야(Rect.MinMaxRect(아래.x, 아래.y, 위.x, 위.y), 은신지형인가);
+        }
+        시야.갱신(상태, 팀);
+        return 시야;
+    }
+
+    internal void 채집원제거(Vector2 위치)
+    {
+        if (!채집물범위.Remove(위치, out var 범위)) return;
+        var 시작 = 바닥.WorldToCell(범위.min);
+        var 끝 = 바닥.WorldToCell(범위.max);
+        for (int y = 시작.y; y <= 끝.y; y++)
+        for (int x = 시작.x; x <= 끝.x; x++)
+        {
+            var 칸 = new Vector3Int(x, y, 바닥.cellBounds.zMin);
+            if (!채집물충돌.TryGetValue(칸, out var 범위들)) continue;
+            범위들.Remove(범위);
+            if (범위들.Count == 0) 채집물충돌.Remove(칸);
+        }
+    }
+
+    internal bool 수풀제거(Vector2 위치)
+    {
+        if (!수풀인가(위치)) return false;
+        var 칸 = 바닥.WorldToCell(위치);
+        지형칸.Remove(칸);
+        지형맵.SetTile(칸, null);
+        수풀그림들.RemoveAll(그림 => 그림.칸 == 칸);
+        Array.Clear(진영시야들, 0, 진영시야들.Length);
+        return true;
+    }
 
     internal bool 수풀인가(Vector2 위치) =>
         지형칸.TryGetValue(바닥.WorldToCell(위치), out var 지형) && 지형 == 종류.수풀;

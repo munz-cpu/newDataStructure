@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum 병과 { 일반, 브루저, 아처 }
+public enum 병과 { 일반, 브루저, 아처, 철거인, 방패병 }
 
 public sealed partial class 전장규칙
 {
@@ -14,15 +14,18 @@ public sealed partial class 전장규칙
     public const int 시설진영칸 = 24;
     public const int 브루저건설 = 7, 아처건설 = 8, 타워건설 = 9, 지뢰건설 = 10, 점프건설 = 11;
     public const int 채석장건설 = 13, 구리광산건설 = 14, 철광산건설 = 15, 미네랄채굴장건설 = 16;
+    public const int 천막건설 = 17, 천막한도 = 3;
+    public const int 철거인건설 = 18, 방패병건설 = 19, 신규훈련소한도 = 2;
+    internal const float 천막은신반경 = 2f, 천막발견반경 = 3.5f;
     internal const int 기존채굴시설종류수 = 2, 추가채굴시설종류수 = 2, 채굴시설한도 = 3;
     internal const int 채굴시설종류수 = 기존채굴시설종류수 + 추가채굴시설종류수;
     internal const int 자원건물한도 = 제재소한도 + 채굴시설종류수 * 채굴시설한도;
     internal const int 제재소생산량 = 10, 채석장생산량 = 8, 구리광산생산량 = 5;
     internal const int 철광산생산량 = 4, 미네랄채굴장생산량 = 2, 자동생산간격 = 5;
-    public static bool 전문훈련소(전장대상 대상) => 대상 != null && 대상.종류 is 대상종류.브루저훈련소 or 대상종류.아처훈련소;
-    public static bool 시설건설인가(int 번호) => 번호 is >= 브루저건설 and <= 점프건설 || 채굴시설건설인가(번호);
+    public static bool 전문훈련소(전장대상 대상) => 대상 != null && 대상.종류 is 대상종류.브루저훈련소 or 대상종류.아처훈련소 or 대상종류.철거인훈련소 or 대상종류.방패병훈련소;
+    public static bool 시설건설인가(int 번호) => 번호 is >= 브루저건설 and <= 점프건설 or 천막건설 or 철거인건설 or 방패병건설 || 채굴시설건설인가(번호);
     public static bool 시설인가(전장대상 대상) => 대상 != null
-        && (대상.종류 is >= 대상종류.브루저훈련소 and <= 대상종류.점프패드 || 채굴시설인가(대상.종류));
+        && (대상.종류 is >= 대상종류.브루저훈련소 and <= 대상종류.점프패드 or 대상종류.천막 || 전문훈련소(대상) || 채굴시설인가(대상.종류));
     internal static bool 채굴시설건설인가(int 번호) => 번호 is >= 채석장건설 and <= 미네랄채굴장건설;
     internal static bool 채굴시설인가(대상종류 종류) => 종류 is >= 대상종류.채석장 and <= 대상종류.미네랄채굴장;
     public static int 시설시작(int 팀) => 시설시작칸 + 팀 * 시설진영칸;
@@ -30,17 +33,53 @@ public sealed partial class 전장규칙
         브루저건설 => 대상종류.브루저훈련소, 아처건설 => 대상종류.아처훈련소,
         타워건설 => 대상종류.아처타워, 지뢰건설 => 대상종류.지뢰,
         채석장건설 => 대상종류.채석장, 구리광산건설 => 대상종류.구리광산,
-        철광산건설 => 대상종류.철광산, 미네랄채굴장건설 => 대상종류.미네랄채굴장, _ => 대상종류.점프패드
+        철광산건설 => 대상종류.철광산, 미네랄채굴장건설 => 대상종류.미네랄채굴장,
+        천막건설 => 대상종류.천막, 철거인건설 => 대상종류.철거인훈련소,
+        방패병건설 => 대상종류.방패병훈련소, _ => 대상종류.점프패드
     };
 
     static int 빈시설칸(전장상태 상태, int 팀, int 종류)
     {
-        int 시작 = 채굴시설건설인가(종류) ? 채굴시설시작(팀, 종류)
-            : 시설시작(팀) + (종류 switch { 7 => 0, 8 => 2, 9 => 4, 10 => 8, _ => 16 });
+        int 시작 = 종류 switch
+        {
+            천막건설 => 천막시작(팀),
+            철거인건설 or 방패병건설 => 신규훈련소시작칸 + ((종류 - 철거인건설) * 2 + 팀) * 신규훈련소한도,
+            _ when 채굴시설건설인가(종류) => 채굴시설시작(팀, 종류),
+            _ => 시설시작(팀) + (종류 switch { 7 => 0, 8 => 2, 9 => 4, 10 => 8, _ => 16 })
+        };
         int 수 = 건설정원(종류);
         for (int i = 시작; i < 시작 + 수; i++)
             if (상태.대상들[i] is not { 생존: true }) return i;
         return -1;
+    }
+
+    static int 천막시작(int 팀) => 천막시작칸 + 팀 * 천막한도;
+
+    static bool 천막범위안(전장상태 상태, 전장대상 대상)
+    {
+        int 시작 = 천막시작(대상.팀);
+        for (int i = 시작; i < 시작 + 천막한도 && i < 상태.대상들.Length; i++)
+            if (상태.대상들[i] is { 생존: true, 종류: 대상종류.천막, 완공대기: <= 0 } 천막
+                && (천막.위치 - 대상.위치).sqrMagnitude <= 천막은신반경 * 천막은신반경)
+                return true;
+        return false;
+    }
+
+    static bool 천막에숨음(전장상태 상태, int 관측팀, 전장대상 대상)
+    {
+        int 시작 = 천막시작(대상.팀);
+        bool 가려짐 = false;
+        for (int i = 시작; i < 시작 + 천막한도 && i < 상태.대상들.Length; i++)
+        {
+            if (상태.대상들[i] is not { 생존: true, 종류: 대상종류.천막, 완공대기: <= 0 } 천막
+                || (천막.위치 - 대상.위치).sqrMagnitude > 천막은신반경 * 천막은신반경) continue;
+            가려짐 = true;
+            foreach (var 관측자 in 상태.대상들)
+                if (관측자 is { 생존: true, 건물: false, 연습허수아비: false, 훈련소: < 0, 훈련남음: <= 0, 타워주둔: false }
+                    && 관측자.팀 == 관측팀
+                    && (관측자.위치 - 천막.위치).sqrMagnitude <= 천막발견반경 * 천막발견반경) return false;
+        }
+        return 가려짐;
     }
 
     static int 채굴시설시작(int 팀, int 건설번호) => 건설번호 < 철광산건설

@@ -1,31 +1,87 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement name="menu" class="full menu">
-        <ui:VisualElement class="title-card">
-            <ui:Label text="신들의 전쟁" class="title" />
-            <ui:Label text="마을을 세우고 적 마을회관을 무너뜨리세요." class="subtitle" />
-            <ui:Label text="왕의 직업" class="section-title" />
-            <ui:VisualElement class="row classes">
-                <ui:Button name="class-0" text="수호자" />
-                <ui:Button name="class-1" text="추적자" />
-                <ui:Button name="class-2" text="예언자" />
-            </ui:VisualElement>
-            <ui:Label name="class-info" class="class-info" />
-            <ui:Button name="solo" text="AI 연습전 시작" class="primary" />
-            <ui:VisualElement class="rule" />
-            <ui:Label text="참가 코드 대전  ·  1 대 1" class="section-title" />
-            <ui:TextField name="address" label="호스트 IPv4" placeholder-text="자동 감지" max-length="15" />
-            <ui:VisualElement class="row code-row">
-                <ui:TextField name="code" label="참가 코드" placeholder-text="18자" max-length="18" />
-                <ui:Button name="copy" text="복사" />
-            </ui:VisualElement>
-            <ui:VisualElement class="row classes">
-                <ui:Button name="host" text="방 만들기" />
-                <ui:Button name="join" text="코드로 참가" />
-                <ui:Button name="cancel" text="취소" />
-            </ui:VisualElement>
-            <ui:Label name="room-status" class="room-status" />
-            <ui:Label text="같은 네트워크에서 바로 연결됩니다. 외부에서 참가하려면 호스트의 공인 IPv4와 TCP 27841 포트 연결이 필요합니다." class="network-note" />
+    <Style src="project://database/Assets/DivineWar/title-layout.uss" />
+    <ui:VisualElement class="title-layout" picking-mode="Ignore">
+        <ui:Label class="game-title" text="신들의 전쟁" picking-mode="Ignore" />
+        <ui:VisualElement name="main-actions" class="main-actions" picking-mode="Ignore">
+            <ui:Button name="practice" class="primary" text="연습게임" />
+            <ui:Button name="multiplayer" text="멀티플레이" />
+            <ui:Button name="settings" text="설정" />
+            <ui:Button name="tutorial" text="튜토리얼" />
         </ui:VisualElement>
+        <ui:Label name="version" class="version" picking-mode="Ignore" />
+        <ui:VisualElement name="dialog" class="scrim">
+            <ui:VisualElement name="multiplayer-panel" class="card">
+                <ui:Label class="heading" text="멀티플레이" />
+                <ui:VisualElement class="row">
+                    <ui:Button name="host" class="choice host">
+                        <ui:Label text="방 생성" class="choice-name" picking-mode="Ignore" />
+                        <ui:Label text="방을 열고 참가 코드를 공유합니다." class="caption" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="join" class="choice join">
+                        <ui:Label text="방 참가" class="choice-name" picking-mode="Ignore" />
+                        <ui:Label text="받은 코드로 친구의 방에 들어갑니다." class="caption" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:Button name="multiplayer-close" class="close" text="닫기" />
+            </ui:VisualElement>
+            <ui:VisualElement name="join-panel" class="card">
+                <ui:Label class="heading" text="코드를 입력하세요" />
+                <ui:VisualElement class="row">
+                    <ui:TextField name="join-code" max-length="18" class="code-input"/>
+                    <ui:Button name="join-submit" text="참가" />
+                </ui:VisualElement>
+                <ui:Button name="join-back" class="close" text="뒤로" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settings-panel" class="card">
+                <ui:Label class="heading" text="설정" />
+                <ui:VisualElement class="row tabs">
+                    <ui:Button name="general-tab" text="일반" />
+                    <ui:Button name="sound-tab" text="소리" />
+                    <ui:Button name="controls-tab" text="조작" />
+                    <ui:Button name="graphics-tab" text="그래픽" />
+                </ui:VisualElement>
+                <ui:VisualElement name="general-page" class="settings-page">
+                    <ui:TextField name="nickname" label="플레이어 닉네임" max-length="16" />
+                    <ui:Toggle name="deselect" label="주민 명령 후 자동 해제" />
+                </ui:VisualElement>
+                <ui:VisualElement name="sound-page" class="settings-page">
+                    <ui:SliderInt name="music" label="배경 음악" low-value="0" high-value="100" show-input-field="true" />
+                    <ui:SliderInt name="effect" label="효과음" low-value="0" high-value="100" show-input-field="true" />
+                </ui:VisualElement>
+                <ui:VisualElement name="controls-page" class="settings-page">
+                    <ui:Toggle name="keyboard" label="WASD로 왕 이동" />
+                </ui:VisualElement>
+                <ui:VisualElement name="graphics-page" class="settings-page">
+                    <ui:Toggle name="damage" label="피해 숫자 표시" />
+                    <ui:Toggle name="shake" label="화면 흔들림" />
+                </ui:VisualElement>
+                <ui:Button name="settings-close" class="close" text="저장하고 닫기" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="room" class="card room">
+            <ui:Label class="heading" text="대기실" />
+            <ui:Button name="room-code" text="방 코드 복사" />
+            <ui:Label name="room-self" />
+            <ui:Label name="room-peer" />
+            <ui:VisualElement class="row palette">
+                <ui:Button name="color-0" tooltip="청록 팀" />
+                <ui:Button name="color-1" tooltip="빨강 팀" />
+                <ui:Button name="color-2" tooltip="파랑 팀" />
+                <ui:Button name="color-3" tooltip="금색 팀" />
+                <ui:Button name="color-4" tooltip="보라 팀" />
+                <ui:Button name="color-5" tooltip="연두 팀" />
+            </ui:VisualElement>
+            <ui:VisualElement name="host-rules">
+                <ui:Label text="방 설정" class="heading rules-heading" />
+                <ui:SliderInt name="resource-scale" label="자원 생성량 %" low-value="50" high-value="200" value="100" show-input-field="true" />
+                <ui:SliderInt name="map-scale" label="맵 크기 %" low-value="90" high-value="125" value="100" show-input-field="true" />
+                <ui:SliderInt name="hall-scale" label="마을회관 체력 %" low-value="50" high-value="250" value="100" show-input-field="true" />
+                <ui:SliderInt name="peace-time" label="초반 보호 (분)" low-value="0" high-value="15" value="0" show-input-field="true" />
+            </ui:VisualElement>
+            <ui:Button name="room-ready" text="준비 완료" />
+            <ui:Button name="room-leave" text="방 나가기" />
+        </ui:VisualElement>
+        <ui:Button name="connect-cancel" text="연결 취소" class="connect-cancel" />
+        <ui:Label name="title-status" class="title-status" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>
-

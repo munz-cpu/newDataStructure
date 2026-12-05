@@ -1,0 +1,3889 @@
+fileFormatVersion: 2
+guid: 4616000883b13d8429e45236408e9361
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2464618036349182000
+    second: worker_gold_0
+  - first:
+      213: 6453672821443652884
+    second: worker_gold_1
+  - first:
+      213: -6353092280612120897
+    second: worker_gold_2
+  - first:
+      213: -4432700536456601799
+    second: worker_gold_3
+  - first:
+      213: -1992592331493209440
+    second: worker_gold_4
+  - first:
+      213: -1955959986080981713
+    second: worker_gold_5
+  - first:
+      213: 7131074803148044706
+    second: worker_gold_6
+  - first:
+      213: 3520007513640634009
+    second: worker_gold_7
+  - first:
+      213: 1713104432565590402
+    second: worker_gold_8
+  - first:
+      213: 2686122536761402141
+    second: worker_gold_9
+  - first:
+      213: -4279566908478427686
+    second: worker_gold_10
+  - first:
+      213: -9159649423562501980
+    second: worker_gold_11
+  - first:
+      213: -7641937048171978316
+    second: worker_gold_12
+  - first:
+      213: 8132517051115507972
+    second: worker_gold_13
+  - first:
+      213: -8985050761591338394
+    second: worker_gold_14
+  - first:
+      213: -6976565885400804548
+    second: worker_gold_15
+  - first:
+      213: 583076737878888902
+    second: worker_gold_16
+  - first:
+      213: -2801465401832219547
+    second: worker_gold_17
+  - first:
+      213: 3642477425455142376
+    second: worker_gold_18
+  - first:
+      213: 1364487006318987262
+    second: worker_gold_19
+  - first:
+      213: 169807367131494898
+    second: worker_gold_20
+  - first:
+      213: -701413544405360490
+    second: worker_gold_21
+  - first:
+      213: -559291582746136173
+    second: worker_gold_22
+  - first:
+      213: -5928708626172402043
+    second: worker_gold_23
+  - first:
+      213: 7805121066050499806
+    second: worker_gold_24
+  - first:
+      213: -6138939459743273032
+    second: worker_gold_25
+  - first:
+      213: 4700148154598609819
+    second: worker_gold_26
+  - first:
+      213: 1876769288088226414
+    second: worker_gold_27
+  - first:
+      213: -2183064328350752664
+    second: worker_gold_28
+  - first:
+      213: 4669271554552689618
+    second: worker_gold_29
+  - first:
+      213: -1266443528279354675
+    second: worker_gold_30
+  - first:
+      213: -8183686857338246864
+    second: worker_gold_31
+  - first:
+      213: -276177266184720438
+    second: worker_gold_32
+  - first:
+      213: 3400944770973489228
+    second: worker_gold_33
+  - first:
+      213: 1862958945661171863
+    second: worker_gold_34
+  - first:
+      213: 530066053135437182
+    second: worker_gold_35
+  - first:
+      213: 4947596791394260218
+    second: worker_gold_36
+  - first:
+      213: 1419368620073597554
+    second: worker_gold_37
+  - first:
+      213: 6830823839263867639
+    second: worker_gold_38
+  - first:
+      213: 5800546826067342404
+    second: worker_gold_39
+  - first:
+      213: -8578283129527071341
+    second: worker_gold_40
+  - first:
+      213: 4528113125421827749
+    second: worker_gold_41
+  - first:
+      213: -6847668444424257503
+    second: worker_gold_42
+  - first:
+      213: -1202915193599985983
+    second: worker_gold_43
+  - first:
+      213: -3495699214236388114
+    second: worker_gold_44
+  - first:
+      213: -593867014245060376
+    second: worker_gold_45
+  - first:
+      213: 1555428077770939932
+    second: worker_gold_46
+  - first:
+      213: 2434630275557152708
+    second: worker_gold_47
+  - first:
+      213: -5297175887327808943
+    second: worker_gold_48
+  - first:
+      213: 28569172499721317
+    second: worker_gold_49
+  - first:
+      213: 112361034251248472
+    second: worker_gold_50
+  - first:
+      213: -6838034651612363271
+    second: worker_gold_51
+  - first:
+      213: -2568691692038287517
+    second: worker_gold_52
+  - first:
+      213: 1435234046044041092
+    second: worker_gold_53
+  - first:
+      213: 2574022801367357789
+    second: worker_gold_54
+  - first:
+      213: -8726545415821347708
+    second: worker_gold_55
+  - first:
+      213: 736191151012544404
+    second: worker_gold_56
+  - first:
+      213: -8870973579990322683
+    second: worker_gold_57
+  - first:
+      213: 7093221972010887138
+    second: worker_gold_58
+  - first:
+      213: -2414732050039731468
+    second: worker_gold_59
+  - first:
+      213: -3533986845031095694
+    second: worker_gold_60
+  - first:
+      213: 3342754163933734564
+    second: worker_gold_61
+  - first:
+      213: 3815008398436489015
+    second: worker_gold_62
+  - first:
+      213: -761510146395325292
+    second: worker_gold_63
+  - first:
+      213: 4470792033326595675
+    second: worker_gold_64
+  - first:
+      213: 2347169389996658151
+    second: worker_gold_65
+  - first:
+      213: 5235610116007301557
+    second: worker_gold_66
+  - first:
+      213: -4465908816202748352
+    second: worker_gold_67
+  - first:
+      213: 3600271186285543209
+    second: worker_gold_68
+  - first:
+      213: 8704574316433479415
+    second: worker_gold_69
+  - first:
+      213: 5283727461581553948
+    second: worker_gold_70
+  - first:
+      213: 8864933259475584625
+    second: worker_gold_71
+  - first:
+      213: 5388108972641572786
+    second: worker_gold_72
+  - first:
+      213: -8041981717423893802
+    second: worker_gold_73
+  - first:
+      213: -6263825891005441573
+    second: worker_gold_74
+  - first:
+      213: -7834790706118458862
+    second: worker_gold_75
+  - first:
+      213: -5356406694982102339
+    second: worker_gold_76
+  - first:
+      213: -3175518058070268549
+    second: worker_gold_77
+  - first:
+      213: -5416572209377453443
+    second: worker_gold_78
+  - first:
+      213: -191821559466370953
+    second: worker_gold_79
+  - first:
+      213: 8052312017596971700
+    second: worker_gold_80
+  - first:
+      213: 6297485403973204651
+    second: worker_gold_81
+  - first:
+      213: 7686363981482519130
+    second: worker_gold_82
+  - first:
+      213: -4466639192862516572
+    second: worker_gold_83
+  - first:
+      213: -175547713031115395
+    second: worker_gold_84
+  - first:
+      213: 7066336598870205020
+    second: worker_gold_85
+  - first:
+      213: 2368464787986187043
+    second: worker_gold_86
+  - first:
+      213: -1242744248960940847
+    second: worker_gold_87
+  - first:
+      213: 1419989835730229255
+    second: worker_gold_88
+  - first:
+      213: -8973373505361575016
+    second: worker_gold_89
+  - first:
+      213: -8392444961169273390
+    second: worker_gold_90
+  - first:
+      213: -3360477533961717376
+    second: worker_gold_91
+  - first:
+      213: -2114882274182542919
+    second: worker_gold_92
+  - first:
+      213: 3239996422200334006
+    second: worker_gold_93
+  - first:
+      213: -154753048278118654
+    second: worker_gold_94
+  - first:
+      213: -6703391764341991578
+    second: worker_gold_95
+  - first:
+      213: -5701192571665949623
+    second: worker_gold_96
+  - first:
+      213: 173058373401121889
+    second: worker_gold_97
+  - first:
+      213: 4348517601148281411
+    second: worker_gold_98
+  - first:
+      213: 5520798135044173299
+    second: worker_gold_99
+  - first:
+      213: -8433689483144070480
+    second: worker_gold_100
+  - first:
+      213: 5208944371909577613
+    second: worker_gold_101
+  - first:
+      213: -9060751517758317818
+    second: worker_gold_102
+  - first:
+      213: 5795986417572278889
+    second: worker_gold_103
+  - first:
+      213: 500540378903292719
+    second: worker_gold_104
+  - first:
+      213: -8397592516208307471
+    second: worker_gold_105
+  - first:
+      213: -3339229636755277379
+    second: worker_gold_106
+  - first:
+      213: 315808740421798414
+    second: worker_gold_107
+  - first:
+      213: -955997029287448163
+    second: worker_gold_108
+  - first:
+      213: -2121951620885479961
+    second: worker_gold_109
+  - first:
+      213: 985558952846195703
+    second: worker_gold_110
+  - first:
+      213: -8589625337181910847
+    second: worker_gold_111
+  - first:
+      213: 995386754951272902
+    second: worker_gold_112
+  - first:
+      213: -67629486402140194
+    second: worker_gold_113
+  - first:
+      213: 6191447488603200718
+    second: worker_gold_114
+  - first:
+      213: 2993358537586835715
+    second: worker_gold_115
+  - first:
+      213: -7880055144790505149
+    second: worker_gold_116
+  - first:
+      213: 6459033830672097770
+    second: worker_gold_117
+  - first:
+      213: -8385749779220794440
+    second: worker_gold_118
+  - first:
+      213: -5987003798400590690
+    second: worker_gold_119
+  - first:
+      213: -3021467296820791617
+    second: worker_gold_120
+  - first:
+      213: 6190749690052416940
+    second: worker_gold_121
+  - first:
+      213: -4071888844563222442
+    second: worker_gold_122
+  - first:
+      213: 3161407619747386217
+    second: worker_gold_123
+  - first:
+      213: 8929607798412344028
+    second: worker_gold_124
+  - first:
+      213: -761335815183554834
+    second: worker_gold_125
+  - first:
+      213: -308299270319163665
+    second: worker_gold_126
+  - first:
+      213: 761052059074125003
+    second: worker_gold_127
+  - first:
+      213: 7636257640601912389
+    second: worker_gold_128
+  - first:
+      213: 8737599626849797526
+    second: worker_gold_129
+  - first:
+      213: -4571806615891907431
+    second: worker_gold_130
+  - first:
+      213: 7319477176840739544
+    second: worker_gold_131
+  - first:
+      213: -5780520985774597194
+    second: worker_gold_132
+  - first:
+      213: -1192735904485001832
+    second: worker_gold_133
+  - first:
+      213: 219503817936410032
+    second: worker_gold_134
+  - first:
+      213: 4099653504504893272
+    second: worker_gold_135
+  - first:
+      213: 4043890882936054783
+    second: worker_gold_136
+  - first:
+      213: 2364022660156241566
+    second: worker_gold_137
+  - first:
+      213: -4304220182913640552
+    second: worker_gold_138
+  - first:
+      213: 2347151246459176453
+    second: worker_gold_139
+  - first:
+      213: -2817438269491199022
+    second: worker_gold_140
+  - first:
+      213: 2717634201882556839
+    second: worker_gold_141
+  - first:
+      213: -8645731488287061778
+    second: worker_gold_142
+  - first:
+      213: 5360414176316739149
+    second: worker_gold_143
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: worker_gold_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 1337
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dfd26c34faebcdd0800000000000000
+      internalID: -2464618036349182000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41dedb2fc3d009950800000000000000
+      internalID: 6453672821443652884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_2
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb696dc1b3845d7a0800000000000000
+      internalID: -6353092280612120897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_3
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 1337
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f12d8f852eb72c0800000000000000
+      internalID: -4432700536456601799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_4
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1337
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa0e2be4d3e854e0800000000000000
+      internalID: -1992592331493209440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_5
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1337
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2dd3ca71c80bd4e0800000000000000
+      internalID: -1955959986080981713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_6
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1336
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a9b06c50caa6f260800000000000000
+      internalID: 7131074803148044706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_7
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1339
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99681411f2499d030800000000000000
+      internalID: 3520007513640634009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_8
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1342
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289183ea76b26c710800000000000000
+      internalID: 1713104432565590402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_9
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 1244
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13a5da2736074520800000000000000
+      internalID: 2686122536761402141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_10
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1247
+        width: 31
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add60a3229ceb94c0800000000000000
+      internalID: -4279566908478427686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_11
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 1250
+        width: 31
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a01271116362e080800000000000000
+      internalID: -9159649423562501980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_12
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1248
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1efcf4eb262f590800000000000000
+      internalID: -7641937048171978316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_13
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 1249
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4011c898b218cd070800000000000000
+      internalID: 8132517051115507972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_14
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1245
+        width: 32
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ace7aefefae4380800000000000000
+      internalID: -8985050761591338394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_15
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1246
+        width: 31
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3393986a424e2f90800000000000000
+      internalID: -6976565885400804548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_16
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 1248
+        width: 30
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1901e2431871800800000000000000
+      internalID: 583076737878888902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_17
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1252
+        width: 33
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c5e315f023f19d0800000000000000
+      internalID: -2801465401832219547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_18
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1156
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e512a67bedac8230800000000000000
+      internalID: 3642477425455142376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_19
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 1161
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef78740f3b1afe210800000000000000
+      internalID: 1364487006318987262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_20
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1159
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9fd1696e64b5200800000000000000
+      internalID: 169807367131494898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_21
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 1156
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 690221df8141446f0800000000000000
+      internalID: -701413544405360490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_22
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1161
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391fc8cc44ffc38f0800000000000000
+      internalID: -559291582746136173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_23
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1159
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58623388aeef8bda0800000000000000
+      internalID: -5928708626172402043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_24
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1160
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4bbda914c515c60800000000000000
+      internalID: 7805121066050499806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_25
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1162
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bfaf5c361b1ecaa0800000000000000
+      internalID: -6138939459743273032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_26
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 1166
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93de8a18d74a3140800000000000000
+      internalID: 4700148154598609819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_27
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 1072
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6a8cd559bf9b0a10800000000000000
+      internalID: 1876769288088226414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_28
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 1073
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860a3da4f8234b1e0800000000000000
+      internalID: -2183064328350752664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_29
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1069
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3f2f07db59cc040800000000000000
+      internalID: 4669271554552689618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_30
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 1068
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc211d82250bc6ee0800000000000000
+      internalID: -1266443528279354675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_31
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1071
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039225b8924bd6e80800000000000000
+      internalID: -8183686857338246864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_32
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1074
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf650a5d32da2cf0800000000000000
+      internalID: -276177266184720438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_33
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 1071
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48d89e0045923f20800000000000000
+      internalID: 3400944770973489228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_34
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 1073
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798354b6a4f8ad910800000000000000
+      internalID: 1862958945661171863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_35
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1077
+        width: 34
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d81a4544c2b5700800000000000000
+      internalID: 530066053135437182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_36
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 985
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af4daea711569a440800000000000000
+      internalID: 4947596791394260218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_37
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 985
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ab2d46d3c92b310800000000000000
+      internalID: 1419368620073597554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_38
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 985
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2c79e2716fbce50800000000000000
+      internalID: 6830823839263867639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_39
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 985
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44473ce0b9eaf7050800000000000000
+      internalID: 5800546826067342404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_40
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d00d181f0d3f880800000000000000
+      internalID: -8578283129527071341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_41
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a64d8785e617de30800000000000000
+      internalID: 4528113125421827749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_42
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 984
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 120c07e84d138f0a0800000000000000
+      internalID: -6847668444424257503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_43
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 987
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c67d8631036e4fe0800000000000000
+      internalID: -1202915193599985983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_44
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 990
+        width: 29
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee4f3dde518cc7fc0800000000000000
+      internalID: -3495699214236388114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_45
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 894
+        width: 34
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0f914d81922c7f0800000000000000
+      internalID: -593867014245060376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_46
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 895
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e9431889df59510800000000000000
+      internalID: 1555428077770939932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_47
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 899
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7defd165b89c120800000000000000
+      internalID: 2434630275557152708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_48
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 898
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 152bf0b9896ac76b0800000000000000
+      internalID: -5297175887327808943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_49
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 900
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c6f52d28f756000800000000000000
+      internalID: 28569172499721317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_50
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 898
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 853242de3cf2f8100800000000000000
+      internalID: 112361034251248472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_51
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 897
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f545dcb6bb6a11a0800000000000000
+      internalID: -6838034651612363271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_52
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 899
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f8f8ef38c2a5cd0800000000000000
+      internalID: -2568691692038287517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_53
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 902
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48f600cb2c9fae310800000000000000
+      internalID: 1435234046044041092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_54
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 807
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d59d14f9914c8b320800000000000000
+      internalID: 2574022801367357789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 810
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484b7a5fd2515e680800000000000000
+      internalID: -8726545415821347708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_56
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 812
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49f73ea83f9773a00800000000000000
+      internalID: 736191151012544404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_57
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 807
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5023dc88788f3e480800000000000000
+      internalID: -8870973579990322683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_58
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 810
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e764b25dcf207260800000000000000
+      internalID: 7093221972010887138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_59
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 812
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fa81a98ef52d7ed0800000000000000
+      internalID: -2414732050039731468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_60
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 812
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272a40530b1c4fec0800000000000000
+      internalID: -3533986845031095694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_61
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 814
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a66ab09339d36e20800000000000000
+      internalID: 3342754163933734564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_62
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 817
+        width: 34
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73750f3fce1a1f430800000000000000
+      internalID: 3815008398436489015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_63
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 722
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c30477e829e65f0800000000000000
+      internalID: -761510146395325292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_64
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 724
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ef313caa17b0e30800000000000000
+      internalID: 4470792033326595675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_65
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 722
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7edcb66df12d29020800000000000000
+      internalID: 2347169389996658151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_66
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 718
+        width: 35
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b19e0b39af98a840800000000000000
+      internalID: 5235610116007301557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_67
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 719
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e23f2d797e502c0800000000000000
+      internalID: -4465908816202748352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_68
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 723
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92fbf91a19bb6f130800000000000000
+      internalID: 3600271186285543209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_69
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 721
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f69104d83cdcc870800000000000000
+      internalID: 8704574316433479415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_70
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 724
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c118b85c122935940800000000000000
+      internalID: 5283727461581553948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_71
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 727
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1768690c4d1960b70800000000000000
+      internalID: 8864933259475584625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_72
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 633
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7556d209866ca40800000000000000
+      internalID: 5388108972641572786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_73
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d253ca7c34256090800000000000000
+      internalID: -8041981717423893802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_74
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9d9bf0a8b6219a0800000000000000
+      internalID: -6263825891005441573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_75
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 633
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21207400d5b354390800000000000000
+      internalID: -7834790706118458862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_76
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 633
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db251198d783aa5b0800000000000000
+      internalID: -5356406694982102339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_77
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 633
+        width: 29
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7522ea962b4ee3d0800000000000000
+      internalID: -3175518058070268549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_78
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 632
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7addc7164874d4b0800000000000000
+      internalID: -5416572209377453443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_79
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 635
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778deb7de43865df0800000000000000
+      internalID: -191821559466370953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_80
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 638
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4baf975fd1f8fbf60800000000000000
+      internalID: 8052312017596971700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_81
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 540
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baab7020c99256750800000000000000
+      internalID: 6297485403973204651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_82
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 543
+        width: 31
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a6f9a21537baa60800000000000000
+      internalID: 7686363981482519130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_83
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 546
+        width: 31
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa9791c15f4302c0800000000000000
+      internalID: -4466639192862516572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_84
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 544
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7de5abf844509df0800000000000000
+      internalID: -175547713031115395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_85
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 545
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c52200792bba01260800000000000000
+      internalID: 7066336598870205020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_86
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 541
+        width: 32
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32300fe0d2a7ed020800000000000000
+      internalID: 2368464787986187043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_87
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 542
+        width: 31
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4060e90b2e0cee0800000000000000
+      internalID: -1242744248960940847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_88
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 544
+        width: 30
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7089d5f6b31d4b310800000000000000
+      internalID: 1419989835730229255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_89
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 548
+        width: 33
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8938500075c287380800000000000000
+      internalID: -8973373505361575016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_90
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 452
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd0d7cd5cb088b80800000000000000
+      internalID: -8392444961169273390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_91
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 457
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089f788cc7f2d51d0800000000000000
+      internalID: -3360477533961717376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_92
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 455
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b94499d6cd66a2e0800000000000000
+      internalID: -2114882274182542919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_93
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 452
+        width: 34
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b699ca6497c6fc20800000000000000
+      internalID: 3239996422200334006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_94
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 457
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f49792ce43addf0800000000000000
+      internalID: -154753048278118654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_95
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 455
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667dd18d4b4c8f2a0800000000000000
+      internalID: -6703391764341991578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_96
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 456
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c51c1ff8b41e0b0800000000000000
+      internalID: -5701192571665949623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_97
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 458
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1641bf77ca3d66200800000000000000
+      internalID: 173058373401121889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_98
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 462
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3422af308b9095c30800000000000000
+      internalID: 4348517601148281411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_99
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 368
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd62f347a0dd9c40800000000000000
+      internalID: 5520798135044173299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_100
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 369
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0baff33491485fa80800000000000000
+      internalID: -8433689483144070480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_101
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 365
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8bc07ede43e94840800000000000000
+      internalID: 5208944371909577613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_102
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 364
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b1fe1208eb14280800000000000000
+      internalID: -9060751517758317818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_103
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 367
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962726630fa7f6050800000000000000
+      internalID: 5795986417572278889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_104
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 370
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b254892d642f600800000000000000
+      internalID: 500540378903292719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_105
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 367
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2dcee4912c57b80800000000000000
+      internalID: -8397592516208307471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_106
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 369
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db9bebd565ca8a1d0800000000000000
+      internalID: -3339229636755277379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_107
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 373
+        width: 34
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0a0ecd406af16400800000000000000
+      internalID: 315808740421798414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_108
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 281
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d913ef654cd9bb2f0800000000000000
+      internalID: -955997029287448163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_109
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 281
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed7e8e4e305d82e0800000000000000
+      internalID: -2121951620885479961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_110
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 281
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb7a9955a86dad00800000000000000
+      internalID: 985558952846195703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_111
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 281
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8c39ff3458bc880800000000000000
+      internalID: -8589625337181910847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_112
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9dff6daf250dd00800000000000000
+      internalID: 995386754951272902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_113
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed788a6275bbf0ff0800000000000000
+      internalID: -67629486402140194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_114
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 280
+        width: 29
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc9dabefa07ce550800000000000000
+      internalID: 6191447488603200718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_115
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 283
+        width: 29
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3010f3efabb8a8920800000000000000
+      internalID: 2993358537586835715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_116
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 286
+        width: 29
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349c54c989b64a290800000000000000
+      internalID: -7880055144790505149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_117
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 190
+        width: 34
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1e07d2c0913a950800000000000000
+      internalID: 6459033830672097770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_118
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 191
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3fb326105df9b80800000000000000
+      internalID: -8385749779220794440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_119
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 195
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c1b6f04c3e9eca0800000000000000
+      internalID: -5987003798400590690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_120
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 194
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6798080879116d0800000000000000
+      internalID: -3021467296820791617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_121
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 196
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca51fe80b06f9e550800000000000000
+      internalID: 6190749690052416940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_122
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 194
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650feee6baebd77c0800000000000000
+      internalID: -4071888844563222442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_123
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 193
+        width: 32
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9639145fa739fdb20800000000000000
+      internalID: 3161407619747386217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_124
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 195
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdafce74bf65ceb70800000000000000
+      internalID: 8929607798412344028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_125
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 198
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee6a33d1c113f65f0800000000000000
+      internalID: -761335815183554834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_126
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 103
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe63d147273b8bbf0800000000000000
+      internalID: -308299270319163665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_127
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 106
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc51b4c0dccf8a00800000000000000
+      internalID: 761052059074125003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_128
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 108
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54480719ddf69f960800000000000000
+      internalID: 7636257640601912389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_129
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 103
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695c7fb1190324970800000000000000
+      internalID: 8737599626849797526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_130
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 106
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c6bf5fa1ead80c0800000000000000
+      internalID: -4571806615891907431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_131
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 108
+        width: 34
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dadb2b46b1049560800000000000000
+      internalID: 7319477176840739544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_132
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 108
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbd63a3ac677cfa0800000000000000
+      internalID: -5780520985774597194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_133
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 110
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8953156a30d827fe0800000000000000
+      internalID: -1192735904485001832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_134
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 113
+        width: 34
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b511f63f85db0300800000000000000
+      internalID: 219503817936410032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_135
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 18
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f03363425e4e830800000000000000
+      internalID: 4099653504504893272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_136
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 20
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff328d32559ce1830800000000000000
+      internalID: 4043890882936054783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_137
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 18
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9636939512bec020800000000000000
+      internalID: 2364022660156241566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_138
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 14
+        width: 35
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8979d526c865444c0800000000000000
+      internalID: -4304220182913640552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_139
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 15
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50680577f91c29020800000000000000
+      internalID: 2347151246459176453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_140
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 19
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3c26242d276e8d0800000000000000
+      internalID: -2817438269491199022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_141
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 17
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a979a078e9f6b520800000000000000
+      internalID: 2717634201882556839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_142
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 20
+        width: 31
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee88d39b401340880800000000000000
+      internalID: -8645731488287061778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: worker_gold_143
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 23
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ec35cea44046a40800000000000000
+      internalID: 5360414176316739149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      worker_gold_0: -2464618036349182000
+      worker_gold_1: 6453672821443652884
+      worker_gold_10: -4279566908478427686
+      worker_gold_100: -8433689483144070480
+      worker_gold_101: 5208944371909577613
+      worker_gold_102: -9060751517758317818
+      worker_gold_103: 5795986417572278889
+      worker_gold_104: 500540378903292719
+      worker_gold_105: -8397592516208307471
+      worker_gold_106: -3339229636755277379
+      worker_gold_107: 315808740421798414
+      worker_gold_108: -955997029287448163
+      worker_gold_109: -2121951620885479961
+      worker_gold_11: -9159649423562501980
+      worker_gold_110: 985558952846195703
+      worker_gold_111: -8589625337181910847
+      worker_gold_112: 995386754951272902
+      worker_gold_113: -67629486402140194
+      worker_gold_114: 6191447488603200718
+      worker_gold_115: 2993358537586835715
+      worker_gold_116: -7880055144790505149
+      worker_gold_117: 6459033830672097770
+      worker_gold_118: -8385749779220794440
+      worker_gold_119: -5987003798400590690
+      worker_gold_12: -7641937048171978316
+      worker_gold_120: -3021467296820791617
+      worker_gold_121: 6190749690052416940
+      worker_gold_122: -4071888844563222442
+      worker_gold_123: 3161407619747386217
+      worker_gold_124: 8929607798412344028
+      worker_gold_125: -761335815183554834
+      worker_gold_126: -308299270319163665
+      worker_gold_127: 761052059074125003
+      worker_gold_128: 7636257640601912389
+      worker_gold_129: 8737599626849797526
+      worker_gold_13: 8132517051115507972
+      worker_gold_130: -4571806615891907431
+      worker_gold_131: 7319477176840739544
+      worker_gold_132: -5780520985774597194
+      worker_gold_133: -1192735904485001832
+      worker_gold_134: 219503817936410032
+      worker_gold_135: 4099653504504893272
+      worker_gold_136: 4043890882936054783
+      worker_gold_137: 2364022660156241566
+      worker_gold_138: -4304220182913640552
+      worker_gold_139: 2347151246459176453
+      worker_gold_14: -8985050761591338394
+      worker_gold_140: -2817438269491199022
+      worker_gold_141: 2717634201882556839
+      worker_gold_142: -8645731488287061778
+      worker_gold_143: 5360414176316739149
+      worker_gold_15: -6976565885400804548
+      worker_gold_16: 583076737878888902
+      worker_gold_17: -2801465401832219547
+      worker_gold_18: 3642477425455142376
+      worker_gold_19: 1364487006318987262
+      worker_gold_2: -6353092280612120897
+      worker_gold_20: 169807367131494898
+      worker_gold_21: -701413544405360490
+      worker_gold_22: -559291582746136173
+      worker_gold_23: -5928708626172402043
+      worker_gold_24: 7805121066050499806
+      worker_gold_25: -6138939459743273032
+      worker_gold_26: 4700148154598609819
+      worker_gold_27: 1876769288088226414
+      worker_gold_28: -2183064328350752664
+      worker_gold_29: 4669271554552689618
+      worker_gold_3: -4432700536456601799
+      worker_gold_30: -1266443528279354675
+      worker_gold_31: -8183686857338246864
+      worker_gold_32: -276177266184720438
+      worker_gold_33: 3400944770973489228
+      worker_gold_34: 1862958945661171863
+      worker_gold_35: 530066053135437182
+      worker_gold_36: 4947596791394260218
+      worker_gold_37: 1419368620073597554
+      worker_gold_38: 6830823839263867639
+      worker_gold_39: 5800546826067342404
+      worker_gold_4: -1992592331493209440
+      worker_gold_40: -8578283129527071341
+      worker_gold_41: 4528113125421827749
+      worker_gold_42: -6847668444424257503
+      worker_gold_43: -1202915193599985983
+      worker_gold_44: -3495699214236388114
+      worker_gold_45: -593867014245060376
+      worker_gold_46: 1555428077770939932
+      worker_gold_47: 2434630275557152708
+      worker_gold_48: -5297175887327808943
+      worker_gold_49: 28569172499721317
+      worker_gold_5: -1955959986080981713
+      worker_gold_50: 112361034251248472
+      worker_gold_51: -6838034651612363271
+      worker_gold_52: -2568691692038287517
+      worker_gold_53: 1435234046044041092
+      worker_gold_54: 2574022801367357789
+      worker_gold_55: -8726545415821347708
+      worker_gold_56: 736191151012544404
+      worker_gold_57: -8870973579990322683
+      worker_gold_58: 7093221972010887138
+      worker_gold_59: -2414732050039731468
+      worker_gold_6: 7131074803148044706
+      worker_gold_60: -3533986845031095694
+      worker_gold_61: 3342754163933734564
+      worker_gold_62: 3815008398436489015
+      worker_gold_63: -761510146395325292
+      worker_gold_64: 4470792033326595675
+      worker_gold_65: 2347169389996658151
+      worker_gold_66: 5235610116007301557
+      worker_gold_67: -4465908816202748352
+      worker_gold_68: 3600271186285543209
+      worker_gold_69: 8704574316433479415
+      worker_gold_7: 3520007513640634009
+      worker_gold_70: 5283727461581553948
+      worker_gold_71: 8864933259475584625
+      worker_gold_72: 5388108972641572786
+      worker_gold_73: -8041981717423893802
+      worker_gold_74: -6263825891005441573
+      worker_gold_75: -7834790706118458862
+      worker_gold_76: -5356406694982102339
+      worker_gold_77: -3175518058070268549
+      worker_gold_78: -5416572209377453443
+      worker_gold_79: -191821559466370953
+      worker_gold_8: 1713104432565590402
+      worker_gold_80: 8052312017596971700
+      worker_gold_81: 6297485403973204651
+      worker_gold_82: 7686363981482519130
+      worker_gold_83: -4466639192862516572
+      worker_gold_84: -175547713031115395
+      worker_gold_85: 7066336598870205020
+      worker_gold_86: 2368464787986187043
+      worker_gold_87: -1242744248960940847
+      worker_gold_88: 1419989835730229255
+      worker_gold_89: -8973373505361575016
+      worker_gold_9: 2686122536761402141
+      worker_gold_90: -8392444961169273390
+      worker_gold_91: -3360477533961717376
+      worker_gold_92: -2114882274182542919
+      worker_gold_93: 3239996422200334006
+      worker_gold_94: -154753048278118654
+      worker_gold_95: -6703391764341991578
+      worker_gold_96: -5701192571665949623
+      worker_gold_97: 173058373401121889
+      worker_gold_98: 4348517601148281411
+      worker_gold_99: 5520798135044173299
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

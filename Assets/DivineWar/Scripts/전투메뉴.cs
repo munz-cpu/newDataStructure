@@ -29,6 +29,8 @@ public sealed class 전투메뉴 : MonoBehaviour
     [SerializeField] CanvasGroup 모달;
     [SerializeField] RectTransform 메뉴카드;
     [SerializeField] GameObject 이동설정;
+    [SerializeField] 메뉴버튼[] 설정탭들;
+    int 설정탭;
     [SerializeField] Button 재개버튼, 나가기버튼;
     [SerializeField] 메뉴버튼 클릭이동버튼, 키보드이동버튼, 주민자동해제버튼;
     [SerializeField] TMP_Text 제목표시, 본문표시, 주민자동해제문구;
@@ -47,6 +49,11 @@ public sealed class 전투메뉴 : MonoBehaviour
     void Awake()
     {
         카드위치 = 메뉴카드.anchoredPosition;
+        for (int i = 0; i < 설정탭들.Length; i++)
+        {
+            int 탭 = i;
+            설정탭들[i].onClick.AddListener(() => 설정탭표시(탭, true));
+        }
         주민자동해제버튼.onClick.AddListener(주민자동해제선택);
         피해표시버튼.onClick.AddListener(() => 피해표시전환?.Invoke());
         화면흔들림버튼.onClick.AddListener(() => 화면흔들림전환?.Invoke());
@@ -109,12 +116,7 @@ public sealed class 전투메뉴 : MonoBehaviour
         제목표시.text = 제목;
         본문표시.text = 본문;
         재개버튼.gameObject.SetActive(재개가능);
-        이동설정.SetActive(재개가능);
-        주민자동해제버튼.gameObject.SetActive(재개가능);
-        피해표시버튼.gameObject.SetActive(재개가능);
-        화면흔들림버튼.gameObject.SetActive(재개가능);
-        효과음슬라이더.gameObject.SetActive(재개가능);
-        배경음악슬라이더.gameObject.SetActive(재개가능);
+        설정탭표시(설정탭, 재개가능);
         float 효과음 = Mathf.Round(전투음량설정.효과음 * 100);
         float 배경음악 = Mathf.Round(전투음량설정.배경음악 * 100);
         효과음슬라이더.SetValueWithoutNotify(효과음);
@@ -124,6 +126,19 @@ public sealed class 전투메뉴 : MonoBehaviour
         모달.gameObject.SetActive(true);
         if (등장 != null) StopCoroutine(등장);
         등장 = StartCoroutine(메뉴등장.재생(메뉴카드, 모달, 카드위치));
+    }
+
+    void 설정탭표시(int 탭, bool 설정가능)
+    {
+        설정탭 = 탭;
+        설정탭들[0].transform.parent.gameObject.SetActive(설정가능);
+        for (int i = 0; i < 설정탭들.Length; i++) 설정탭들[i].선택표시(i == 탭);
+        주민자동해제버튼.gameObject.SetActive(설정가능 && 탭 == 0);
+        효과음슬라이더.gameObject.SetActive(설정가능 && 탭 == 1);
+        배경음악슬라이더.gameObject.SetActive(설정가능 && 탭 == 1);
+        이동설정.SetActive(설정가능 && 탭 == 2);
+        피해표시버튼.gameObject.SetActive(설정가능 && 탭 == 3);
+        화면흔들림버튼.gameObject.SetActive(설정가능 && 탭 == 3);
     }
 
     public void 숨기기()

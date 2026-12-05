@@ -1,0 +1,33 @@
+.title-layout { flex-grow: 1; color: #f9ead3; }
+.game-title { position: absolute; top: 10%; left: 15%; right: 15%; -unity-text-align: middle-center; font-size: 78px; -unity-font-style: bold; color: #ffe4ac; -unity-text-outline-width: 1.5px; -unity-text-outline-color: #21160f; text-shadow: 0 5px 3px #19120e; }
+.main-actions { position: absolute; top: 32%; left: 36%; width: 28%; min-width: 245px; }
+.title-layout Button { color: #ffecd1; background-color: #60442e; border-color: #ae8356; border-width: 2px; border-radius: 3px; min-height: 44px; font-size: 20px; }
+.title-layout Button:hover { background-color: #7f5b3f; border-color: #e1ac6c; }
+.title-layout Button:active { background-color: #3c2b21; }
+.main-actions Button { height: 62px; margin-bottom: 8px; -unity-font-style: bold; font-size: 24px; }
+.main-actions Button.primary { background-color: #6c5032; }
+.scrim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; justify-content: center; align-items: center; background-color: rgba(14,10,8,0.72); display: none; }
+.card { width: 590px; max-width: 94%; padding: 22px; background-color: #2f241d; border-width: 2px; border-color: #a37b52; border-radius: 4px; }
+.heading { -unity-font-style: bold; font-size: 29px; margin-bottom: 14px; }
+.row { flex-direction: row; }
+.choice { flex-grow: 1; height: 113px; }
+.choice-name { font-size: 26px; -unity-font-style: bold; }
+.host .choice-name { color: #b0e68e; }
+.join .choice-name { color: #dbb5ff; }
+.caption { color: #e0cdb6; font-size: 13px; margin-top: 4px; }
+.close { align-self: flex-end; margin-top: 12px; min-width: 100px; }
+.code-input { flex-grow: 1; margin: 6px 10px 6px 0; }
+.tabs Button { flex-grow: 1; font-size: 17px; }
+.tabs Button.selected { background-color: #9b6842; }
+.settings-page { min-height: 115px; padding-top: 15px; }
+.settings-page > * { color: #ffecd1; margin-bottom: 7px; font-size: 17px; }
+.room { position: absolute; left: 2%; top: 27%; width: 31%; max-width: 430px; display: none; }
+.room Label { font-size: 17px; margin-top: 4px; }
+.room .heading { font-size: 25px; }
+.room .rules-heading { margin-top: 14px; margin-bottom: 5px; }
+.room SliderInt { margin-bottom: 6px; color: #ffecd1; }
+.title-status { position: absolute; bottom: 7%; left: 10%; right: 10%; -unity-text-align: middle-center; font-size: 19px; color: #f6d5ab; }
+.version { position: absolute; bottom: 8px; right: 13px; color: #e3d0bb; font-size: 15px; }
+.palette { margin-top: 8px; }
+.palette Button { flex-grow: 1; min-height: 25px; height: 27px; border-radius: 2px; }
+.connect-cancel { position: absolute; bottom: 12%; left: 45%; width: 10%; min-width: 100px; display: none; }
