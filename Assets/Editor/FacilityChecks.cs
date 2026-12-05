@@ -151,7 +151,7 @@ public static class FacilityChecks
                 var enemy = f.Unit(전장규칙.왕번호(1) + 6, 1, f.Entry + Vector2.right * .4f); enemy.속박 = 99;
                 f.Step(.05f); Require(!mine.생존 && Mathf.Approximately(enemy.체력, 8.75f) && ally.체력 == 65, "Mine damage/ownership failed");
             });
-            Check("Pad launches allies to traversable ground with cooldown and replicated arc", () => {
+            Check("Pads launch allies with a sound and can chain on landing", () => {
                 var f = new Fixture(); var p = f.Entry;
                 f.Place(전장규칙.시설시작(0) + 16, 0, 대상종류.점프패드, p, 90);
                 var ally = f.Unit(6, 0, p); ally.시선 = Vector2.right;
@@ -159,6 +159,14 @@ public static class FacilityChecks
                 f.Step(.05f);
                 Require(ally.도약대기 > 0 && ally.도약시간 > 0 && ally.도약출발 == p && f.CanWalk(ally.위치), "Invalid pad landing/arc");
                 Require(enemy.도약대기 == 0 && (ally.위치 - p).magnitude >= 1, "Pad launched enemy or failed to move ally");
+                var firstLanding = ally.위치;
+                Require(f.State.지대들.Any(zone => zone.소리 == 전투소리.점프패드발동 && zone.위치 == p),
+                    "Pad launch did not emit sound");
+                f.Place(전장규칙.시설시작(0) + 17, 0, 대상종류.점프패드, firstLanding, 90);
+                f.Step(.1f);
+                Require(ally.위치 == firstLanding && ally.도약출발 == p, "Second pad fired before landing");
+                f.Step(.45f);
+                Require(ally.도약출발 == firstLanding && ally.도약시간 > 0, "Second pad could not launch on landing");
             });
             Check("Facility snapshot preserves specialization, lock and leap", () => {
                 var f = new Fixture(); var u = f.Unit(6, 0, f.Entry); u.병과 = 병과.아처; u.훈련남음 = 1.5f; u.도약시간 = .3f;
@@ -167,19 +175,168 @@ public static class FacilityChecks
                 var copy = JsonUtility.FromJson<전장상태>(전장상태압축.풀기(data, System.Text.Encoding.UTF8.GetByteCount(json)));
                 Require(copy.대상들[6].병과 == 병과.아처 && copy.대상들[6].훈련남음 == 1.5f && copy.대상들[6].도약시간 == .3f, "Missing snapshot fields");
             });
-            Check("Scene references, directional art, distinct authored slots, five functional menu entries", () => {
+            Check("The host's walk animation advances locally and after a snapshot", () => {
+                var f = new Fixture();
+                f.State.진영들[0].직업 = 왕직업.지휘관;
+                var empty = Array.FindIndex(f.State.대상들, unit => unit == null);
+                Require(empty > 0, "Expected an unused unit slot");
+                var json = JsonUtility.ToJson(f.State);
+                var received = JsonUtility.FromJson<전장상태>(json);
+                var placeholder = received.대상들[empty];
+                Require(f.State.대상들[empty] is { 생존: false, 종류: 대상종류.왕, 팀: 0 }
+                    && placeholder is { 생존: false, 종류: 대상종류.왕, 팀: 0 },
+                    "Expected empty-slot placeholders on both the authority and the observer");
+                var game = UnityEngine.Object.FindFirstObjectByType<신들의전쟁>();
+                var gameType = typeof(신들의전쟁);
+                var currentState = gameType.GetField("상태", Private);
+                var currentRules = gameType.GetField("규칙", Private);
+                var audio = gameType.GetField("효과음재생기", Private);
+                var savedState = currentState.GetValue(game);
+                var savedRules = currentRules.GetValue(game);
+                var savedAudio = audio.GetValue(game);
+                var states = (Array)Field(game, "왕그림들");
+                var original = states.GetValue(0);
+                var displayed = original.GetType().GetField("표시중");
+                int kingSlot = 전장규칙.왕번호(0);
+                var renderer = ((SpriteRenderer[])Field(game, "슬롯"))[kingSlot];
+                var originalSprite = renderer.sprite;
+                var walk = 왕외형목록.가져오기().전용외형(왕직업.지휘관).이동;
+                var hide = gameType.GetMethod("왕그림숨김", Private);
+                var draw = gameType.GetMethod("왕그림갱신", Private);
+                try
+                {
+                    audio.SetValue(game, null);
+                    foreach (bool host in new[] { true, false })
+                    {
+                        var view = host ? f.State : received;
+                        var king = view.대상들[kingSlot];
+                        currentState.SetValue(game, view);
+                        currentRules.SetValue(game, host ? f.Rules : null);
+                        hide.Invoke(game, new object[] { kingSlot, king });
+                        Require(!(bool)displayed.GetValue(states.GetValue(0)), "Hiding the real king did not reset its animation");
+                        var drawn = new HashSet<Sprite>();
+                        for (int frame = 0; frame < 15; frame++)
+                        {
+                            king.위치 += Vector2.right * .08f;
+                            draw.Invoke(game, new object[] { king, renderer, Vector2.zero, .04f });
+                            if (walk.Contains(renderer.sprite)) drawn.Add(renderer.sprite);
+                            hide.Invoke(game, new object[] { empty, view.대상들[empty] });
+                        }
+                        Require(drawn.Count > 1, $"Host walk frames did not advance in {(host ? "host" : "guest")} view");
+                    }
+                }
+                finally
+                {
+                    states.SetValue(original, 0);
+                    renderer.sprite = originalSprite;
+                    audio.SetValue(game, savedAudio);
+                    currentRules.SetValue(game, savedRules);
+                    currentState.SetValue(game, savedState);
+                }
+            });
+            int deepMiningStart = 전장규칙.전체칸 - 12;
+            Check("Sawmill construction, settlement, limits and demolition", () =>
+                ResourceEconomy(0, 대상종류.제재소, 0, 10, 2, 3, deepMiningStart - 2));
+            int miningStart = 전장규칙.채굴시설시작칸;
+            Check("Quarry construction, settlement, limits and demolition", () =>
+                ResourceEconomy(전장규칙.채석장건설, 대상종류.채석장, 1, 8, miningStart, miningStart + 1, miningStart + 2));
+            Check("Copper mine construction, settlement, limits and demolition", () =>
+                ResourceEconomy(전장규칙.구리광산건설, 대상종류.구리광산, 2, 5, miningStart + 3, miningStart + 4, miningStart + 5));
+            Check("Iron mine construction, settlement, limits and demolition", () =>
+                ResourceEconomy(전장규칙.철광산건설, 대상종류.철광산, 3, 4, deepMiningStart, deepMiningStart + 1, deepMiningStart + 2));
+            Check("Mineral extractor construction, settlement, limits and demolition", () =>
+                ResourceEconomy(전장규칙.미네랄채굴장건설, 대상종류.미네랄채굴장, 4, 2, deepMiningStart + 3, deepMiningStart + 4, deepMiningStart + 5));
+            Check("Scene references, directional art and authored menu entries", () => {
                 var game = UnityEngine.Object.FindFirstObjectByType<신들의전쟁>();
                 var slots = (SpriteRenderer[])Field(game, "시설슬롯");
                 Require(slots.Length == 48 && slots.All(s => s != null && s.sprite != null) && slots.Distinct().Count() == 48, "Authored facilities missing");
                 Require(((Sprite[])Field(game, "시설그림")).Length == 80 && ((Sprite[])Field(game, "병과그림")).Length == 32, "Directional art incomplete");
+                Require(Resources.LoadAll<Sprite>("Buildings/specialist_motion").Length == 32 * 19, "Specialist motion frames missing");
+                Require(Field(game, "점프패드효과음") is AudioClip clip && clip != null, "Jump pad audio clip missing");
                 var buttons = (메뉴버튼[])Field(game, "시설버튼");
                 Require(buttons.Length == 5 && buttons.All(b => b != null && b.onClick.GetPersistentEventCount() == 0), "Menu miswired");
+                var miningSlots = (SpriteRenderer[])Field(game, "채굴시설슬롯");
+                string[] spriteNames = { "mining_000", "mining_016", "deep_mining_000", "deep_mining_016",
+                    "mining_008", "mining_024", "deep_mining_008", "deep_mining_024" };
+                Require(miningSlots.Length == 24 && miningSlots.Distinct().Count() == 24
+                    && miningSlots.Select((slot, i) => slot != null && !slot.enabled && slot.sprite != null
+                        && slot.sprite.name == spriteNames[i / 3]).All(valid => valid), "Authored mine slots are incomplete");
+                var sawmills = (SpriteRenderer[])Field(game, "추가제재소슬롯");
+                var original = (SpriteRenderer[])Field(game, "슬롯");
+                Require(sawmills.Length == 2 && sawmills.Distinct().Count() == 2
+                    && sawmills.Select((slot, team) => slot != null && !slot.enabled && slot.sprite != null
+                        && slot.sprite == original[전장규칙.왕번호(team) + 2].sprite).All(valid => valid), "Additional sawmill slots are incomplete");
+                var miningSprites = Resources.LoadAll<Sprite>("Buildings/mining");
+                var deepMiningSprites = Resources.LoadAll<Sprite>("Buildings/deep_mining");
+                Require(miningSprites.Length == 32 && deepMiningSprites.Length == 32
+                    && miningSprites.Concat(deepMiningSprites).All(s => s.pixelsPerUnit == 48f && s.texture.filterMode == FilterMode.Point),
+                    "Mining sprites were not imported with building settings");
+                var miningButtons = (메뉴버튼[])Field(game, "채굴시설버튼");
+                var menu = (GameObject)Field(game, "건축목록");
+                Require(miningButtons.Length == 4 && miningButtons.Select((button, i) => button != null
+                    && button.transform.parent == menu.transform && button.onClick.GetPersistentEventCount() == 0
+                    && button.transform.Find("건물 그림")?.GetComponent<UnityEngine.UI.Image>()?.sprite?.name == spriteNames[i]).All(valid => valid),
+                    "Mining buttons are missing, miswired, or use the wrong icon");
             });
             results.Add("ALL PASSED");
         }
         catch (Exception e) { results.Add("FAILED " + e); }
         Directory.CreateDirectory("Temp/FacilityWork"); File.WriteAllLines("Temp/FacilityWork/results.txt", results);
         Debug.Log(string.Join("\n", results));
+    }
+
+    static void ResourceEconomy(int kind, 대상종류 type, int resource, int payout, params int[] slots)
+    {
+        var f = new Fixture();
+        var allies = f.State.진영들[0];
+        var enemies = f.State.진영들[1];
+        void Build(Vector2 p) => f.Rules.명령(0, new 전장명령 { 종류 = 명령종류.건설, 값 = kind, 위치 = p });
+        void Settle() { allies.제재시간 = 0; f.Rules.진행(0, false); }
+
+        int[] balance = allies.재화.Zip(전장규칙.비용[kind], (available, cost) => available - cost * slots.Length).ToArray();
+        var lastPoint = Vector2.zero;
+        foreach (int slot in slots)
+        {
+            lastPoint = f.BuildPoint(kind);
+            Build(lastPoint);
+            Require(f.State.대상들[slot] is { 생존: true, 완공대기: > 0 } building && building.종류 == type
+                && !f.CanWalk(lastPoint), "Resource building slot was not reserved during construction");
+        }
+        Require(balance.SequenceEqual(allies.재화), "Resource buildings did not charge each cost exactly once");
+        Build(lastPoint);
+        Require(전장규칙.건설수량(f.State, 0, kind) == 3 && 전장규칙.건설정원(f.State, 0, kind) == 3
+            && balance.SequenceEqual(allies.재화), "Resource building limit allowed a fourth building or charged for it");
+
+        int passive = resource == 0 ? 2 : resource == 1 ? 1 : 0;
+        int maskShift = resource * slots.Length;
+        int completedMask = ((1 << slots.Length) - 1) << maskShift;
+        f.Step(5.5f);
+        Settle();
+        Require(allies.재화[resource] == balance[resource] + passive && allies.자원건물생산마스크 == 0,
+            "Unfinished buildings produced resources or triggered an icon");
+        f.Step(5.1f);
+        int total = balance[resource] + passive * 2 + payout * slots.Length;
+        Require(allies.재화[resource] == total && allies.제재시간 > 4.8f && enemies.재화[resource] == 100000,
+            "Resource payout was early, missing, or went to the wrong team");
+        Require(allies.자원건물생산순번 == 2 && allies.자원건물생산마스크 == completedMask && enemies.자원건물생산마스크 == 0,
+            "Production icons did not match the buildings that paid out");
+
+        string snapshot = JsonUtility.ToJson(f.State);
+        byte[] compressed = 전장상태압축.포장(snapshot);
+        var copy = JsonUtility.FromJson<전장상태>(전장상태압축.풀기(compressed, System.Text.Encoding.UTF8.GetByteCount(snapshot)));
+        int last = slots[^1];
+        Require(copy.대상들.Length == 전장규칙.전체칸 && copy.대상들[last].종류 == type
+            && copy.진영들[0].재화[resource] == total, "Snapshot lost the expanded resource building slot or payout");
+        Require(copy.진영들[0].자원건물생산순번 == 2 && copy.진영들[0].자원건물생산마스크 == completedMask,
+            "Snapshot lost the resource building icon triggers");
+        f.Rules.명령(0, new 전장명령 { 종류 = 명령종류.건물철거, 값 = last, 건물번호 = f.State.대상들[last].건물번호 });
+        Settle();
+        Require(f.CanWalk(lastPoint) && allies.재화[resource] == total + passive + payout * (slots.Length - 1),
+            "Demolished resource building still produced or blocked navigation");
+        Require(allies.자원건물생산순번 == 3 && allies.자원건물생산마스크 == (completedMask & ~(1 << (maskShift + slots.Length - 1))),
+            "A demolished resource building triggered a production icon");
+        Build(lastPoint);
+        Require(f.State.대상들[last] is { 생존: true, 완공대기: > 0 }, "Demolished resource building slot was not reusable");
     }
 
     const string PreviewKey = "DivineWar.FacilityPreview";

@@ -18,9 +18,9 @@ public sealed class 시련상태
 
     public Vector2 예고반경 => 패턴 switch
     {
-        골렘패턴.지진강타 => Vector2.one * 3,
-        골렘패턴.낙석 => Vector2.one * 1.8f,
-        골렘패턴.지면균열 => new Vector2(4, 1.2f),
+        골렘패턴.지진강타 => Vector2.one * 3.6f,
+        골렘패턴.낙석 => Vector2.one * 2.25f,
+        골렘패턴.지면균열 => new Vector2(4.75f, 1.4f),
         _ => Vector2.zero
     };
 
@@ -43,8 +43,9 @@ public sealed partial class 전장규칙
     public const float 시련간격 = 24f;
     internal const int 해골병사힘 = 36, 해골병사체력 = 640;
     public const int 시련시작칸 = 시설시작칸 + 시설진영칸 * 2;
-    const float 골렘근접거리 = 1.4f;
-    const float 시련유지거리 = 9;
+    public const int 골렘최대체력 = 1600;
+    internal const float 골렘근접거리 = 1.55f;
+    const float 시련유지거리 = 10;
 
     public static bool 골렘격노(전장대상 보스) => 보스.체력 <= 보스.최대체력 * .4f;
     public static int 시련보스번호(int 번호) => 시련시작칸 + 번호;
@@ -142,7 +143,7 @@ public sealed partial class 전장규칙
                 시련.소환남음 = Mathf.Max(0, 시련.소환남음 - 초);
                 if (시련.소환남음 > 0) continue;
                 var 위치 = 길찾기.중심정렬(시련.위치);
-                var 보스 = 배치(칸, 1 - 시련.팀, 대상종류.시련보스, 위치, 950);
+                var 보스 = 배치(칸, 1 - 시련.팀, 대상종류.시련보스, 위치, 골렘최대체력);
                 보스.목적지 = 위치;
                 continue;
             }
@@ -156,10 +157,10 @@ public sealed partial class 전장규칙
                 continue;
             }
             전장대상 표적 = null; int 표적번호 = -1; float 최단 = float.PositiveInfinity;
-            for (int j = 왕번호(시련.팀); j < 왕번호(시련.팀) + 진영칸; j++)
+            for (int j = 0; j < 진영칸 * 2; j++)
             {
                 var 유닛 = 상태.대상들[j];
-                if (유닛 is not { 생존: true, 건물: false, 훈련남음: <= 0 }
+                if (유닛 is not { 생존: true, 건물: false, 훈련남음: <= 0, 연습허수아비: false }
                     || (유닛.위치 - 시련.위치).sqrMagnitude > 시련유지거리 * 시련유지거리) continue;
                 float 거리 = (유닛.위치 - 적.위치).sqrMagnitude;
                 if (거리 >= 최단) continue;
@@ -181,9 +182,15 @@ public sealed partial class 전장규칙
                 if (시련.패턴예고 <= 0) 골렘패턴타격(시련, 적);
                 continue;
             }
-            if (표적 == null) { 적.이동중 = false; continue; }
+            if (표적 == null)
+            {
+                적.표적 = -1;
+                적.이동중 = false;
+                continue;
+            }
+            if (상태.시간 < 적.기본공격이동가능시각) continue;
             적.표적 = 표적번호; 적.시선 = (표적.위치 - 적.위치).normalized;
-            시련.패턴대기 -= 초 * (격노 ? 1.6f : 1);
+            시련.패턴대기 -= 초 * (격노 ? 1.8f : 1);
             if (시련.패턴대기 <= 0)
             {
                 적.이동중 = false;
@@ -196,14 +203,14 @@ public sealed partial class 전장규칙
                 적.이동중 = false;
                 if (적.공격대기 <= 0)
                 {
-                    기본공격시작(적, 표적번호, 격노 ? 40 : 34);
-                    적.공격대기 = 격노 ? .8f : 1;
+                    기본공격시작(적, 표적번호, 격노 ? 66 : 50);
+                    적.공격대기 = 격노 ? .75f : .95f;
                 }
             }
             else
             {
                 적.이동중 = true; 적.목적지 = 표적.위치;
-                길찾기.이동(경로들[칸], 적.위치, 표적.위치, (격노 ? 2.65f : 2.2f) * 직업이속(적) * 초, out var 다음);
+                길찾기.이동(경로들[칸], 적.위치, 표적.위치, (격노 ? 3.25f : 2.75f) * 직업이속(적) * 초, out var 다음);
                 유닛위치갱신(적, 다음);
             }
         }
@@ -232,23 +239,23 @@ public sealed partial class 전장규칙
     {
         float 피해량 = 시련.패턴 switch
         {
-            골렘패턴.지진강타 => 72,
-            골렘패턴.낙석 => 62,
-            골렘패턴.지면균열 => 82,
+            골렘패턴.지진강타 => 115,
+            골렘패턴.낙석 => 95,
+            골렘패턴.지면균열 => 130,
             _ => 0
         };
         var 반경 = 시련.예고반경;
         var 역회전 = Quaternion.Euler(0, 0, -시련.예고각도);
-        for (int j = 왕번호(시련.팀); j < 왕번호(시련.팀) + 진영칸; j++)
+        for (int j = 0; j < 진영칸 * 2; j++)
         {
-            if (상태.대상들[j] is not { 생존: true, 건물: false } 유닛) continue;
+            if (상태.대상들[j] is not { 생존: true, 건물: false, 연습허수아비: false } 유닛) continue;
             var 변위 = 역회전 * (유닛.위치 - 시련.예고중심);
             var 범위비율 = new Vector2(변위.x / 반경.x, 변위.y / 반경.y);
-            if (범위비율.sqrMagnitude <= 1) 피해적용(j, 피해량 * 범위피해배율, 보스.팀, 진영공격: false);
+            if (범위비율.sqrMagnitude <= 1) 피해적용(j, 피해량 * (골렘격노(보스) ? 1.2f : 1) * 범위피해배율, -1, 진영공격: false);
         }
         공격시각기록(보스);
         보스.공격대기 = .45f;
-        시련.패턴대기 = 4;
+        시련.패턴대기 = 3.2f;
     }
 
     void 시련보상수령(int 번호)

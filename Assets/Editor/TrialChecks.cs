@@ -179,7 +179,7 @@ public static class TrialChecks
                 f.Use(-1);f.Use(999);f.King.위치=f.Point;f.Use();f.Use();
                 f.Step(1);Require(f.Boss()==null,"Boss spawned without warning");f.Step(.6f);
                 Require(f.Boss() is {생존:true} && f.State.시련들[0].팀==0,"Spawn failed");
-                Require(!f.Boss().건물 && f.Boss().최대체력==950,"Incorrect boss type or health");
+                Require(!f.Boss().건물 && f.Boss().최대체력==전장규칙.골렘최대체력,"Incorrect boss type or health");
             });
             Check("Boss melee, telegraphed slam, evasion and retreat reset",()=> {
                 var f=new Fixture();f.Use();f.Step(1.6f);f.King.체력=10000;f.King.최대체력=10000;
@@ -190,7 +190,27 @@ public static class TrialChecks
                 f.King.위치=f.Boss().위치+Vector2.down*4;hp=f.King.체력;f.Step(1.3f);Require(f.King.체력==hp,"Slam ignored evasion");
                 f.King.위치=f.Point+Vector2.down*15;f.Step(8.5f);Require(f.State.시련들[0].단계==시련단계.봉인 && !f.Boss().생존,"Retreat failed reset");
                 f.King.위치=f.Point;f.Use();f.Step(1.6f);
-                Require(f.Boss().체력==950 && trial.패턴==골렘패턴.없음 && trial.패턴예고==0,"Retry retained the last fight's state");
+                Require(f.Boss().체력==전장규칙.골렘최대체력 && trial.패턴==골렘패턴.없음 && trial.패턴예고==0,"Retry retained the last fight's state");
+            });
+            Check("Neutral boss hits both teams and records its kills",()=> {
+                var f=new Fixture();f.Use();f.Step(1.6f);
+                var boss=f.Boss();var trial=f.State.시련들[0];
+                var enemy=f.State.대상들[전장규칙.왕번호(1)];
+                f.King.위치=f.King.목적지=boss.위치+Vector2.down*2.5f;
+                enemy.위치=enemy.목적지=boss.위치+Vector2.right;
+                enemy.체력=120;
+                f.Step(1.2f);
+                Require(enemy.체력<120 && boss.표적==전장규칙.왕번호(1),"The nearest opposing player was ignored by the boss");
+                Require(f.State.진영들[0].적중순번==0 && f.State.진영들[1].적중순번==0,"A neutral hit counted as a player hit");
+                trial.패턴대기=0;
+                f.Step(.3f);
+                Require(trial.패턴예고>0,"The boss did not warn both players");
+                float health=f.King.체력;
+                f.Step(1.3f);
+                Require(f.King.체력<health && !enemy.생존,"The slam did not hit both teams");
+                var snapshot=JsonUtility.FromJson<전장상태>(JsonUtility.ToJson(f.State));
+                Require(snapshot.처치들.Exists(kill=>kill.공격팀<0 && kill.대상팀==1 && kill.종류==대상종류.왕),
+                    "The snapshot lost the neutral kill");
             });
             Check("Boss cycles slam, targeted rockfall and directional fissure",()=> {
                 var f=new Fixture();f.Use();f.Step(1.6f);
@@ -206,13 +226,13 @@ public static class TrialChecks
                 f.King.위치=boss.위치+Vector2.right;
                 Warn(골렘패턴.지진강타);
                 float hp=f.King.체력;f.Step(1.3f);
-                Require(f.King.체력==hp-54,"Slam did not hit in its radius");
+                Require(f.King.체력==hp-86.25f,"Slam did not hit in its radius");
 
                 f.King.위치=boss.위치+Vector2.right*4;
                 Warn(골렘패턴.낙석);
                 var center=trial.예고중심;
                 Require(center==f.King.위치,"Rockfall was not aimed at the target");
-                f.King.위치+=Vector2.up*2;hp=f.King.체력;f.Step(.4f);
+                f.King.위치+=Vector2.up*2.6f;hp=f.King.체력;f.Step(.4f);
                 Require(trial.예고중심==center,"Rockfall tracked a moving target");
                 f.Step(.9f);Require(f.King.체력==hp,"Rockfall hit outside the warning");
 
@@ -223,12 +243,12 @@ public static class TrialChecks
                 Require(copy.패턴==trial.패턴 && (copy.예고중심-trial.예고중심).sqrMagnitude<.0001f
                     && Mathf.Abs(copy.예고각도-trial.예고각도)<.01f && copy.패턴예고>0,"Snapshot lost the directional warning");
                 hp=f.King.체력;f.Step(1.15f);
-                Require(f.King.체력==hp-61.5f,"Fissure missed inside the rotated warning");
+                Require(f.King.체력==hp-97.5f,"Fissure missed inside the rotated warning");
                 Warn(골렘패턴.지진강타);
                 f.Step(1.3f);
                 Warn(골렘패턴.낙석);
                 hp=f.King.체력;f.Step(1.3f);
-                Require(f.King.체력==hp-46.5f,"Rockfall missed a stationary target");
+                Require(f.King.체력==hp-71.25f,"Rockfall missed a stationary target");
                 f.King.위치=boss.위치+Vector2.up*4;
                 Warn(골렘패턴.지면균열);
                 f.King.위치+=Vector2.right*1.5f;hp=f.King.체력;f.Step(1.15f);
@@ -244,9 +264,10 @@ public static class TrialChecks
                 Require(trial.패턴예고>1.1f,"Enraged phase did not cast sooner with a full warning");
             });
             Check("Combat victory, relic reward, duplicate reward rejection and respawn",()=> {
-                var f=new Fixture();f.Win();f.State.시련들[0].보상=0;f.King.위치=f.Point;float max=f.King.최대체력;f.Use();f.Use();
-                Require(f.State.진영들[0].시련유물==1 && 전장규칙.능력치(f.King).힘==12 && f.King.최대체력==max+40,"Relic duplication or missing stats");
-                f.King.체력=0;f.King.재등장=.05f;f.Step(.1f);Require(f.King.최대체력==max+40 && 전장규칙.능력치(f.King).힘==12,"Relic lost on respawn");
+                var f=new Fixture();f.Win();f.State.시련들[0].보상=0;f.King.위치=f.Point;
+                float max=f.King.최대체력;int strength=전장규칙.능력치(f.King).힘;f.Use();f.Use();
+                Require(f.State.진영들[0].시련유물==1 && 전장규칙.능력치(f.King).힘==strength+4 && f.King.최대체력==max+40,"Relic duplication or missing stats");
+                f.King.체력=0;f.King.재등장=.05f;f.Step(.1f);Require(f.King.최대체력==max+40 && 전장규칙.능력치(f.King).힘==strength+4,"Relic lost on respawn");
             });
             Check("Skeleton reward waits for capacity, cannot be stolen, then grants once",()=> {
                 var f=new Fixture();f.Win(1);f.State.시련들[1].보상=1;var point=f.State.시련들[1].위치;f.King.위치=point;

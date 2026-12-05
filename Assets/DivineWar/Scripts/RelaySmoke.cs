@@ -67,10 +67,7 @@ static class RelaySmoke
             if (create.interactable || !input.readOnly)
                 throw new InvalidOperationException("Room creation must be disabled while waiting for a guest.");
             Publish(codeFile, input.text);
-            var start = Field<Button>(title, "멀티시작버튼");
-            await Until(() => start != null && start.gameObject.activeInHierarchy && start.interactable,
-                "wait for guest ready to start", title);
-            start.onClick.Invoke();
+            await ReadyButton(title);
         }
         else
         {
@@ -81,6 +78,9 @@ static class RelaySmoke
                 "wait for a room invitation");
             input.text = invitation;
             Field<Button>(title, "참가버튼").onClick.Invoke();
+            if (role is "second" or "guest")
+                await Until(() => Field<bool>(title, "상대준비"), "one ready player waits for the other", title);
+            await ReadyButton(title);
         }
 
         await Until(() => SceneManager.GetActiveScene().name == "Main", "enter Main", title);
@@ -139,6 +139,13 @@ static class RelaySmoke
 
     static T Field<T>(object target, string name) =>
         (T)target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(target);
+
+    static async Task ReadyButton(타이틀화면 title)
+    {
+        var ready = Field<Button>(title, "멀티시작버튼");
+        await Until(() => ready && ready.gameObject.activeInHierarchy && ready.interactable, "enable ready button", title);
+        ready.onClick.Invoke();
+    }
 
     static async Task Until(Func<bool> ready, string step, 타이틀화면 title = null)
     {

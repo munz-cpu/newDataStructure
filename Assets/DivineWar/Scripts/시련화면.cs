@@ -13,7 +13,7 @@ public sealed partial class 신들의전쟁
             var 시련 = 상태.시련들[i];
             int 보스칸 = 전장규칙.시련보스번호(i);
             var 보스 = 상태.대상들[보스칸];
-            if (시련.단계 == 시련단계.전투 && 보스 is { 생존: true } && 시련.팀 == 내팀
+            if (시련.단계 == 시련단계.전투 && 보스 is { 생존: true }
                 && 대상표시(보스) && Vector2.Distance(위치, 보스.위치 + Vector2.up * .7f) < 1.1f)
             {
                 int[] 부대 = null;

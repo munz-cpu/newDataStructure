@@ -42,10 +42,10 @@ local specs={
  {id='rumble',pack='unarmed',rgb={68,130,151},height=88,kind='mech'},
  {id='hecarim',pack='greatsword',rgb={72,157,145},height=80,kind='centaur'},
  {id='ivern',pack='unarmed',rgb={124,111,64},height=98,kind='tree',width=.85},
- {id='sand_soldier',pack='unarmed',rgb={186,151,79},height=83,kind='soldier'},
- {id='turret',pack='knight',rgb={121,111,91},height=40,kind='turret'},
- {id='sun_disc',pack='knight',rgb={196,153,67},height=60,kind='sun'},
- {id='daisy',pack='unarmed',rgb={135,140,125},height=95,kind='golem',width=1.3}
+ {id='sand_soldier',pack='unarmed',rgb={186,151,79},height=83,kind='soldier',summon=true},
+ {id='turret',pack='knight',rgb={121,111,91},height=40,kind='turret',summon=true},
+ {id='sun_disc',pack='knight',rgb={196,153,67},height=60,kind='sun',summon=true},
+ {id='daisy',pack='unarmed',rgb={135,140,125},height=95,kind='golem',width=1.3,summon=true}
 }
 local dirMap={greatsword={6,7,8,1,2,3,4,5},unarmed={5,6,7,8,1,2,3,4},knight={1,2,3,4,5,6,7,8}}
 local images={};local normalized={}
@@ -63,7 +63,7 @@ local bowAngles={0,315,270,225,180,135,90,45}
 local bowMotions={idle='Idle',walk='Walk',attack='QuickShot'}
 local function longbowFrame(motion,dir,frame)
   local action=bowMotions[motion]
-  local path=string.format('Assets/Images/2D HD Character pack 1 V1.2 (1)/9Longbow/%s/%s/%s_%d_%03d.png',
+  local path=string.format('Assets/Images/9Longbow/%s/%s/%s_%d_%03d.png',
     action,bowDirections[dir+1],action,bowAngles[dir+1],frame*2+1)
   local source=Image(load(path))
   -- Remove the baked ground shadow and keep one scale and ground point across all poses.
@@ -215,7 +215,7 @@ for _,spec in ipairs(specs) do
     local base=spr.layers[2];local gear=spr:newLayer();gear.name='Added equipment and class details'
     local frameIndex=0
     for mi,motion in ipairs({'idle','walk','attack'}) do
-      local sheet=Image(1920,1024)
+      local sheet=spec.summon and Image(1920,1024)
       for dir=0,7 do
         local tagStart=frameIndex+1
         for frame=0,14 do
@@ -226,12 +226,14 @@ for _,spec in ipairs(specs) do
           end
           spr:newCel(rear,frameIndex,back);spr:newCel(base,frameIndex,body);spr:newCel(gear,frameIndex,equip)
           spr.frames[frameIndex].duration=motion=='idle' and .08 or motion=='walk' and .04 or .55/15
-          local flat=Image(128,128);flat:drawImage(back);flat:drawImage(body);flat:drawImage(equip)
-          sheet:drawImage(flat,Point(frame*128,dir*128))
+          if sheet then
+            local flat=Image(128,128);flat:drawImage(back);flat:drawImage(body);flat:drawImage(equip)
+            sheet:drawImage(flat,Point(frame*128,dir*128))
+          end
         end
         local tag=spr:newTag(tagStart,frameIndex);tag.name=motion..'_'..({'E','SE','S','SW','W','NW','N','NE'})[dir+1]
       end
-      sheet:saveAs(out..'/'..spec.id..'_'..motion..'.png')
+      if sheet then sheet:saveAs(out..'/'..spec.id..'_'..motion..'.png') end
     end
     spr:saveAs(native..'/'..spec.id..'.aseprite');exports[#exports+1]=spec.id;spr:close()
   end

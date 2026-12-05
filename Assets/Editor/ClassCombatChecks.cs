@@ -292,11 +292,11 @@ public static class ClassCombatChecks
         {
             var look = catalogue.전용외형(job);
             Require(look != null && look.직업 == job, $"{job}: player appearance missing");
-            const string mounted = "Assets/DivineWar/Resources/Classes/Variants/hecarim_";
+            const string paladin = "Assets/Images/Spritesheets/Shadowless/4Paladin/";
             bool commander = job == 왕직업.지휘관;
-            PlayerFrames(look.대기, commander ? mounted + "idle.png" : null);
-            PlayerFrames(look.이동, commander ? mounted + "walk.png" : null);
-            PlayerFrames(look.공격, commander ? mounted + "attack.png" : null);
+            PlayerFrames(look.대기, commander ? paladin + "Idle_Shadowless.png" : null);
+            PlayerFrames(look.이동, commander ? paladin + "Walk_Shadowless.png" : null);
+            PlayerFrames(look.공격, commander ? paladin + "Melee_Shadowless.png" : null);
             Require(textures.Add(look.대기[0].texture), "Two selectable jobs share an appearance");
         }
         PlayerFrames(왕외형목록.검사기술외형(장착기술.회전베기));
@@ -491,8 +491,8 @@ public static class ClassCombatChecks
         kill.Equip(1, 5);
         kill.Cast(1, kill.King.위치);
         var attackSpeed = typeof(전장규칙).GetMethod("장착공속", Private);
-        Require(Mathf.Approximately((float)attackSpeed.Invoke(kill.Rules, new object[] { kill.King }), 1.3f)
-            && kill.State.진영들[0].쿨다운[1] == 8, "Multishot grants 30 percent attack speed with an eight-second cooldown");
+        Require(Mathf.Approximately((float)attackSpeed.Invoke(kill.Rules, new object[] { kill.King }), 1.15f)
+            && kill.State.진영들[0].쿨다운[1] == 8, "Multishot grants 15 percent attack speed with an eight-second cooldown");
 
         var rain = new Fixture(왕직업.아처);
         var center = rain.King.위치 + Vector2.right * 2;
@@ -685,14 +685,16 @@ public static class ClassCombatChecks
         volley.Equip(0, 5);
         volley.Cast(0, volley.Enemy.위치);
         volley.Attack(전장규칙.왕번호(1));
-        volley.Step(.20f);
+        volley.Step(.25f);
         Require(volley.State.지대들.Count(z => z.종류 == 지대종류.기본투사체 && z.팀 == 0) == 1
                 && volley.State.지대들.Count(z => z.소리 == 전투소리.멀티샷발사) == 1,
             "Multishot releases a single first arrow");
+        Require(Mathf.Abs(volley.State.지대들.Single(z => z.종류 == 지대종류.기본투사체 && z.팀 == 0).피해량 - 28f * .32f) < .01f,
+            "Multishot arrows use the rebalanced damage");
         volley.Step(.1f);
         int 중간발수 = volley.State.지대들.Count(z => z.소리 == 전투소리.멀티샷발사);
         Require(중간발수 > 1 && 중간발수 < 4, "Multishot releases its arrows on separate ticks");
-        volley.Step(.10f);
+        volley.Step(.15f);
         Require(volley.State.지대들.Count(z => z.소리 == 전투소리.멀티샷발사) == 4, "Multishot releases four arrows total");
 
         var blade = new Fixture(왕직업.검사);
@@ -1252,7 +1254,7 @@ public static class ClassCombatChecks
         void Attack(int unit, int target) => rules.명령(0, new 전장명령 { 종류 = 명령종류.공격, 값 = target, 부대 = new[] { unit } });
         void Tick() => rules.진행(0, false);
         Attack(archer, building); Tick();
-        Require(bow.표적 == building, "Low-intelligence archer used locked target tactics");
+        Require(bow.표적 == enemy, "New archers missed the captain near their attack objective");
         bow.지능 = 15;
         Attack(archer, building); Tick();
         Require(bow.표적 == enemy, "Experienced archer ignored the captain near its objective");
@@ -1274,7 +1276,7 @@ public static class ClassCombatChecks
 
         var grow = typeof(전장규칙).GetMethod("병사지능진행", Private);
         var hurt = typeof(전장규칙).GetMethod("피해", Private);
-        grow.Invoke(rules, new object[] { bow, 10f });
+        grow.Invoke(rules, new object[] { bow, 30f });
         Require(bow.지능 == 16, "Archer did not learn by surviving");
         hurt.Invoke(rules, new object[] { archer, 1f, 1 });
         state.시간 += 7;
@@ -1374,7 +1376,7 @@ public static class ClassCombatChecks
             advance.Invoke(rules, new object[] { archer, bow, .1f, 0f, false });
         }
         ArcherRecovery(15, 2);
-        Require(bow.위치 == point, "Archer kited before unlocking the tactic");
+        Require(bow.위치.x < point.x, "New archers must kite even before earning combat experience");
         ArcherRecovery(35, 2);
         Require(bow.위치.x < point.x, "Player archer did not kite with sufficient intelligence");
         ArcherRecovery(35, 4.5f);

@@ -61,26 +61,34 @@ sealed class 전장지형 : IDisposable
         new[] { ".##....", ".###...", "######.", "..####.", "....##." }
     };
     static readonly Vector3Int[] 방향 = { Vector3Int.up, Vector3Int.right, Vector3Int.down, Vector3Int.left };
+    static readonly Vector3Int[] 흙경계방향 =
+    {
+        Vector3Int.up, Vector3Int.right, Vector3Int.down, Vector3Int.left,
+        new(1, 1, 0), new(1, -1, 0), new(-1, -1, 0), new(-1, 1, 0)
+    };
 
     readonly Tilemap 바닥;
-    readonly Tilemap 지형맵;
+    readonly Tilemap 지형맵, 해안맵;
     readonly List<UnityEngine.Object> 그래픽 = new();
     readonly Dictionary<Vector3Int, 종류> 지형칸 = new();
     readonly List<(Vector3Int 칸, Rect 범위, float 알파)> 수풀그림들 = new();
     bool 수풀페이드중;
     readonly HashSet<Vector3Int> 해변칸 = new();
-    readonly HashSet<Vector3Int> 광맥칸 = new();
+    readonly List<(Vector3Int 칸, TileBase 원본)> 잔디경계원본 = new();
+    readonly Dictionary<Vector3Int, List<Bounds>> 채집물충돌 = new();
+    readonly Dictionary<Vector2, Bounds> 채집물범위 = new();
     internal 자원지점[] 자원들 { get; }
 
     public 전장지형(Tilemap 바닥, Tilemap 장애물, Tilemap 지형맵, TileBase[] 해변타일, TileBase[] 흙타일,
         자원지점[] 자원들, 구역[] 전술구역, bool 그래픽표시 = true, SpriteRenderer 숲나무프리팹 = null)
-        : this(바닥, 장애물, 지형맵, 해변타일, 흙타일, 자원들, 전술구역, 그래픽표시, 숲나무프리팹, 0) { }
+        : this(바닥, 장애물, 지형맵, 해변타일, 흙타일, 자원들, 전술구역, 그래픽표시, 숲나무프리팹, 0, null) { }
 
     public 전장지형(Tilemap 바닥, Tilemap 장애물, Tilemap 지형맵, TileBase[] 해변타일, TileBase[] 흙타일,
-        자원지점[] 자원들, 구역[] 전술구역, bool 그래픽표시, SpriteRenderer 숲나무프리팹, int 시드)
+        자원지점[] 자원들, 구역[] 전술구역, bool 그래픽표시, SpriteRenderer 숲나무프리팹, int 시드, Tilemap 해안맵)
     {
         this.바닥 = 바닥;
         this.지형맵 = 지형맵;
+        this.해안맵 = 해안맵;
         var 난수 = 시드 == 0 ? null : new System.Random(시드);
         var 해안 = 난수 == null ? 해안선 : Array.ConvertAll(해안선, 꼭짓점 =>
             (꼭짓점.점 + new Vector2Int(난수.Next(-2, 3), 난수.Next(-2, 3)), 꼭짓점.해변폭));
@@ -91,10 +99,20 @@ sealed class 전장지형 : IDisposable
         var 바닥좌표 = new List<Vector3Int>();
         var 바닥타일 = new List<TileBase>();
         var 얕은바다 = new HashSet<Vector3Int>();
+        var 해안모양 = new Dictionary<Vector3Int, int>();
         foreach (var 칸 in 넓힌구역.allPositionsWithin)
         {
             bool 육지 = 육지인가(칸, 해안);
             float 거리제곱 = 해안거리제곱(칸, 해안, out float 해변폭);
+            if (그래픽표시 && 거리제곱 <= 1f)
+            {
+                int x = 칸.x * 2, y = 칸.y * 2;
+                int 물모서리 = (육지인가(x, y + 2, 해안) ? 0 : 1)
+                    | (육지인가(x + 2, y + 2, 해안) ? 0 : 2)
+                    | (육지인가(x + 2, y, 해안) ? 0 : 4)
+                    | (육지인가(x, y, 해안) ? 0 : 8);
+                if (물모서리 is > 0 and < 15) 해안모양.Add(칸, 물모서리);
+            }
             if (!육지)
             {
                 지형칸.Add(칸, 종류.바다);
@@ -125,7 +143,7 @@ sealed class 전장지형 : IDisposable
         {
             var 칸 = 바닥.WorldToCell(지점.위치);
             자원칸.Add(칸);
-            if (지점.재화번호 is 2 or 3) 광맥칸.Add(칸);
+            if (지점.재화번호 is >= 1 and <= 4) 채집물충돌추가(지점, 자원칸);
         }
 
         if (난수 != null) 강배치(넓힌구역, 장애물, 자원칸, 난수);
@@ -231,7 +249,20 @@ sealed class 전장지형 : IDisposable
         }
         var 깊은물 = 타일(물가[0].sprite);
         깊은물.color = new Color(.78f, .86f, .91f);
+        var 해안그림 = Resources.Load<Texture2D>("island-shore");
+        Tile[] 해안물가 = null;
+        if (해안그림 != null && 해안그림.width == 192 && 해안그림.height == 192)
+        {
+            해안물가 = new Tile[16 * 4];
+            for (int i = 0; i < 해안물가.Length; i++)
+            {
+                if (i % 16 == 0) continue;
+                해안물가[i] = 타일(그림(해안그림, i % 8 * 24, i / 8 * 24, 24, 24, new(.5f, .5f)));
+            }
+        }
 
+        var 해안좌표 = new List<Vector3Int>();
+        var 해안타일 = new List<TileBase>();
         var 지형좌표 = new List<Vector3Int>(지형칸.Count);
         var 지형타일 = new List<TileBase>(지형칸.Count);
         바닥좌표.Clear();
@@ -259,6 +290,10 @@ sealed class 전장지형 : IDisposable
                     }
                     break;
                 case 종류.바위: 타일 = 바위[무늬 & 1]; break;
+                case 종류.바다 when 해안물가 != null:
+                    타일 = 해안모양.TryGetValue(칸, out int 물모서리) ? 해안물가[무늬 * 16 + 물모서리]
+                        : 얕은바다.Contains(칸) ? 해안물가[15] : 깊은물;
+                    break;
                 default:
                     int 가장자리 = 0;
                     for (int i = 0; i < 방향.Length; i++)
@@ -275,11 +310,140 @@ sealed class 전장지형 : IDisposable
                             ? 깊은물 : 물가[가장자리];
                     break;
             }
-            지형좌표.Add(칸);
-            지형타일.Add(타일);
+            if (해안맵 != null && 지형 is 종류.바다 or 종류.강 or 종류.연못 or 종류.여울 or 종류.습지)
+            {
+                해안좌표.Add(칸);
+                해안타일.Add(타일);
+            }
+            else
+            {
+                지형좌표.Add(칸);
+                지형타일.Add(타일);
+            }
         }
+        if (해안물가 != null)
+            foreach (var (칸, 모양) in 해안모양)
+            {
+                if (지형칸.TryGetValue(칸, out var 지형)
+                    && 지형 != 종류.흙길 && !(해안맵 != null && 지형 == 종류.수풀)) continue;
+                var 좌표 = 해안맵 != null ? 해안좌표 : 지형좌표;
+                var 타일들 = 해안맵 != null ? 해안타일 : 지형타일;
+                좌표.Add(칸);
+                타일들.Add(해안물가[무늬번호(칸) * 16 + 모양]);
+            }
         바닥.SetTiles(바닥좌표.ToArray(), 바닥타일.ToArray());
         지형맵.SetTiles(지형좌표.ToArray(), 지형타일.ToArray());
+        if (해안맵 != null) 해안맵.SetTiles(해안좌표.ToArray(), 해안타일.ToArray());
+        잔디경계반영(원래구역, 넓힌구역, 흙타일);
+    }
+
+    void 잔디경계반영(BoundsInt 원래구역, BoundsInt 넓힌구역, TileBase[] 흙타일)
+    {
+        if (흙타일 is not { Length: > 0 }) return;
+        var 그림판 = Resources.Load<Texture2D>("grass-dirt-edges");
+        const int 크기 = 24, 열 = 16, 무늬수 = 256, 잔디종류 = 3;
+        if (그림판 == null || 그림판.width != 열 * 크기 || 그림판.height != 열 * 크기 * 잔디종류) return;
+        var 흙무늬 = new HashSet<TileBase>(흙타일);
+        var 흙칸 = new HashSet<Vector3Int>();
+        foreach (var 칸 in 넓힌구역.allPositionsWithin)
+            if (흙무늬.Contains(바닥.GetTile(칸))
+                && (!지형칸.TryGetValue(칸, out var 지형) || 지형 is 종류.흙길 or 종류.수풀))
+                흙칸.Add(칸);
+
+        var 후보 = new HashSet<Vector3Int>();
+        foreach (var 칸 in 흙칸)
+            foreach (var 이웃 in 흙경계방향)
+            {
+                var 옆칸 = 칸 + 이웃;
+                if (!원래구역.Contains(옆칸) && !흙칸.Contains(옆칸)) 후보.Add(옆칸);
+            }
+
+        var 원본경계칸 = 흙길원본경계확장(원래구역, 흙칸, 후보);
+        var 경계타일 = new Tile[무늬수 * 잔디종류];
+        var 좌표 = new List<Vector3Int>(후보.Count);
+        var 타일들 = new List<TileBase>(후보.Count);
+        foreach (var 칸 in 후보)
+        {
+            if (원본경계칸.Contains(칸)) continue;
+            if (해변칸.Contains(칸) || 지형칸.TryGetValue(칸, out var 지형) && 지형 != 종류.수풀) continue;
+            var 원본 = 바닥.GetTile(칸);
+            if (원본 == null) continue;
+            int 잔디 = 원본.name.StartsWith("ground_1_", StringComparison.Ordinal) ? 0
+                : 원본.name.StartsWith("ground_2_", StringComparison.Ordinal) ? 1
+                : 원본.name.StartsWith("ground_3_", StringComparison.Ordinal) ? 2 : -1;
+            if (잔디 < 0) continue;
+
+            int 모양 = 0;
+            for (int i = 0; i < 흙경계방향.Length; i++)
+                if (흙칸.Contains(칸 + 흙경계방향[i])) 모양 |= 1 << i;
+            int 번호 = 잔디 * 무늬수 + 모양;
+            if (경계타일[번호] == null)
+                경계타일[번호] = 타일(그림(그림판, 번호 % 열 * 크기, 번호 / 열 * 크기, 크기, 크기, new(.5f, .5f)));
+            잔디경계원본.Add((칸, 원본));
+            좌표.Add(칸);
+            타일들.Add(경계타일[번호]);
+        }
+        바닥.SetTiles(좌표.ToArray(), 타일들.ToArray());
+    }
+
+    HashSet<Vector3Int> 흙길원본경계확장(BoundsInt 원래구역, HashSet<Vector3Int> 흙칸, HashSet<Vector3Int> 잔디후보)
+    {
+        var 반영칸 = new HashSet<Vector3Int>();
+        var 가장자리 = 바닥.transform.Find("흙길 가장자리")?.GetComponent<SpriteRenderer>();
+        if (가장자리 == null || 가장자리.sprite == null) return 반영칸;
+        var 원본 = 가장자리.sprite;
+        float 픽셀밀도 = 원본.pixelsPerUnit;
+        int 크기 = Mathf.RoundToInt(픽셀밀도);
+        var 원본왼쪽아래 = 가장자리.transform.TransformPoint(-원본.pivot / 픽셀밀도);
+        var 타일들 = new Dictionary<(Vector3Int, bool, bool), Tile>();
+
+        foreach (var 잔디 in 잔디후보)
+        {
+            if (!확장바닥(잔디) || 지형맵.HasTile(잔디)) continue;
+            foreach (var 이웃 in 흙경계방향)
+            {
+                var 흙 = 잔디 + 이웃;
+                if (!흙칸.Contains(흙) || !확장바닥(흙)) continue;
+                반영(잔디);
+                if (!원래구역.Contains(흙) && !지형맵.HasTile(흙)) 반영(흙);
+            }
+        }
+        return 반영칸;
+
+        Vector3Int 원본칸(Vector3Int 칸) => new(
+            대칭좌표(칸.x, 원래구역.xMin, 원래구역.xMax),
+            대칭좌표(칸.y, 원래구역.yMin, 원래구역.yMax), 칸.z);
+
+        bool 확장바닥(Vector3Int 칸)
+        {
+            var 타일 = 바닥.GetTile(칸);
+            return 타일 != null && !해변칸.Contains(칸)
+                && (!지형칸.TryGetValue(칸, out var 지형) || 지형 is 종류.흙길 or 종류.수풀)
+                && 타일 == 바닥.GetTile(원본칸(칸));
+        }
+
+        void 반영(Vector3Int 칸)
+        {
+            if (!반영칸.Add(칸)) return;
+            var 원본좌표 = 원본칸(칸);
+            bool 가로반전 = 칸.x != 원본좌표.x, 세로반전 = 칸.y != 원본좌표.y;
+            var 키 = (원본좌표, 가로반전, 세로반전);
+            if (!타일들.TryGetValue(키, out var 경계))
+            {
+                var 위치 = (바닥.CellToWorld(원본좌표) - 원본왼쪽아래) * 픽셀밀도;
+                int x = Mathf.RoundToInt(위치.x + 원본.rect.xMin);
+                int y = Mathf.RoundToInt(위치.y + 원본.rect.yMin);
+                if (x < 원본.rect.xMin || y < 원본.rect.yMin || x + 크기 > 원본.rect.xMax || y + 크기 > 원본.rect.yMax)
+                {
+                    반영칸.Remove(칸);
+                    return;
+                }
+                경계 = 타일(그림(원본.texture, x, 원본.texture.height - y - 크기, 크기, 크기, new(.5f, .5f), 픽셀밀도));
+                경계.transform = Matrix4x4.Scale(new Vector3(가로반전 ? -1 : 1, 세로반전 ? -1 : 1, 1));
+                타일들.Add(키, 경계);
+            }
+            지형맵.SetTile(칸, 경계);
+        }
     }
 
     void 강배치(BoundsInt 범위, Tilemap 장애물, HashSet<Vector3Int> 자원칸, System.Random 난수)
@@ -341,10 +505,12 @@ sealed class 전장지형 : IDisposable
         return 나무.transform;
     }
 
-    static bool 육지인가(Vector3Int 칸, (Vector2Int 점, float 해변폭)[] 해안선)
+    static bool 육지인가(Vector3Int 칸, (Vector2Int 점, float 해변폭)[] 해안선) =>
+        육지인가(칸.x * 2 + 1, 칸.y * 2 + 1, 해안선);
+
+    static bool 육지인가(int x, int y, (Vector2Int 점, float 해변폭)[] 해안선)
     {
         // 칸 중심과 꼭짓점을 정수 단위로 비교해 경계 위의 칸을 물로 분류한다.
-        int x = 칸.x * 2 + 1, y = 칸.y * 2 + 1;
         bool 안쪽 = false;
         for (int i = 0, 이전 = 해안선.Length - 1; i < 해안선.Length; 이전 = i++)
         {
@@ -428,7 +594,69 @@ sealed class 전장지형 : IDisposable
         return 숲인가(끝칸);
     }
 
-    public bool 차단됨(Vector3Int 칸) => 광맥칸.Contains(칸) ||
+    void 채집물충돌추가(자원지점 지점, HashSet<Vector3Int> 자원칸)
+    {
+        // Sprite pivot is at the base. Use the lower silhouette and leave the upper face passable.
+        bool 동굴 = 지점.오브젝트.TryGetComponent<SpriteRenderer>(out var 그림) && 그림.sprite != null && 그림.sprite.name == "cave";
+        var 아래 = 지점.오브젝트.TransformPoint(new Vector3(동굴 ? -1f : -.83f, -.40f));
+        var 위 = 지점.오브젝트.TransformPoint(new Vector3(동굴 ? .85f : .75f, 동굴 ? .30f : .24f));
+        var 충돌 = new Bounds();
+        충돌.SetMinMax(new Vector3(Mathf.Min(아래.x, 위.x), Mathf.Min(아래.y, 위.y), -.5f),
+            new Vector3(Mathf.Max(아래.x, 위.x), Mathf.Max(아래.y, 위.y), .5f));
+        채집물범위[(Vector2)지점.위치] = 충돌;
+        var 시작 = 바닥.WorldToCell(충돌.min);
+        var 끝 = 바닥.WorldToCell(충돌.max);
+        for (int y = 시작.y; y <= 끝.y; y++)
+        for (int x = 시작.x; x <= 끝.x; x++)
+        {
+            var 칸 = new Vector3Int(x, y, 바닥.cellBounds.zMin);
+            자원칸.Add(칸);
+            if (!채집물충돌.TryGetValue(칸, out var 범위들)) 채집물충돌[칸] = 범위들 = new List<Bounds>(1);
+            범위들.Add(충돌);
+        }
+    }
+
+    internal bool 채집물가장자리근처(Vector2 위치, Vector2 자원위치) =>
+        채집물범위.TryGetValue(자원위치, out var 범위) && 범위.SqrDistance(위치) <= .85f * .85f;
+
+    internal bool 채집물인접칸(Vector3Int 칸)
+    {
+        for (int y = -1; y <= 1; y++)
+        for (int x = -1; x <= 1; x++)
+            if (채집물충돌.ContainsKey(칸 + new Vector3Int(x, y, 0))) return true;
+        return false;
+    }
+
+    internal bool 채집물에막힘(Vector2 위치)
+    {
+        if (!채집물충돌.TryGetValue(바닥.WorldToCell(위치), out var 범위들)) return false;
+        foreach (var 범위 in 범위들)
+            if (범위.Contains(위치)) return true;
+        return false;
+    }
+
+    internal bool 채집물이동차단(Vector2 시작, Vector2 끝)
+    {
+        var 시작칸 = 바닥.WorldToCell(Vector2.Min(시작, 끝));
+        var 끝칸 = 바닥.WorldToCell(Vector2.Max(시작, 끝));
+        var 이동 = 끝 - 시작;
+        if (이동 == Vector2.zero) return false;
+        var 광선 = new Ray(시작, 이동);
+        float 길이 = 이동.magnitude;
+        for (int y = 시작칸.y; y <= 끝칸.y; y++)
+        for (int x = 시작칸.x; x <= 끝칸.x; x++)
+        {
+            if (!채집물충돌.TryGetValue(new Vector3Int(x, y, 시작칸.z), out var 범위들)) continue;
+            foreach (var 범위 in 범위들)
+            {
+                if (범위.Contains(시작) && !범위.Contains(끝)) continue;
+                if (범위.IntersectRay(광선, out float 거리) && 거리 <= 길이) return true;
+            }
+        }
+        return false;
+    }
+
+    public bool 차단됨(Vector3Int 칸) =>
         지형칸.TryGetValue(칸, out var 지형) && 지형 is 종류.연못 or 종류.바다 or 종류.숲 or 종류.바위 or 종류.강;
 
     public bool 은신지형인가(Vector2 위치) =>
@@ -468,6 +696,15 @@ sealed class 전장지형 : IDisposable
             종류.습지 or 종류.여울 => 습지비용,
             _ => 평지비용
         } : 평지비용;
+    internal string 지형이름(Vector2 위치) =>
+        지형칸.TryGetValue(바닥.WorldToCell(위치), out var 지형) ? 지형 switch
+        {
+            종류.흙길 => "흙길 ↑",
+            종류.습지 => "습지 ↓",
+            종류.여울 => "여울 ↓",
+            _ => 지형.ToString()
+        } : "";
+
     public bool 습지인가(Vector2 위치) =>
         지형칸.TryGetValue(바닥.WorldToCell(위치), out var 지형) && 지형 is 종류.습지 or 종류.여울;
 
@@ -515,6 +752,9 @@ sealed class 전장지형 : IDisposable
     public void Dispose()
     {
         if (지형맵 != null) 지형맵.ClearAllTiles();
+        if (해안맵 != null) 해안맵.ClearAllTiles();
+        if (바닥 != null)
+            foreach (var (칸, 원본) in 잔디경계원본) 바닥.SetTile(칸, 원본);
         foreach (var 오브젝트 in 그래픽)
         {
             if (Application.isPlaying) UnityEngine.Object.Destroy(오브젝트);

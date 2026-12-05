@@ -34,9 +34,9 @@ public static class BuildingInteractionChecks
         }
         public 전장대상 Place(int slot,int team,대상종류 type,Vector2 p,float health=180)
             => (전장대상)typeof(전장규칙).GetMethod("배치",Private).Invoke(Rules,new object[]{slot,team,type,p,health});
-        public bool Can(int kind,Vector2 p)
+        public bool Can(int kind,Vector2 p,자원지점[] resources=null)
         {
-            var args=new object[]{State,Nav,Resources,0,kind,p,Vector2.zero};
+            var args=new object[]{State,Nav,resources??Resources,0,kind,p,Vector2.zero};
             return (bool)typeof(전장규칙).GetMethod("건설가능",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,args);
         }
         public void Build(int kind,Vector2 p) => Rules.명령(0,new 전장명령{종류=명령종류.건설,값=kind,위치=p});
@@ -108,7 +108,8 @@ public static class BuildingInteractionChecks
                 foreach(var name in new[]{"training-cost","select-regular","select-bruiser","select-archer","restore-selection"})Require(uxml.Contains(name),"Missing UI "+name);
             });
             Check("Large buildings keep mutual clearance, mixed sizes allow neighbors, and overlap is rejected",()=> {
-                foreach(int kind in new[]{0,1,4,5,6,7,8,9,10,11,12})
+                foreach(int kind in new[]{0,1,4,5,6,7,8,9,10,11,12,전장규칙.채석장건설,전장규칙.구리광산건설,
+                    전장규칙.철광산건설,전장규칙.미네랄채굴장건설})
                 {
                     var f=new Fixture();var p=f.Point(0,f.Hall,3,6);f.Place(2,0,대상종류.제재소,p,210);
                     if(kind==전장규칙.타워건설)
@@ -118,7 +119,7 @@ public static class BuildingInteractionChecks
                     f.Build(kind,p);
                     Require(before.SequenceEqual(f.State.진영들[0].재화),"Overlapping order spent resources: "+kind);
                     var directions = new[] { Vector2.left, Vector2.right, Vector2.up, Vector2.down, Vector2.one };
-                    bool large = kind is 0 or 1 or 7 or 8 or 9;
+                    bool large = kind is 0 or 1 or 7 or 8 or 9 or >= 전장규칙.채석장건설 and <= 전장규칙.미네랄채굴장건설;
                     if (large)
                     {
                         foreach (var d in directions)
@@ -153,6 +154,29 @@ public static class BuildingInteractionChecks
                 small.Place(전장규칙.울타리시작칸,0,대상종류.나무울타리,fence);
                 Require(new[]{Vector2.left,Vector2.right,Vector2.up,Vector2.down}.Any(d=>small.Can(5,fence+d)),
                     "Small fence sections can still be placed side by side");
+            });
+            Check("A single resource clearance ring permits large construction two cells from the resource", () => {
+                var f = new Fixture();
+                var directions = new[] { Vector2.left, Vector2.right, Vector2.up, Vector2.down };
+                foreach (var resource in f.Resources.Where(r => !r.숲나무))
+                foreach (var direction in directions)
+                {
+                    var center = f.Nav.중심정렬(resource.위치);
+                    var adjacent = center + direction;
+                    var build = adjacent + direction;
+                    if (Vector2.Distance(adjacent, resource.위치) >= 1.55f
+                        || !f.Can(0, build, Array.Empty<자원지점>()) || !f.Can(4, adjacent, Array.Empty<자원지점>())) continue;
+                    if (f.Resources.Where(r => !r.숲나무).Select(r => f.Nav.중심정렬(r.위치) - build)
+                        .Any(offset => Mathf.Abs(offset.x) <= 1f && Mathf.Abs(offset.y) <= 1f)) continue;
+
+                    Require(!f.Can(4, adjacent), "Construction accepted a cell adjacent to a resource");
+                    Require(f.Can(0, build), "Large construction applied a second clearance ring around a resource");
+                    f.Build(0, build);
+                    Require(f.State.대상들.Any(u => u is { 생존: true, 종류: 대상종류.제재소 } && u.위치 == build),
+                        "Authoritative construction rejected the single-cell resource gap");
+                    return;
+                }
+                throw new Exception("No resource clearance fixture point");
             });
             Check("Flag requires existing territory, expands only after completion and enables remote building",()=> {
                 var f=new Fixture();var p=f.Point(12,f.Hall,6,7.9f);

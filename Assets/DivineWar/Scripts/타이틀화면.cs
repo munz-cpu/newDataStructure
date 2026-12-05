@@ -44,7 +44,7 @@ public sealed class 타이틀화면 : MonoBehaviour
     [SerializeField] 스킬선택버튼[] 스킬칸버튼, 스킬후보버튼;
     [SerializeField] TMP_Text 장착설명;
     [SerializeField] Button 시작버튼, 디버그시작버튼, 방생성버튼, 참가버튼, 취소버튼, 멀티시작버튼;
-    [SerializeField] TMP_Text 직업정보, 방상태;
+    [SerializeField] TMP_Text 직업정보, 방상태, 버전표시;
     [SerializeField] 타이틀능력치 직업능력치;
     [SerializeField] TMP_InputField 참가코드;
     [SerializeField] NetworkManager 통신관리자;
@@ -65,9 +65,10 @@ public sealed class 타이틀화면 : MonoBehaviour
     int 장착구성, 고른칸;
     static string 장착저장키(왕직업 직업) => $"DivineWar.Loadout.V1.{(int)직업}";
     CancellationTokenSource 연결시도;
-    bool 이동중, 직업보냄, 연결안내완료;
+    bool 이동중, 준비전달대기, 내준비, 상대준비, 로비상태전송;
     readonly (왕직업 직업, int 장착)?[] 참가준비 = new (왕직업, int)?[2];
-    float 시작대기, 재시도시각;
+    float 재시도시각;
+    TMP_Text 준비버튼글;
 
     void Awake()
     {
@@ -79,6 +80,7 @@ public sealed class 타이틀화면 : MonoBehaviour
             메뉴카드.transform.parent.gameObject.SetActive(false);
             return;
         }
+        if (버전표시 != null) 버전표시.text = "v" + Application.version;
         카드위치 = ((RectTransform)메뉴카드.transform).anchoredPosition;
         if (클릭효과음 != null) 클릭효과음.LoadAudioData();
         if (직업교체효과음 != null) 직업교체효과음.LoadAudioData();
@@ -122,7 +124,11 @@ public sealed class 타이틀화면 : MonoBehaviour
             효과음재생(클릭효과음);
             방취소("");
         });
-        if (멀티시작버튼 != null) 멀티시작버튼.onClick.AddListener(멀티전투시작);
+        if (멀티시작버튼 != null)
+        {
+            준비버튼글 = 멀티시작버튼.GetComponentInChildren<TMP_Text>(true);
+            멀티시작버튼.onClick.AddListener(준비전환);
+        }
     }
 
     void OnEnable()
@@ -166,15 +172,18 @@ public sealed class 타이틀화면 : MonoBehaviour
         }
         if (연결.연결됨)
         {
-            if (!연결안내완료)
-            {
-                연결안내완료 = true;
-                방상태.text = "방에 입장했습니다. 방장이 시작할 때까지 직업과 스킬을 바꿀 수 있습니다.";
-            }
-            if (!직업보냄) 직업보냄 = 연결.보내기("J" + 준비부호((고른직업, 장착구성)));
+            if (멀티시작버튼 != null) 멀티시작버튼.interactable = true;
+            if (준비전달대기)
+                준비전달대기 = !연결.보내기(내준비 ? "J" + 준비부호((고른직업, 장착구성)) : "J-");
         }
         while (연결.받기(out int 팀, out string 문장))
         {
+            if (팀 == -1 && 문장 is "L0" or "L1")
+            {
+                상대준비 = 문장 == "L1";
+                로비표시();
+                continue;
+            }
             var 값 = 문장.Split(',');
             if (팀 != -1 || 값.Length != 4 || 값[0] != "R"
                 || !int.TryParse(값[1], out int 내진영) || 내진영 is < 0 or > 1
@@ -199,46 +208,55 @@ public sealed class 타이틀화면 : MonoBehaviour
 
     void 서버준비갱신()
     {
-        bool 변경 = false;
         while (연결.받기(out int 팀, out string 문장))
         {
-            if (팀 is 0 or 1 && 문장.Length >= 2 && 문장[0] == 'J' && 준비읽기(문장.Substring(1), out var 선택직업))
-            {
-                참가준비[팀] = 선택직업;
-                변경 = true;
-            }
+            if (팀 < 연결.원격팀시작 || 팀 >= 참가준비.Length || 문장.Length < 2 || 문장[0] != 'J') continue;
+            if (문장 == "J-") 참가준비[팀] = null;
+            else if (준비읽기(문장.Substring(1), out var 선택)) 참가준비[팀] = 선택;
+            else continue;
+            로비상태전송 = true;
         }
-        if (!연결.연결됨)
+        if (!연결.연결됨) return;
+
+        if (참가준비[0].HasValue && 참가준비[1].HasValue)
         {
-            if (연결.방주인 && 멀티시작버튼 != null) 멀티시작버튼.interactable = false;
+            전장시작전송();
             return;
         }
-        if (연결.방주인)
-        {
-            참가준비[0] = (고른직업, 장착구성);
-            bool 준비완료 = 참가준비[1].HasValue;
-            if (멀티시작버튼 != null) 멀티시작버튼.interactable = 준비완료;
-            if (준비완료 && (변경 || !연결안내완료))
-            {
-                연결안내완료 = true;
-                방상태.text = $"참가 코드 {연결.코드} · 상대 준비 완료 ({참가준비[1].Value.직업}) · 대전 시작을 누르세요.";
-            }
-            return;
-        }
-        if (!참가준비[0].HasValue || !참가준비[1].HasValue)
-        {
-            if ((시작대기 += Time.unscaledDeltaTime) > 30f) 방취소("플레이어의 전장 준비 시간이 초과됐습니다.");
-            return;
-        }
-        전장시작전송();
+        if (!로비상태전송) return;
+        로비상태전송 = false;
+        for (int 팀 = 연결.원격팀시작; 팀 < 참가준비.Length; 팀++)
+            연결.팀에보내기(팀, 참가준비[1 - 팀].HasValue ? "L1" : "L0");
+        if (!연결.방주인) return;
+        상대준비 = 참가준비[1].HasValue;
+        로비표시();
     }
 
-    void 멀티전투시작()
+    void 준비전환()
     {
-        if (연결 is not { 방주인: true, 연결됨: true } || !참가준비[1].HasValue) return;
+        if (연결 == null || (!연결.방주인 && !연결.연결됨) || 이동중) return;
         효과음재생(클릭효과음);
-        참가준비[0] = (고른직업, 장착구성);
-        전장시작전송();
+        준비기록(!내준비);
+    }
+
+    void 준비기록(bool 준비)
+    {
+        내준비 = 준비;
+        if (연결.방주인)
+        {
+            참가준비[0] = 준비 ? (고른직업, 장착구성) : null;
+            로비상태전송 = true;
+        }
+        else 준비전달대기 = true;
+        로비표시();
+    }
+
+    void 로비표시()
+    {
+        if (준비버튼글 != null) 준비버튼글.text = 내준비 ? "준비 취소" : "준비 완료";
+        string 내상태 = 내준비 ? "준비 완료" : "준비 중";
+        string 상대상태 = 연결.방주인 && !연결.연결됨 ? "입장 대기" : 상대준비 ? "준비 완료" : "준비 중";
+        방상태.text = $"코드 {연결.코드} · 나 {내상태} · 상대 {상대상태}";
     }
 
     void 전장시작전송()
@@ -376,7 +394,12 @@ public sealed class 타이틀화면 : MonoBehaviour
     {
         if ((uint)후보 >= 왕직업목록.장착후보수(고른직업)) return;
         int 변경구성 = 왕직업목록.장착변경(장착구성, 고른칸, 후보);
-        효과음재생(변경구성 == 장착구성 ? 클릭효과음 : 스킬장착효과음);
+        if (변경구성 == 장착구성)
+        {
+            효과음재생(클릭효과음);
+            return;
+        }
+        효과음재생(스킬장착효과음);
         장착구성 = 변경구성;
         PlayerPrefs.SetInt(장착저장키(고른직업), 장착구성);
         PlayerPrefs.Save();
@@ -386,9 +409,7 @@ public sealed class 타이틀화면 : MonoBehaviour
 
     void 준비갱신전달()
     {
-        if (연결 == null) return;
-        if (연결.방주인) 참가준비[0] = (고른직업, 장착구성);
-        else if (!연결.서버권한) 직업보냄 = false;
+        if (연결 != null && 내준비) 준비기록(false);
     }
 
     void 효과음재생(AudioClip 소리)
@@ -461,18 +482,18 @@ public sealed class 타이틀화면 : MonoBehaviour
             }
             연결 = 새연결;
             if (연결.전용서버) Debug.Log($"[DivineWar] JOIN_CODE={연결.코드}");
-            else if (연결.방주인)
+            else
             {
-                참가준비[0] = (고른직업, 장착구성);
-                참가코드.text = 연결.코드;
+                if (연결.방주인) 참가코드.text = 연결.코드;
                 if (멀티시작버튼 != null)
                 {
                     멀티시작버튼.gameObject.SetActive(true);
-                    멀티시작버튼.interactable = false;
+                    멀티시작버튼.interactable = 연결.방주인 || 연결.연결됨;
                 }
-                방상태.text = $"참가 코드 {연결.코드} · 상대를 기다리는 중…";
+                준비전달대기 = !연결.방주인;
+                로비상태전송 = 연결.방주인;
+                로비표시();
             }
-            else 방상태.text = "방에 연결되었습니다. 잠시 후 입장합니다…";
         }
         catch (Exception 오류)
         {
@@ -506,9 +527,7 @@ public sealed class 타이틀화면 : MonoBehaviour
     {
         if (연결?.방주인 == true) 참가코드.text = "";
         연결정리();
-        시작대기 = 0;
-        직업보냄 = false;
-        연결안내완료 = false;
+        준비전달대기 = 내준비 = 상대준비 = 로비상태전송 = false;
         Array.Clear(참가준비, 0, 참가준비.Length);
         if (전장입장.서버빌드)
         {

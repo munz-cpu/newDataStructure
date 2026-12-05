@@ -4,6 +4,7 @@ using UnityEngine;
 public sealed partial class 전장규칙
 {
     public const int 병사지능한도 = 100;
+    internal const int 아처최소전술지능 = 35;
     const int 아처브루저전술지능 = 15, 중급병사전술지능 = 35, 고급병사전술지능 = 65;
     const float 병사생존성장간격 = 30f, 교전종료대기 = 8f;
     const int 생존경험기본지능 = 12, 생존경험최대추가지능 = 12;
@@ -20,6 +21,7 @@ public sealed partial class 전장규칙
     {
         if (!성장병사(대상) || 대상.병과 == 병과.일반) return 0;
         int 지능 = 능력치(대상).지능;
+        if (대상.병과 == 병과.아처) 지능 = Mathf.Max(지능, 아처최소전술지능);
         return 지능 >= 고급병사전술지능 ? 3 : 지능 >= 중급병사전술지능 ? 2 : 지능 >= 아처브루저전술지능 ? 1 : 0;
     }
 
@@ -166,6 +168,24 @@ public sealed partial class 전장규칙
             if (표적 >= 0 || 원정중) return 표적;
         }
         return 가까운적(유닛, 유닛.병과 == 병과.아처 ? 5.5f : 4.1f);
+    }
+
+    전장대상 아처근접위협(전장대상 아처, 전장대상 표적)
+    {
+        var 위협 = 표적;
+        float 최단 = 3f * 3f;
+        int 시작 = 왕번호(1 - 아처.팀);
+        for (int i = 시작; i < 시작 + 진영칸; i++)
+        {
+            var 적 = 상태.대상들[i];
+            if (적 is not { 생존: true, 건물: false, 연습허수아비: false }
+                || 적.종류 == 대상종류.주민 || 공격분류(적) != 기본공격종류.근접) continue;
+            float 거리 = (적.위치 - 아처.위치).sqrMagnitude;
+            if (거리 >= 최단 || !표적보임(아처.팀, 적)) continue;
+            위협 = 적;
+            최단 = 거리;
+        }
+        return 위협;
     }
 
     bool 브루저회피(전장대상 공격자, int 번호, Vector2 공격위치)

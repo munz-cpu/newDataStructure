@@ -3,14 +3,13 @@ using UnityEditor;
 using UnityEditor.AssetImporters;
 using UnityEngine;
 
-[ScriptedImporter(5, "hdavatars")]
+[ScriptedImporter(6, "hdavatars")]
 public sealed class PlayerAvatarImporter : ScriptedImporter
 {
     public const string CataloguePath = "Assets/DivineWar/Resources/Classes/PlayerAppearances.hdavatars";
     const string SummonPath = "Assets/DivineWar/Resources/Classes/AssignedAppearances.asset";
-    const string Pack = "Assets/Images/2D HD Character pack 1 V1.2 (1)/";
+    const string Pack = "Assets/Images/";
     const string Unarmed = "Assets/Images/HiRezBlueKnightUnarmed/";
-    const string Mounted = "Assets/DivineWar/Resources/Classes/Variants/";
     const string Greatsword = "Assets/Images/8 Directional Greatsword Knight Character/";
     const int DirectionCount = 8;
     const int FramesPerDirection = 15;
@@ -19,15 +18,17 @@ public sealed class PlayerAvatarImporter : ScriptedImporter
 
     public override void OnImportAsset(AssetImportContext context)
     {
-        var commander = Appearance(왕직업.지휘관, "기마 기사",
-            MountedFrames(context, "idle"), MountedFrames(context, "walk"), MountedFrames(context, "attack"));
+        var commander = Appearance(왕직업.지휘관, "4Paladin",
+            KnightFrames(context, "4Paladin", "Idle"), KnightFrames(context, "4Paladin", "Walk"),
+            KnightFrames(context, "4Paladin", "Melee"));
         var guardian = Appearance(왕직업.수호자, "HiRezBlueKnightUnarmed",
             UnarmedFrames(context, "Idle", 25), UnarmedFrames(context, "WalkFoward", 11),
             UnarmedFrames(context, "Slash", 15));
         var archer = Appearance(왕직업.아처, "9Longbow",
             BowFrames(context, "Idle"), BowFrames(context, "Walk"), BowFrames(context, "QuickShot"));
         var swordsman = Appearance(왕직업.검사, "1Knight",
-            KnightFrames(context, "Idle"), KnightFrames(context, "Walk"), KnightFrames(context, "Melee"));
+            KnightFrames(context, "1Knight", "Idle"), KnightFrames(context, "1Knight", "Walk"),
+            KnightFrames(context, "1Knight", "Melee"));
 
         context.DependsOnArtifact(SummonPath);
         var summons = AssetDatabase.LoadAssetAtPath<왕외형목록>(SummonPath);
@@ -42,8 +43,8 @@ public sealed class PlayerAvatarImporter : ScriptedImporter
             GreatswordFrames(context, "Slash", 4, 12));
         catalogue.직업들 = new[] { guardian, commander, archer, swordsman, assassin };
         catalogue.소환물들 = summons.소환물들;
-        catalogue.검사회전 = KnightFrames(context, "MeleeSpin");
-        catalogue.검사구르기 = KnightFrames(context, "Rolling");
+        catalogue.검사회전 = KnightFrames(context, "1Knight", "MeleeSpin");
+        catalogue.검사구르기 = KnightFrames(context, "1Knight", "Rolling");
         context.AddObjectToAsset("catalogue", catalogue);
         context.SetMainObject(catalogue);
     }
@@ -51,21 +52,10 @@ public sealed class PlayerAvatarImporter : ScriptedImporter
     static 왕외형목록.배정 Appearance(왕직업 job, string label, Sprite[] idle, Sprite[] walk, Sprite[] attack) =>
         new 왕외형목록.배정 { 직업 = job, 에셋이름 = label, 대기 = idle, 이동 = walk, 공격 = attack };
 
-    static Sprite[] MountedFrames(AssetImportContext context, string action)
+    static Sprite[] KnightFrames(AssetImportContext context, string character, string action)
     {
-        var prefix = $"hecarim_{action}";
-        var texture = SourceTexture(context, $"{Mounted}{prefix}.png");
-        return GridFrames(context, texture, prefix, .125f);
-    }
-
-    static Sprite[] KnightFrames(AssetImportContext context, string action)
-    {
-        var texture = SourceTexture(context, $"{Pack}Spritesheets/Shadowless/1Knight/{action}_Shadowless.png");
-        return GridFrames(context, texture, $"knight_{action}", 28f / 128);
-    }
-
-    static Sprite[] GridFrames(AssetImportContext context, Texture2D texture, string prefix, float pivotY)
-    {
+        var texture = SourceTexture(context, $"{Pack}Spritesheets/Shadowless/{character}/{action}_Shadowless.png");
+        var prefix = character == "1Knight" ? $"knight_{action}" : $"{character}_{action}";
         const int cell = 128;
         var sprites = new Sprite[DirectionCount * FramesPerDirection];
         for (int direction = 0; direction < DirectionCount; direction++)
@@ -73,7 +63,7 @@ public sealed class PlayerAvatarImporter : ScriptedImporter
         {
             var rect = new Rect(frame * cell, (DirectionCount - 1 - direction) * cell, cell, cell);
             int index = direction * FramesPerDirection + frame;
-            sprites[index] = AddFrame(context, $"{prefix}_{index:D3}", texture, rect, pivotY, 120);
+            sprites[index] = AddFrame(context, $"{prefix}_{index:D3}", texture, rect, 28f / cell, 120);
         }
         return sprites;
     }
