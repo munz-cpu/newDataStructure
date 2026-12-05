@@ -217,3 +217,24 @@
     font-size: 11px;
     -unity-text-align: middle-right;
 }
+.building-tabs { position: absolute; flex-direction: row; display: none; }
+.building-tabs Button {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0 2px;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+    background-image: url("Art/Interface/hewn-wood-button.png");
+    -unity-slice-left: 10;
+    -unity-slice-right: 10;
+    -unity-slice-top: 8;
+    -unity-slice-bottom: 8;
+    -unity-background-image-tint-color: #c3a689;
+    color: #fff1d7;
+    text-shadow: 0 1px 2px #190f09;
+}
+.building-tabs Button:hover, .building-tabs Button.selected {
+    -unity-background-image-tint-color: #ffcd88;
+    -unity-font-style: bold;
+}

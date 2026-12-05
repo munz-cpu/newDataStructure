@@ -431,7 +431,7 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
     {
         if (지형 != null) return;
         지형 = new 전장지형(바닥타일맵, 장애물타일맵, 지형타일맵, 해변타일, 흙타일, 자원들, 전술지형,
-            !전장입장.서버빌드, 숲나무프리팹, 시드, 해안타일맵, 지도크기);
+            !전장입장.서버빌드, 숲나무프리팹, 시드, 해안타일맵, 지도크기, 시작지점들);
         길찾기 = new 격자길찾기(바닥타일맵, 장애물타일맵, 지형);
         if (전장입장.서버빌드) return;
         자원그림 = Array.ConvertAll(전장자원들, 지점 =>
@@ -559,6 +559,8 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         스킬조준취소();
         if (스킬설명상자 != null) 표시(스킬설명상자, false);
         건설설명숨기기();
+        뿌리?.UnregisterCallback<GeometryChangedEvent>(건축탭화면변경);
+        if (건축탭줄 != null) 표시(건축탭줄, false);
         if (왕효과줄 != null) 표시(왕효과줄, false);
         if (임무카드 != null) 표시(임무카드, false);
         디버그해제();
@@ -1182,6 +1184,12 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
     {
         건축목록.SetActive(열기);
         건축버튼.선택표시(열기);
+        표시(건축탭줄, 열기);
+        if (열기)
+        {
+            건축분류표시(건축분류.전체);
+            건축탭위치갱신();
+        }
         if (!열기) 건설설명숨기기();
     }
 

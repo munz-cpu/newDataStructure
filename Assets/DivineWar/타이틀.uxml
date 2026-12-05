@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="project://database/Assets/DivineWar/title-layout.uss" />
     <ui:VisualElement class="title-layout" picking-mode="Ignore">
-        <ui:Label class="game-title" text="신들의 전쟁" picking-mode="Ignore" />
+        <ui:Label class="game-title" text="전술 부대 전투" picking-mode="Ignore" />
         <ui:VisualElement name="main-actions" class="main-actions" picking-mode="Ignore">
             <ui:Button name="practice" class="primary" text="연습게임" />
             <ui:Button name="multiplayer" text="멀티플레이" />
@@ -58,7 +58,7 @@
                 <ui:Button name="settings-close" class="close" text="저장하고 닫기" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="room" class="card room">
+        <ui:ScrollView name="room" class="card room" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
             <ui:Label class="heading" text="대기실" />
             <ui:Button name="room-code" text="방 코드 복사" />
             <ui:Label name="room-self" />
@@ -80,7 +80,7 @@
             </ui:VisualElement>
             <ui:Button name="room-ready" text="준비 완료" />
             <ui:Button name="room-leave" text="방 나가기" />
-        </ui:VisualElement>
+        </ui:ScrollView>
         <ui:Button name="connect-cancel" text="연결 취소" class="connect-cancel" />
         <ui:Label name="title-status" class="title-status" picking-mode="Ignore" />
     </ui:VisualElement>

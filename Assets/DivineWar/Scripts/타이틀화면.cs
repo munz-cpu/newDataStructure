@@ -53,7 +53,6 @@ public sealed class 타이틀화면 : MonoBehaviour
     [SerializeField] TMP_Text 장착설명;
     [SerializeField] Button 시작버튼, 디버그시작버튼, 방생성버튼, 참가버튼, 취소버튼, 멀티시작버튼;
     [SerializeField] TMP_Text 직업정보, 방상태, 버전표시;
-    [SerializeField] 타이틀능력치 직업능력치;
     [SerializeField] TMP_InputField 참가코드;
     [SerializeField] NetworkManager 통신관리자;
     [SerializeField] AudioSource 배경음악재생기, 효과음재생기;
@@ -226,7 +225,9 @@ public sealed class 타이틀화면 : MonoBehaviour
         제목글("title-status").text = 연결 == null ? 방상태.text : "";
         타이틀버튼("connect-cancel").style.display = 연결시도 != null && 연결 == null ? DisplayStyle.Flex : DisplayStyle.None;
         타이틀루트.Q("room").style.display = 연결 == null ? DisplayStyle.None : DisplayStyle.Flex;
-        타이틀루트.Q("main-actions").SetEnabled(연결 == null && 연결시도 == null);
+        타이틀루트.Q("main-actions").style.display = 연결 == null ? DisplayStyle.Flex : DisplayStyle.None;
+        타이틀루트.Q("main-actions").SetEnabled(연결시도 == null);
+        타이틀루트.EnableInClassList("in-room", 연결 != null);
         if (연결 == null) return;
         bool 호스트 = 연결.방주인;
         int 팀 = 호스트 ? 0 : 1;
@@ -529,13 +530,23 @@ public sealed class 타이틀화면 : MonoBehaviour
             청록장착 = 청록.장착, 적색장착 = 적색.장착, 내팀 = 팀,
             디버그연습전 = 디버그연습전 && 연결 == null,
             닉네임들 = (string[])참가이름.Clone(), 색들 = (int[])참가색.Clone(), AI상대 = AI상대,
-            자원생성률 = 연결?.방주인 == true ? 타이틀루트.Q<SliderInt>("resource-scale").value : 100,
-            회관체력률 = 연결?.방주인 == true ? 타이틀루트.Q<SliderInt>("hall-scale").value : 100,
-            보호시간 = 연결?.방주인 == true ? 타이틀루트.Q<SliderInt>("peace-time").value * 60 : 0,
-            지도크기 = 연결?.방주인 == true ? 타이틀루트.Q<SliderInt>("map-scale").value : 100
+            자원생성률 = 방설정값("resource-scale", 100),
+            회관체력률 = 방설정값("hall-scale", 100),
+            보호시간 = 방설정값("peace-time", 0) * 60,
+            지도크기 = 방설정값("map-scale", 100)
         };
         연결 = null;
         SceneManager.LoadScene("Main");
+    }
+
+    int 방설정값(string 이름, int 기본값)
+    {
+        if (연결?.방주인 != true) return 기본값;
+        var 슬라이더 = 타이틀루트.Q<SliderInt>(이름);
+        // Game Start can be clicked while the slider's delayed numeric field is still focused.
+        if (int.TryParse(슬라이더.Q<TextField>()?.text, out int 입력))
+            return Mathf.Clamp(입력, 슬라이더.lowValue, 슬라이더.highValue);
+        return 슬라이더.value;
     }
 
     void 직업넘기기(int 방향)
@@ -544,7 +555,7 @@ public sealed class 타이틀화면 : MonoBehaviour
         int 번호 = Array.IndexOf(선택, 고른직업);
         var 직업 = 선택[(번호 + 방향 + 선택.Length) % 선택.Length];
         효과음재생(직업교체효과음);
-        직업화면갱신(직업, 차오르기: true);
+        직업화면갱신(직업);
         if (타이틀문장 == null) return;
         if (아바타전환 != null) StopCoroutine(아바타전환);
         아바타전환 = StartCoroutine(아바타넘기기(직업, 방향));
@@ -557,7 +568,7 @@ public sealed class 타이틀화면 : MonoBehaviour
         아바타외형갱신(직업);
     }
 
-    void 직업화면갱신(왕직업 직업, bool 차오르기 = false)
+    void 직업화면갱신(왕직업 직업)
     {
         고른직업 = 직업;
         고른칸 = 0;
@@ -565,8 +576,6 @@ public sealed class 타이틀화면 : MonoBehaviour
         PlayerPrefs.SetInt(직업저장키, (int)직업);
         장착구성 = 왕직업목록.장착정리(직업, PlayerPrefs.GetInt(장착저장키(직업), 왕직업목록.기본장착));
         직업정보.text = 직업.ToString();
-        var 능력치 = 전장규칙.능력치(대상종류.왕, 직업);
-        직업능력치.표시(능력치.체력, 능력치.힘, 능력치.민첩, 차오르기);
         장착갱신();
         준비갱신전달();
     }

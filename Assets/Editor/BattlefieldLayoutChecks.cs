@@ -131,6 +131,45 @@ public static class BattlefieldLayoutChecks
         foreach (int seed in new[] { 1, 374, 831, 42815 }) Run(false, seed: seed);
     }
 
+    [MenuItem("DivineWar/Validation/Generated Map Scale")]
+    public static void RunGeneratedMapScale()
+    {
+        var small = Generate(374, 90);
+        var large = Generate(374, 125);
+        Require(large.Land.Count > small.Land.Count * 1.25f, $"Room scale changes land area ({small.Land.Count} -> {large.Land.Count}).");
+        Require(large.Bounds.width > small.Bounds.width && large.Bounds.height > small.Bounds.height,
+            "Navigation and camera bounds grow with the room map size.");
+        Require(large.Land.SetEquals(Generate(374, 125).Land), "Same seed and map size generate the same land.");
+        Require(!large.Land.SetEquals(Generate(831, 125).Land), "Changing seed generates a different coastline.");
+        Debug.Log($"Generated map scale passed. Land tiles: {small.Land.Count} at 90%, {large.Land.Count} at 125%.");
+
+        static (HashSet<Vector3Int> Land, Rect Bounds) Generate(int seed, int size)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/Main.unity");
+            try
+            {
+                var game = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<신들의전쟁>(true)).Single();
+                T Field<T>(string name) => (T)typeof(신들의전쟁).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(game);
+                var ground = Field<Tilemap>("바닥타일맵");
+                var obstacles = Field<Tilemap>("장애물타일맵");
+                var starts = Field<Transform[]>("시작지점들");
+                var terrainType = typeof(격자길찾기).Assembly.GetType("전장지형");
+                using var terrain = (IDisposable)Activator.CreateInstance(terrainType, ground, obstacles, Field<Tilemap>("지형타일맵"),
+                    Field<TileBase[]>("해변타일"), Field<TileBase[]>("흙타일"), Field<자원지점[]>("자원들"), Field<Array>("전술지형"),
+                    false, Field<SpriteRenderer>("숲나무프리팹"), seed, Field<Tilemap>("해안타일맵"), size, starts);
+                var seaAt = (Func<Vector2, bool>)terrainType.GetMethod("바다인가").CreateDelegate(typeof(Func<Vector2, bool>), terrain);
+                var land = new HashSet<Vector3Int>();
+                foreach (var cell in ground.cellBounds.allPositionsWithin)
+                    if (ground.HasTile(cell) && !seaAt(ground.GetCellCenterWorld(cell))) land.Add(cell);
+                var nav = (격자길찾기)Activator.CreateInstance(typeof(격자길찾기), BindingFlags.Instance | BindingFlags.NonPublic,
+                    null, new object[] { ground, obstacles, terrain }, null);
+                Require(starts.All(start => nav.정적통행가능(start.position)), $"Authored fallback starts are walkable at {size}%.");
+                return (land, nav.전장범위);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+    }
+
     static void CheckResourceCollision(격자길찾기 map, 자원지점[] resources, object terrain, Type terrainType)
     {
         var path = new List<Vector2>();

@@ -93,17 +93,19 @@ sealed class 전장지형 : IDisposable
         : this(바닥, 장애물, 지형맵, 해변타일, 흙타일, 자원들, 전술구역, 그래픽표시, 숲나무프리팹, 0, null) { }
 
     public 전장지형(Tilemap 바닥, Tilemap 장애물, Tilemap 지형맵, TileBase[] 해변타일, TileBase[] 흙타일,
-        자원지점[] 자원들, 구역[] 전술구역, bool 그래픽표시, SpriteRenderer 숲나무프리팹, int 시드, Tilemap 해안맵, int 지도크기 = 100)
+        자원지점[] 자원들, 구역[] 전술구역, bool 그래픽표시, SpriteRenderer 숲나무프리팹, int 시드, Tilemap 해안맵)
+        : this(바닥, 장애물, 지형맵, 해변타일, 흙타일, 자원들, 전술구역, 그래픽표시, 숲나무프리팹, 시드, 해안맵, 100, null) { }
+
+    public 전장지형(Tilemap 바닥, Tilemap 장애물, Tilemap 지형맵, TileBase[] 해변타일, TileBase[] 흙타일,
+        자원지점[] 자원들, 구역[] 전술구역, bool 그래픽표시, SpriteRenderer 숲나무프리팹, int 시드,
+        Tilemap 해안맵, int 지도크기, Transform[] 시작지점들)
     {
         this.바닥 = 바닥;
         this.지형맵 = 지형맵;
         this.해안맵 = 해안맵;
         var 난수 = 시드 == 0 ? null : new System.Random(시드);
-        var 해안 = 난수 == null ? 해안선 : Array.ConvertAll(해안선, 꼭짓점 =>
-            (꼭짓점.점 + new Vector2Int(난수.Next(-2, 3), 난수.Next(-2, 3)), 꼭짓점.해변폭));
         float 크기 = Mathf.Clamp(지도크기, 90, 125) / 100f;
-        if (지도크기 != 100)
-            해안 = Array.ConvertAll(해안, 꼭짓점 => (Vector2Int.RoundToInt((Vector2)꼭짓점.Item1 * 크기), 꼭짓점.Item2));
+        var 해안 = 난수 == null ? 해안선 : 해안생성(난수, 크기, 자원들, 시작지점들);
         var 원래구역 = 바닥.cellBounds;
         var 여백 = new Vector3Int(Mathf.CeilToInt(36 * 크기), Mathf.CeilToInt(26 * 크기), 0);
         var 넓힌구역 = new BoundsInt(원래구역.min - 여백, 원래구역.size + 여백 * 2);
@@ -158,34 +160,62 @@ sealed class 전장지형 : IDisposable
             if (지점.재화번호 is >= 1 and <= 4) 채집물충돌추가(지점, 자원칸);
         }
 
-        if (난수 != null) 강배치(넓힌구역, 장애물, 자원칸, 난수);
+        var 예약칸 = new HashSet<Vector3Int>(자원칸);
+        if (난수 != null && 시작지점들 != null)
+            foreach (var 지점 in 시작지점들)
+            {
+                var 중심 = 바닥.WorldToCell(지점.position);
+                for (int y = -2; y <= 2; y++)
+                for (int x = -2; x <= 2; x++)
+                    예약칸.Add(중심 + new Vector3Int(x, y, 0));
+            }
+        if (난수 != null) 강배치(넓힌구역, 장애물, 예약칸, 난수);
         bool 지형빈칸(Vector3Int 칸) => 넓힌구역.Contains(칸) && !장애물.HasTile(칸)
-            && !자원칸.Contains(칸) && !지형칸.ContainsKey(칸);
+            && !예약칸.Contains(칸) && !지형칸.ContainsKey(칸);
         foreach (var (기준위치, 지형, 기본변형) in 배치)
         {
-            var 중심 = 난수 == null ? 기준위치 : 기준위치 + new Vector3Int(난수.Next(-4, 5), 난수.Next(-4, 5), 0);
             var 모양들 = 지형 == 종류.연못 ? 연못모양 : 수풀모양;
             var 모양 = 모양들[난수?.Next(모양들.Length) ?? 기본변형];
-            for (int 회전 = 0; 회전 < 2; 회전++)
+            if (난수 == null)
             {
-                var 연결 = 연결지형칸(중심, 모양, 회전 == 1, 지형빈칸);
-                if (연결 == null) continue;
+                for (int 회전 = 0; 회전 < 2; 회전++)
+                {
+                    var 연결 = 연결지형칸(기준위치, 모양, 회전 == 1, 지형빈칸);
+                    if (연결 != null) foreach (var 칸 in 연결) 지형칸.Add(칸, 지형);
+                }
+                continue;
+            }
+            for (int 시도 = 0; 시도 < 48; 시도++)
+            {
+                int x = 난수.Next(6, Mathf.Max(7, Mathf.FloorToInt(28 * 크기)));
+                int y = 난수.Next(-Mathf.FloorToInt(16 * 크기), Mathf.FloorToInt(16 * 크기) + 1);
+                var 중심 = new Vector3Int(기준위치.x % 2 == 0 ? x : -x, y, 넓힌구역.zMin);
+                var 연결 = 연결지형칸(중심, 모양, 난수.Next(2) == 0,
+                    칸 => 지형빈칸(칸) && !해변칸.Contains(칸));
+                if (연결 == null || 연결.Count < 8) continue;
                 foreach (var 칸 in 연결) 지형칸.Add(칸, 지형);
+                break;
             }
         }
 
         var 숲칸들 = new List<(Vector3Int 칸, float 앞정도)>();
+        bool 전술구역빈칸(Vector3Int 칸) => 지형빈칸(칸) && !해변칸.Contains(칸);
         if (전술구역 != null)
         {
             foreach (var 구역 in 전술구역)
-            for (int y = 0; y < 구역.모양.Length; y++)
-            for (int x = 0; x < 구역.모양[y].Length; x++)
             {
-                if (구역.모양[y][x] != '#') continue;
-                var 칸 = new Vector3Int(구역.왼쪽위.x + x, 구역.왼쪽위.y - y, 원래구역.zMin);
-                if (!바닥.HasTile(칸) || 장애물.HasTile(칸) || 자원칸.Contains(칸) || 해변칸.Contains(칸)) continue;
-                if (지형칸.TryAdd(칸, 구역.지형) && 구역.지형 == 종류.숲)
-                    숲칸들.Add((칸, y / (float)Mathf.Max(1, 구역.모양.Length - 1)));
+                var 왼쪽위 = 난수 == null ? 구역.왼쪽위 :
+                    전술구역위치(구역, 크기, 원래구역.zMin, 난수, 전술구역빈칸);
+                for (int y = 0; y < 구역.모양.Length; y++)
+                for (int x = 0; x < 구역.모양[y].Length; x++)
+                {
+                    if (구역.모양[y][x] != '#') continue;
+                    var 칸 = new Vector3Int(왼쪽위.x + x, 왼쪽위.y - y, 원래구역.zMin);
+                    if (!바닥.HasTile(칸) || !전술구역빈칸(칸)) continue;
+                    지형칸.Add(칸, 구역.지형);
+                    if (구역.지형 == 종류.숲)
+                        숲칸들.Add((칸, y / (float)Mathf.Max(1, 구역.모양.Length - 1)));
+                }
             }
         }
 
@@ -207,7 +237,9 @@ sealed class 전장지형 : IDisposable
         {
             var 기준 = 추가수풀중심들[i];
             var 중심 = 기준;
-            if (난수 != null) 중심 += new Vector3Int(난수.Next(-2, 3), 난수.Next(-2, 3), 0);
+            if (난수 != null)
+                중심 = new Vector3Int(-난수.Next(5, Mathf.Max(6, Mathf.FloorToInt(30 * 크기))),
+                    난수.Next(-Mathf.FloorToInt(18 * 크기), Mathf.FloorToInt(18 * 크기) + 1), 기준.z);
             var 모양 = 수풀모양[난수?.Next(수풀모양.Length) ?? i % 수풀모양.Length];
             var 연결 = 연결지형칸(중심, 모양, false, 대칭수풀빈칸);
             if (연결 == null && 중심 != 기준) 연결 = 연결지형칸(기준, 모양, false, 대칭수풀빈칸);
@@ -463,6 +495,67 @@ sealed class 전장지형 : IDisposable
             }
             지형맵.SetTile(칸, 경계);
         }
+    }
+
+    static Vector2Int 전술구역위치(구역 구역, float 크기, int z, System.Random 난수, Func<Vector3Int, bool> 빈칸인가)
+    {
+        int 너비 = 0;
+        foreach (var 줄 in 구역.모양) 너비 = Mathf.Max(너비, 줄.Length);
+        int 높이 = 구역.모양.Length;
+        int x범위 = Mathf.FloorToInt(26 * 크기), y범위 = Mathf.FloorToInt(15 * 크기);
+        int 방향 = 구역.왼쪽위.x < 0 ? -1 : 1;
+        for (int 시도 = 0; 시도 < 40; 시도++)
+        {
+            var 후보 = new Vector2Int(난수.Next(5, x범위) * 방향 - 너비 / 2,
+                난수.Next(-y범위, y범위 + 1) + 높이 / 2);
+            bool 가능 = true;
+            for (int y = 0; y < 높이 && 가능; y++)
+            for (int x = 0; x < 구역.모양[y].Length; x++)
+            {
+                if (구역.모양[y][x] != '#' || 빈칸인가(new Vector3Int(후보.x + x, 후보.y - y, z))) continue;
+                가능 = false;
+                break;
+            }
+            if (가능) return 후보;
+        }
+        return 구역.왼쪽위;
+    }
+
+    (Vector2Int 점, float 해변폭)[] 해안생성(System.Random 난수, float 크기, 자원지점[] 자원들, Transform[] 시작지점들)
+    {
+        const int 꼭짓점수 = 32;
+        const float 가로반경 = 65, 세로반경 = 38;
+        float 굴곡 = (float)난수.NextDouble() * Mathf.PI * 2;
+        float 작은굴곡 = (float)난수.NextDouble() * Mathf.PI * 2;
+        var 최소반경들 = new float[꼭짓점수];
+        void 자리확보(Vector3 위치, float 여백)
+        {
+            var 칸 = 바닥.WorldToCell(위치);
+            float x = (칸.x * 2 + 1) / 가로반경, y = (칸.y * 2 + 1) / 세로반경;
+            float 요구반경 = Mathf.Sqrt(x * x + y * y) + 여백;
+            float 각도 = Mathf.Repeat(Mathf.Atan2(y, x) / (2 * Mathf.PI), 1);
+            int 방향 = Mathf.FloorToInt(각도 * 꼭짓점수);
+            for (int i = -1; i <= 2; i++)
+            {
+                int 번호 = (방향 + i + 꼭짓점수) % 꼭짓점수;
+                최소반경들[번호] = Mathf.Max(최소반경들[번호], 요구반경);
+            }
+        }
+        foreach (var 지점 in 자원들) 자리확보(지점.위치, .12f);
+        if (시작지점들 != null)
+            foreach (var 지점 in 시작지점들) 자리확보(지점.position, .18f);
+
+        var 해안 = new (Vector2Int 점, float 해변폭)[꼭짓점수];
+        for (int i = 0; i < 해안.Length; i++)
+        {
+            float 각도 = i * 2 * Mathf.PI / 꼭짓점수;
+            float 굴곡반경 = 1 + .17f * Mathf.Cos(각도 * 3 + 굴곡)
+                + .09f * Mathf.Sin(각도 * 5 + 작은굴곡) + 난수.Next(-3, 4) * .01f;
+            float 반경 = Mathf.Max(최소반경들[i], 크기 * 굴곡반경);
+            해안[i] = (Vector2Int.RoundToInt(new Vector2(
+                가로반경 * 반경 * Mathf.Cos(각도), 세로반경 * 반경 * Mathf.Sin(각도))), 난수.Next(1, 4));
+        }
+        return 해안;
     }
 
     void 강배치(BoundsInt 범위, Tilemap 장애물, HashSet<Vector3Int> 자원칸, System.Random 난수)

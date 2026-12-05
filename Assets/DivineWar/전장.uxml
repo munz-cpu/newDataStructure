@@ -2,6 +2,13 @@
     <Style src="project://database/Assets/DivineWar/food-inventory.uss" />
     <Style src="project://database/Assets/DivineWar/interaction-hints.uss" />
     <ui:VisualElement name="draw" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; display: none;" />
+    <ui:VisualElement name="building-tabs" class="building-tabs" picking-mode="Ignore">
+        <ui:Button text="전체" />
+        <ui:Button text="유틸" />
+        <ui:Button text="훈련소" />
+        <ui:Button text="자원" />
+        <ui:Button text="방어" />
+    </ui:VisualElement>
     <ui:VisualElement name="death-overlay" picking-mode="Ignore" style="display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(28, 13, 18, 0.53);">
         <ui:VisualElement picking-mode="Ignore" style="position: absolute; left: 0; right: 0; top: 50%; align-items: center;">
             <ui:Label text="전사했습니다" picking-mode="Ignore" style="font-size: 42px; color: rgb(255, 196, 171); -unity-font-style: bold; text-shadow: 0 2px 3px black;" />

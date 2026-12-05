@@ -11,6 +11,9 @@ public sealed partial class 신들의전쟁
     readonly List<(메뉴버튼 버튼, TMP_Text 글, int 종류, string 이름)> 건설수량표시 = new();
     VisualElement 건설설명상자;
     Label 건설설명제목, 건설설명본문;
+    VisualElement 건축탭줄;
+    readonly List<UnityEngine.UIElements.Button> 건축탭버튼들 = new();
+    enum 건축분류 { 전체, 유틸, 훈련소, 자원, 방어 }
     int 설명중인건물 = -1;
     bool 망치커서중;
     const float 망치타격길이 = .43f;
@@ -130,9 +133,70 @@ public sealed partial class 신들의전쟁
         추가(신규훈련소버튼[1], 전장규칙.방패병건설, "방패병 훈련소");
         string[] 채굴이름들 = { "채석장", "구리 광산", "철 광산", "미네랄 채굴장" };
         for (int i = 0; i < 채굴시설버튼.Length; i++) 추가(채굴시설버튼[i], 전장규칙.채석장건설 + i, 채굴이름들[i]);
+        var 탭줄 = 뿌리.Q("building-tabs");
+        if (건축탭줄 != 탭줄)
+        {
+            건축탭줄 = 탭줄;
+            건축탭줄.style.unityFont = 도움.font.sourceFontFile;
+            건축탭버튼들.Clear();
+            foreach (var 요소 in 건축탭줄.Children())
+            {
+                if (요소 is not UnityEngine.UIElements.Button 버튼) continue;
+                var 분류 = (건축분류)건축탭버튼들.Count;
+                건축탭버튼들.Add(버튼);
+                버튼.clicked += () => 건축분류표시(분류);
+            }
+        }
+        뿌리.RegisterCallback<GeometryChangedEvent>(건축탭화면변경);
         foreach (var 그림 in 건설커서.GetComponentsInChildren<Graphic>(true)) 그림.raycastTarget = false;
         건설커서.sizeDelta = new Vector2(42, 42);
         망치타격시작 = float.NegativeInfinity;
+    }
+
+    static 건축분류 건물분류(int 종류) => 종류 switch
+    {
+        1 or 전장규칙.브루저건설 or 전장규칙.아처건설 or
+            전장규칙.철거인건설 or 전장규칙.방패병건설 => 건축분류.훈련소,
+        0 => 건축분류.자원,
+        전장규칙.나무울타리건설 or 전장규칙.돌울타리건설 or
+            전장규칙.타워건설 or 전장규칙.지뢰건설 => 건축분류.방어,
+        _ => 전장규칙.채굴시설건설인가(종류) ? 건축분류.자원 : 건축분류.유틸
+    };
+
+    void 건축분류표시(건축분류 분류)
+    {
+        건설설명숨기기();
+        for (int i = 0; i < 건축탭버튼들.Count; i++)
+            건축탭버튼들[i].EnableInClassList("selected", i == (int)분류);
+        int 칸 = 0;
+        foreach (var (버튼, _, 종류, _) in 건설수량표시)
+        {
+            bool 보임 = 분류 == 건축분류.전체 || 건물분류(종류) == 분류;
+            버튼.gameObject.SetActive(보임);
+            if (!보임) continue;
+            var 위치 = (RectTransform)버튼.transform;
+            위치.anchorMin = 위치.anchorMax = new Vector2(0, 1);
+            위치.pivot = new Vector2(0, 1);
+            위치.anchoredPosition = new Vector2(8 + 칸 % 2 * 202, -12 - 칸 / 2 * 53);
+            칸++;
+        }
+    }
+
+    void 건축탭화면변경(GeometryChangedEvent _) => 건축탭위치갱신();
+
+    void 건축탭위치갱신()
+    {
+        if (!건축목록열림 || 뿌리.panel == null) return;
+        var 영역 = (RectTransform)건축목록.transform;
+        Vector2 위치(float x, float y) => 화면변환(RectTransformUtility.WorldToScreenPoint(
+            null, 영역.TransformPoint(new Vector2(x, y))));
+        var 시작 = 위치(영역.rect.xMin + 8, 영역.rect.yMax + 38);
+        var 끝 = 위치(영역.rect.xMax - 8, 영역.rect.yMax + 2);
+        건축탭줄.style.left = 시작.x;
+        건축탭줄.style.top = 시작.y;
+        건축탭줄.style.width = 끝.x - 시작.x;
+        건축탭줄.style.height = 끝.y - 시작.y;
+        건축탭줄.style.fontSize = (끝.y - 시작.y) * .51f;
     }
 
     static string 건설비용문구(int 종류)
