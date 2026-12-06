@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="project://database/Assets/DivineWar/title-layout.uss" />
     <ui:VisualElement class="title-layout" picking-mode="Ignore">
-        <ui:Label class="game-title" text="전술 부대 전투" picking-mode="Ignore" />
+        <ui:VisualElement class="game-title" tooltip="전술 부대 전투" picking-mode="Ignore" />
         <ui:VisualElement name="main-actions" class="main-actions" picking-mode="Ignore">
             <ui:Button name="practice" class="primary" text="연습게임" />
             <ui:Button name="multiplayer" text="멀티플레이" />
@@ -9,6 +9,59 @@
             <ui:Button name="tutorial" text="튜토리얼" />
         </ui:VisualElement>
         <ui:Label name="version" class="version" picking-mode="Ignore" />
+        <ui:VisualElement name="room" class="card room">
+            <ui:VisualElement class="row room-header">
+                <ui:Label class="heading" text="대기실" />
+                <ui:Button name="room-leave" class="room-leave" text="방 나가기" />
+            </ui:VisualElement>
+            <ui:Button name="room-code" text="방 코드 복사" />
+            <ui:ScrollView class="room-body" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+                <ui:VisualElement class="room-section">
+                    <ui:Label text="플레이어" class="room-section-title" />
+                    <ui:VisualElement name="room-seats" class="row room-seats">
+                        <ui:Label name="room-seat-count" />
+                        <ui:Button name="room-seat-remove" text="−" tooltip="빈자리 제거" />
+                        <ui:Button name="room-seat-add" text="+" tooltip="플레이어 자리 추가" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row room-player">
+                        <ui:Label name="room-player-0" class="room-player-name" />
+                        <ui:Label name="room-status-0" class="room-player-status" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row room-player">
+                        <ui:Label name="room-player-1" class="room-player-name" />
+                        <ui:Label name="room-status-1" class="room-player-status" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row room-player">
+                        <ui:Label name="room-player-2" class="room-player-name" />
+                        <ui:Label name="room-status-2" class="room-player-status" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="row room-player">
+                        <ui:Label name="room-player-3" class="room-player-name" />
+                        <ui:Label name="room-status-3" class="room-player-status" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="host-rules" class="room-section">
+                    <ui:Label text="방 설정" class="room-section-title" />
+                    <ui:SliderInt name="resource-count" label="자원 원천 개수 (곳)" show-input-field="true" />
+                    <ui:SliderInt name="map-width" label="맵 가로 (칸)" show-input-field="true" />
+                    <ui:SliderInt name="trial-count" label="시련 수" show-input-field="true" />
+                    <ui:TextField name="map-seed" label="맵 시드" max-length="11" />
+                    <ui:Button name="map-seed-reroll" text="새 시드 생성" />
+                    <ui:SliderInt name="hall-health" label="마을회관 체력 (HP)" show-input-field="true" />
+                    <ui:SliderInt name="peace-time" label="초반 보호 (분)" show-input-field="true" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:Button name="room-ready" text="준비 완료" />
+            <ui:Label text="팀 색상" class="room-section-title" />
+            <ui:VisualElement class="row palette">
+                <ui:Button name="color-0" tooltip="청록 팀" />
+                <ui:Button name="color-1" tooltip="빨강 팀" />
+                <ui:Button name="color-2" tooltip="파랑 팀" />
+                <ui:Button name="color-3" tooltip="금색 팀" />
+                <ui:Button name="color-4" tooltip="보라 팀" />
+                <ui:Button name="color-5" tooltip="연두 팀" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="dialog" class="scrim">
             <ui:VisualElement name="multiplayer-panel" class="card">
                 <ui:Label class="heading" text="멀티플레이" />
@@ -58,29 +111,6 @@
                 <ui:Button name="settings-close" class="close" text="저장하고 닫기" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:ScrollView name="room" class="card room" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
-            <ui:Label class="heading" text="대기실" />
-            <ui:Button name="room-code" text="방 코드 복사" />
-            <ui:Label name="room-self" />
-            <ui:Label name="room-peer" />
-            <ui:VisualElement class="row palette">
-                <ui:Button name="color-0" tooltip="청록 팀" />
-                <ui:Button name="color-1" tooltip="빨강 팀" />
-                <ui:Button name="color-2" tooltip="파랑 팀" />
-                <ui:Button name="color-3" tooltip="금색 팀" />
-                <ui:Button name="color-4" tooltip="보라 팀" />
-                <ui:Button name="color-5" tooltip="연두 팀" />
-            </ui:VisualElement>
-            <ui:VisualElement name="host-rules">
-                <ui:Label text="방 설정" class="heading rules-heading" />
-                <ui:SliderInt name="resource-scale" label="자원 생성량 %" low-value="50" high-value="200" value="100" show-input-field="true" />
-                <ui:SliderInt name="map-scale" label="맵 크기 %" low-value="90" high-value="125" value="100" show-input-field="true" />
-                <ui:SliderInt name="hall-scale" label="마을회관 체력 %" low-value="50" high-value="250" value="100" show-input-field="true" />
-                <ui:SliderInt name="peace-time" label="초반 보호 (분)" low-value="0" high-value="15" value="0" show-input-field="true" />
-            </ui:VisualElement>
-            <ui:Button name="room-ready" text="준비 완료" />
-            <ui:Button name="room-leave" text="방 나가기" />
-        </ui:ScrollView>
         <ui:Button name="connect-cancel" text="연결 취소" class="connect-cancel" />
         <ui:Label name="title-status" class="title-status" picking-mode="Ignore" />
     </ui:VisualElement>

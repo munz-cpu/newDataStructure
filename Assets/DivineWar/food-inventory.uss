@@ -1,45 +1,64 @@
-.food-toggle, .food-panel {
+.battle-right-stack {
     position: absolute;
     right: 18px;
-    color: #f1d9a9;
-    border-width: 2px;
-    border-top-color: #987447;
-    border-left-color: #795b39;
-    border-right-color: #483425;
-    border-bottom-color: #483425;
-    border-radius: 2px;
+    top: 62px;
+    bottom: 24%;
+    width: 304px;
+    max-width: 90%;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.food-toggle, .food-panel {
+    flex-shrink: 0;
+    color: #f6e8cf;
+    border-radius: 0;
 }
 .food-toggle {
-    top: 62px;
-    height: 32px;
-    padding: 0 13px;
-    background-color: #493426;
+    margin: 0;
+    height: 34px;
+    padding: 0 12px;
+    background-color: transparent;
+    border-width: 1px;
+    border-color: #96714b;
     background-image: url("Art/Interface/hewn-wood-button.png");
-    background-size: 100% 100%;
-    font-size: 16px;
-}
-.food-toggle:hover, .food-small-button:hover {
-    -unity-background-image-tint-color: white;
-}
-.food-toggle:active, .food-small-button:active {
-    -unity-background-image-tint-color: #d5b291;
+    font-size: 15px;
+    -unity-font-style: bold;
 }
 .food-toggle, .food-small-button {
-    -unity-background-image-tint-color: #eee1cc;
+    -unity-slice-left: 10;
+    -unity-slice-right: 10;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-background-image-tint-color: #d1b69b;
+}
+.food-toggle:hover, .food-small-button:hover {
+    -unity-background-image-tint-color: #ffe6c4;
+}
+.food-toggle:focus, .food-small-button:focus {
+    border-color: #f4d294;
+}
+.food-toggle:active, .food-small-button:active {
+    -unity-background-image-tint-color: #b99470;
 }
 .food-panel {
-    top: 99px;
-    width: 323px;
-    max-width: 90%;
-    padding: 9px;
-    background-color: #2b211a;
+    margin-top: 6px;
+    width: 100%;
+    padding: 11px;
     background-image: url("Art/Interface/hewn-wood-hud.png");
-    background-size: 100% 100%;
+    -unity-slice-left: 13;
+    -unity-slice-right: 13;
+    -unity-slice-top: 12;
+    -unity-slice-bottom: 12;
+    -unity-background-image-tint-color: #b8a18c;
 }
 .food-title {
-    color: #f3ddab;
-    font-size: 17px;
-    margin: 0 0 6px 3px;
+    color: #ffe6b6;
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin: 0 0 7px;
+    padding: 0 3px 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: #96714b;
 }
 .food-row {
     height: 42px;
@@ -49,7 +68,7 @@
     align-items: center;
     border-bottom-width: 1px;
     border-bottom-color: #614933;
-    background-color: rgba(42, 29, 20, 0.83);
+    background-color: #2b2019;
 }
 .food-icon {
     width: 37px;
@@ -59,29 +78,49 @@
     background-repeat: no-repeat;
     background-position: center;
 }
-.food-description { flex-grow: 1; margin-left: 3px; }
-.food-name { color: #f1d9a9; font-size: 14px; margin: 0; }
-.food-detail { color: #c2af87; font-size: 12px; margin: 0; }
+.food-description { flex-grow: 1; min-width: 0; margin-left: 3px; }
+.food-name { color: #f6e8cf; font-size: 14px; margin: 0; }
+.food-detail { color: #d8c4a7; font-size: 12px; margin: 0; }
 .food-count {
-    min-width: 24px;
-    color: #efc577;
+    min-width: 28px;
+    color: #f4d294;
     font-size: 15px;
+    -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
 .food-small-button, .food-cook-space {
-    width: 48px;
-    min-width: 48px;
+    width: 43px;
+    min-width: 43px;
     flex-shrink: 0;
     margin: 0 1px;
 }
 .food-small-button {
     height: 25px;
-    color: #f0dab1;
-    border-color: #785d3f;
-    background-color: #4c3929;
+    color: #f6e8cf;
+    border-width: 1px;
+    border-color: #795b42;
+    border-radius: 0;
+    background-color: transparent;
     background-image: url("Art/Interface/hewn-wood-button.png");
-    background-size: 100% 100%;
+    padding: 0;
     font-size: 12px;
 }
 .food-small-button:disabled { opacity: 0.42; }
 .food-status { margin: 6px 3px 1px; white-space: normal; }
+
+.kill-feed {
+    flex-shrink: 1;
+    min-height: 0;
+    min-width: 120px;
+    max-width: 100%;
+    margin: 5px 0 0;
+    padding: 5px 9px;
+    overflow: hidden;
+    white-space: normal;
+    -unity-text-align: upper-right;
+    font-size: 14px;
+    color: #fff0d6;
+    background-color: rgba(31, 23, 18, 0.90);
+    border-right-width: 2px;
+    border-right-color: #ad8557;
+}

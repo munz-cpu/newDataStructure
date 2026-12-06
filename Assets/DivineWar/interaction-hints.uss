@@ -1,10 +1,101 @@
+.hall-health-row {
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    top: 8px;
+    height: 46px;
+    flex-direction: row;
+}
+
+.hall-health-card, .hall-health-clock {
+    background-image: url("Art/Interface/hewn-wood-hud.png");
+    -unity-slice-left: 13;
+    -unity-slice-right: 13;
+    -unity-slice-top: 12;
+    -unity-slice-bottom: 12;
+    -unity-background-image-tint-color: #ba9f86;
+    color: #f6e8cf;
+}
+
+.hall-health-card {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-right: 5px;
+    padding: 4px 7px 5px;
+}
+
+.hall-health-team, .hall-health-value {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.hall-health-team {
+    height: 18px;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-font-style: bold;
+}
+
+.hall-health-track {
+    flex-grow: 1;
+    background-color: #1c1511;
+    border-width: 1px;
+    border-color: #966c46;
+    overflow: hidden;
+}
+
+.hall-health-fill, .hall-health-value {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.hall-health-fill { width: 0; }
+.hall-health-value { right: 0; overflow: hidden; font-size: 13px; -unity-font-style: bold; text-shadow: 0 1px 2px #21140a; }
+.hall-health-clock {
+    width: 64px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    font-size: 17px;
+    color: #ffe6b6;
+}
+
+.network-latency {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding: 3px 8px;
+    font-size: 14px;
+    color: #fff0d6;
+    text-shadow: 0 1px 2px black;
+    background-image: url("Art/Interface/hewn-wood-hud.png");
+    -unity-slice-left: 13;
+    -unity-slice-right: 13;
+    -unity-slice-top: 12;
+    -unity-slice-bottom: 12;
+}
+
+.army-corps, .army-class-filter, .training-cost, .tutorial-mission, .practice-debug, .battle-skill-tooltip {
+    background-image: url("Art/Interface/hewn-wood-hud.png");
+    -unity-slice-left: 13;
+    -unity-slice-right: 13;
+    -unity-slice-top: 12;
+    -unity-slice-bottom: 12;
+    -unity-background-image-tint-color: #b8a18c;
+}
 .army-corps {
     position: absolute;
     flex-direction: row;
-    padding: 3px;
-    background-color: #38281e;
-    background-image: url("Art/Interface/hewn-wood-hud.png");
-    background-size: 100% 100%;
+    padding: 5px;
 }
 .army-corps .filter-button {
     min-width: 89px;
@@ -27,49 +118,51 @@
     bottom: 48px;
     left: 31%;
     right: 21%;
-    background-color: rgba(39, 29, 20, 0.96);
-    background-image: url("Art/Interface/hewn-wood-hud.png");
-    background-size: 100% 100%;
-    border-width: 2px;
-    border-color: rgb(139, 102, 61);
-    padding: 6px 10px;
+    padding: 8px 10px;
 }
 .filter-title {
     font-size: 13px;
-    color: rgb(242, 222, 179);
+    color: #ffe6b6;
+    -unity-font-style: bold;
+    margin: 0 0 3px;
     -unity-text-align: middle-center;
 }
-.filter-row { flex-direction: row; justify-content: center; }
+.filter-row { flex-direction: row; flex-wrap: wrap; justify-content: center; }
 .filter-button {
     flex-grow: 1;
-    font-size: 12px;
-    color: rgb(249, 233, 198);
-    background-color: rgb(76, 57, 36);
+    font-size: 13px;
+    color: #f6e8cf;
+    background-color: transparent;
     background-image: url("Art/Interface/hewn-wood-button.png");
-    background-size: 100% 100%;
-    -unity-background-image-tint-color: #eee1cc;
+    -unity-slice-left: 10;
+    -unity-slice-right: 10;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-background-image-tint-color: #d1b69b;
     border-width: 1px;
     border-color: rgb(143, 105, 62);
     border-radius: 0;
     padding: 5px 4px;
     margin: 3px;
 }
-.filter-button:hover { -unity-background-image-tint-color: white; }
-.filter-button:active { -unity-background-image-tint-color: #d5b291; }
+.filter-button:hover { -unity-background-image-tint-color: #ffe6c4; }
+.filter-button:focus { border-color: #f4d294; }
+.filter-button:active { -unity-background-image-tint-color: #b99470; }
 .filter-button:disabled { opacity: 0.4; }
 .training-cost {
     position: absolute;
     width: 300px;
     max-width: 96%;
+    padding: 8px 10px;
     -unity-text-align: middle-center;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
 }
-.training-cost-title { font-size: 17px; color: rgb(255, 241, 210); }
+.training-cost-title { margin: 0 0 4px; font-size: 17px; color: #ffe6b6; -unity-font-style: bold; white-space: normal; }
 .training-queue { font-size: 14px; color: rgb(240, 230, 208); white-space: normal; }
 .training-cost-total { flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 3px; }
-.training-cost-item { flex-direction: row; align-items: center; margin: 0 5px; font-size: 15px; }
+.training-cost-item { flex-direction: row; align-items: center; margin: 2px; padding: 0 4px; background-color: #2b2019; font-size: 15px; }
 .training-cost-icon { width: 20px; height: 20px; background-size: contain; background-repeat: no-repeat; background-position: center; }
-.training-cost-detail { font-size: 13px; white-space: normal; color: rgb(255, 120, 108); }
+.training-cost-detail { font-size: 13px; white-space: normal; color: #ffb49e; }
 
 .tutorial-mission {
     position: absolute;
@@ -80,11 +173,6 @@
     flex-direction: row;
     align-items: center;
     padding: 9px 12px;
-    background-color: #38281e;
-    background-image: url("Art/Interface/hewn-wood-hud.png");
-    background-size: 100% 100%;
-    border-left-width: 3px;
-    border-left-color: #c6a272;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
 }
 .tutorial-mission-icon {
@@ -98,7 +186,7 @@
 }
 .tutorial-mission-copy { flex-grow: 1; min-width: 0; }
 .tutorial-mission-step { margin: 0; padding: 0; font-size: 12px; color: #e4bb7e; }
-.tutorial-mission-title { margin: 2px 0; padding: 0; font-size: 18px; color: #fff4dc; white-space: normal; }
+.tutorial-mission-title { margin: 2px 0; padding: 0; font-size: 18px; color: #ffe6b6; -unity-font-style: bold; white-space: normal; }
 .tutorial-mission-hint { margin: 0; padding: 0; font-size: 13px; color: #f0e2cc; white-space: normal; }
 
 .practice-debug {
@@ -110,16 +198,15 @@
     max-width: 36%;
     max-height: 530px;
     padding: 10px 12px;
-    background-color: #38281e;
-    background-image: url("Art/Interface/hewn-wood-hud.png");
-    background-size: 100% 100%;
-    border-left-width: 3px;
-    border-left-color: #c6a272;
 }
 .practice-debug-title { margin: 0; color: #ffebc2; font-size: 17px; -unity-font-style: bold; }
 .practice-debug-header { flex-direction: row; align-items: center; justify-content: space-between; }
 .practice-debug-status { margin: 3px 0 6px; min-height: 28px; color: #eccb97; font-size: 12px; white-space: normal; }
 .practice-debug-scroll { flex-grow: 1; min-height: 0; }
+.practice-debug .unity-scroll-view__vertical-scroller { width: 12px; background-color: #352419; }
+.practice-debug .unity-scroller__low-button, .practice-debug .unity-scroller__high-button { display: none; }
+.practice-debug .unity-scroller__slider .unity-base-slider__tracker { background-color: #352419; border-width: 0; }
+.practice-debug .unity-scroller__slider .unity-base-slider__dragger { background-color: #b08756; border-color: #5c3a24; }
 .practice-debug-row { flex-direction: row; align-items: stretch; }
 .practice-debug-label { margin: 5px 2px 1px; color: #edcca0; font-size: 12px; }
 .practice-debug-field { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; }
@@ -130,13 +217,18 @@
     padding: 2px 5px;
     color: #fff1d7;
     font-size: 13px;
-    background-color: #513b2a;
+    background-color: transparent;
     background-image: url("Art/Interface/hewn-wood-button.png");
-    background-size: 100% 100%;
+    -unity-slice-left: 10;
+    -unity-slice-right: 10;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-background-image-tint-color: #d1b69b;
     border-width: 0;
+    border-radius: 0;
     white-space: normal;
 }
-.practice-debug-button:hover { -unity-background-image-tint-color: #eed6a8; color: white; }
+.practice-debug-button:hover { -unity-background-image-tint-color: #ffe6c4; color: white; }
 .practice-debug-button.practice-debug-hide { margin: 0 0 0 4px; padding: 2px 9px; flex-shrink: 0; }
 .practice-debug-button.practice-debug-open { position: absolute; left: 18px; top: 91px; margin: 0; padding: 4px 10px; }
 .practice-debug-pair > .practice-debug-button { flex-grow: 1; flex-basis: 0; }
@@ -161,16 +253,8 @@
     width: 326px;
     max-width: 86%;
     padding: 9px 12px;
-    background-color: rgba(43, 33, 26, 0.98);
-    background-image: url("Art/Interface/hewn-wood-hud.png");
-    background-size: 100% 100%;
-    border-width: 1px;
-    border-top-color: #a58758;
-    border-left-color: #a58758;
-    border-right-color: #58402c;
-    border-bottom-color: #58402c;
 }
-.battle-skill-title { margin: 0 0 4px; font-size: 17px; color: #fff0cb; white-space: normal; }
+.battle-skill-title { margin: 0 0 5px; padding-bottom: 4px; border-bottom-width: 1px; border-bottom-color: #96714b; font-size: 17px; color: #ffe6b6; -unity-font-style: bold; white-space: normal; }
 .battle-skill-detail { margin: 0; font-size: 14px; color: #e4d6c3; white-space: normal; }
 
 .battle-status-strip {
@@ -228,8 +312,8 @@
     background-image: url("Art/Interface/hewn-wood-button.png");
     -unity-slice-left: 10;
     -unity-slice-right: 10;
-    -unity-slice-top: 8;
-    -unity-slice-bottom: 8;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
     -unity-background-image-tint-color: #c3a689;
     color: #fff1d7;
     text-shadow: 0 1px 2px #190f09;

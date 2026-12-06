@@ -10,7 +10,7 @@ public sealed partial class 전장규칙
         foreach (var 신청 in 훈련대기열[팀]) if (신청.주민.종류 == 대상종류.주민) 수++;
         return 수;
     }
-    public const int 시설시작칸 = 모닥불시작칸 + 2;
+    public const int 시설시작칸 = 모닥불시작칸 + 최대진영수;
     public const int 시설진영칸 = 24;
     public const int 브루저건설 = 7, 아처건설 = 8, 타워건설 = 9, 지뢰건설 = 10, 점프건설 = 11;
     public const int 채석장건설 = 13, 구리광산건설 = 14, 철광산건설 = 15, 미네랄채굴장건설 = 16;
@@ -29,6 +29,8 @@ public sealed partial class 전장규칙
     internal static bool 채굴시설건설인가(int 번호) => 번호 is >= 채석장건설 and <= 미네랄채굴장건설;
     internal static bool 채굴시설인가(대상종류 종류) => 종류 is >= 대상종류.채석장 and <= 대상종류.미네랄채굴장;
     public static int 시설시작(int 팀) => 시설시작칸 + 팀 * 시설진영칸;
+    public static int 신규훈련소번호(int 팀, int 종류, int 순번 = 0) =>
+        신규훈련소시작칸 + ((종류 - 철거인건설) * 최대진영수 + 팀) * 신규훈련소한도 + 순번;
     public static 대상종류 시설종류(int 번호) => 번호 switch {
         브루저건설 => 대상종류.브루저훈련소, 아처건설 => 대상종류.아처훈련소,
         타워건설 => 대상종류.아처타워, 지뢰건설 => 대상종류.지뢰,
@@ -43,7 +45,7 @@ public sealed partial class 전장규칙
         int 시작 = 종류 switch
         {
             천막건설 => 천막시작(팀),
-            철거인건설 or 방패병건설 => 신규훈련소시작칸 + ((종류 - 철거인건설) * 2 + 팀) * 신규훈련소한도,
+            철거인건설 or 방패병건설 => 신규훈련소번호(팀, 종류),
             _ when 채굴시설건설인가(종류) => 채굴시설시작(팀, 종류),
             _ => 시설시작(팀) + (종류 switch { 7 => 0, 8 => 2, 9 => 4, 10 => 8, _ => 16 })
         };

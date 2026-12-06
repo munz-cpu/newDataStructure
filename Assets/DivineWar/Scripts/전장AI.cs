@@ -49,9 +49,10 @@ public sealed partial class 전장규칙
         }
     }
 
-    readonly 진영AI상태[] 진영AI들 = { new(), new() };
+    readonly 진영AI상태[] 진영AI들 = { new(), new(), new(), new() };
 
-    bool AI조종중(int 팀) => 팀 == 0 ? 디버그자동플레이 : !디버그AI정지 && !디버그AI수동조종;
+    bool AI조종중(int 팀, bool 연습전) => (AI팀마스크 & (1 << 팀)) != 0
+        || 연습전 && (팀 == 0 ? 디버그자동플레이 : !디버그AI정지 && !디버그AI수동조종);
 
     void AI진행(int 팀, float 초)
     {
@@ -63,9 +64,18 @@ public sealed partial class 전장규칙
         Vector2 전방 = new(회관.위치.x == 길찾기.전장범위.center.x
             ? (팀 == 0 ? 1 : -1) : Mathf.Sign(길찾기.전장범위.center.x - 회관.위치.x), 0);
         AI탐사기록(팀, 판단);
-        var 상대회관 = 상태.대상들[회관번호(1 - 팀)];
-        if (AI시야안(상대회관.위치))
-            판단.발견한적회관 = 상대회관.생존 ? 상대회관.위치 : null;
+        Vector2? 발견한적회관 = null;
+        float 최단거리 = float.PositiveInfinity;
+        for (int 상대 = 0; 상대 < 상태.진영들.Length; 상대++)
+        {
+            if (상대 == 팀 || !진영생존(상태, 상대)) continue;
+            var 위치 = 상태.대상들[회관번호(상대)].위치;
+            float 거리 = (위치 - 회관.위치).sqrMagnitude;
+            if (거리 >= 최단거리 || (판단.발견한적회관 != 위치 && !AI시야안(위치))) continue;
+            발견한적회관 = 위치;
+            최단거리 = 거리;
+        }
+        판단.발견한적회관 = 발견한적회관;
         int 침입자 = 적군탐색(팀, 회관.위치, 10, 전투유닛만: true);
         Vector2 수비지 = AI이동자리(회관.위치, 회관.위치 + 전방 * 2);
         AI정찰지휘(팀, 판단, 회관.위치, 수비지, 전방);
@@ -525,11 +535,11 @@ public sealed partial class 전장규칙
     {
         int 표적 = -1;
         float 거리 = 사거리 * 사거리;
-        for (int i = 왕번호(1 - 팀); i < 왕번호(1 - 팀) + 진영칸; i++)
+        for (int i = 0; i < 진영칸 * 상태.진영들.Length; i++)
         {
             var 대상 = 상태.대상들[i];
             if (대상 is not { 생존: true, 건물: false, 연습허수아비: false }
-                || 전투유닛만 && 대상.종류 == 대상종류.주민) continue;
+                || 대상.팀 == 팀 || 전투유닛만 && 대상.종류 == 대상종류.주민) continue;
             float 후보 = (대상.위치 - 위치).sqrMagnitude;
             if (후보 >= 거리 || !AI시야안(대상.위치) || !표적보임(팀, 대상)) continue;
             거리 = 후보;
@@ -547,7 +557,7 @@ public sealed partial class 전장규칙
         for (int i = 0; i < 상태.대상들.Length; i++)
         {
             var 적 = 상태.대상들[i];
-            if (적 is not { 생존: true, 연습허수아비: false } || 적.팀 != 1 - 유닛.팀) continue;
+            if (적 is not { 생존: true, 연습허수아비: false } || 적.팀 == 유닛.팀 || 적.종류 == 대상종류.시련보스) continue;
             float 거리 = (적.위치 - 유닛.위치).sqrMagnitude;
             if (거리 > 탐지거리제곱) continue;
             int 순위 = 가까운순 ? 0 : 적.종류 switch

@@ -17,6 +17,7 @@ sealed class 전장안개 : IDisposable
     readonly 전장지형 지형;
     readonly int 너비, 높이;
     readonly Color32[] 픽셀, 지도픽셀, 지형색;
+    readonly byte[] 수면농도;
     readonly bool[] 탐사한칸, 바다칸;
     readonly List<(int 번호, float 시작시간)> 걷히는칸 = new();
     readonly Material 재질;
@@ -43,21 +44,23 @@ sealed class 전장안개 : IDisposable
             filterMode = FilterMode.Point,
             wrapMode = TextureWrapMode.Clamp
         };
-        탐사지도.SetPixels32(픽셀);
-        탐사지도.Apply();
-
         지도픽셀 = new Color32[픽셀.Length];
         지형색 = new Color32[픽셀.Length];
+        수면농도 = new byte[픽셀.Length];
         바다칸 = new bool[픽셀.Length];
         for (int y = 0; y < 높이; y++)
         for (int x = 0; x < 너비; x++)
         {
             int 번호 = y * 너비 + x;
             var 위치 = 전장범위.min + new Vector2(x + .5f, y + .5f) / 칸밀도;
-            지형색[번호] = 지형.지도색(위치);
-            바다칸[번호] = 지형.바다인가(위치);
-            지도픽셀[번호] = 바다칸[번호] ? 지형색[번호] : 지도미탐사;
+            수면농도[번호] = 지형.해안수면농도(위치);
+            바다칸[번호] = 수면농도[번호] >= 128;
+            지형색[번호] = 지형.바다인가(위치) ? 전장지형.미니맵해변색 : 지형.지도색(위치);
+            if (바다칸[번호]) 픽셀[번호].a = 0;
+            지도픽셀[번호] = 지도색(번호, 255);
         }
+        탐사지도.SetPixels32(픽셀);
+        탐사지도.Apply();
         전장지도 = new Texture2D(너비, 높이, TextureFormat.RGBA32, false)
         {
             name = "전장 미니맵",
@@ -85,6 +88,9 @@ sealed class 전장안개 : IDisposable
     }
 
     public bool 보이기 { set => 안개그림.enabled = value; }
+
+    Color32 지도색(int 번호, byte 안개량) =>
+        Color32.Lerp(Color32.Lerp(지형색[번호], 지도미탐사, 안개량 / 255f), 전장지형.미니맵바다색, 수면농도[번호] / 255f);
 
     public bool 탐사됨(Vector2 위치)
     {
@@ -117,7 +123,7 @@ sealed class 전장안개 : IDisposable
             {
                 int 번호 = y * 너비 + x;
                 var 차이 = new Vector2(x + .5f, y + .5f) - 중심;
-                if (탐사한칸[번호] || 차이.sqrMagnitude > 반경 * 반경) continue;
+                if (바다칸[번호] || 탐사한칸[번호] || 차이.sqrMagnitude > 반경 * 반경) continue;
                 탐사한칸[번호] = true;
                 걷히는칸.Add((번호, 현재시간));
                 변경 = true;
@@ -142,7 +148,7 @@ sealed class 전장안개 : IDisposable
                 int 번호 = y * 너비 + x;
                 var 위치 = 전장범위.min + new Vector2(x + .5f, y + .5f) / 칸밀도;
                 지형색[번호] = 지형.지도색(위치);
-                지도픽셀[번호] = Color32.Lerp(지형색[번호], 지도미탐사, 픽셀[번호].a / 255f);
+                지도픽셀[번호] = 지도색(번호, 픽셀[번호].a);
             }
         }
         전장지도.SetPixels32(지도픽셀);
@@ -153,14 +159,14 @@ sealed class 전장안개 : IDisposable
     {
         for (int i = 0; i < 픽셀.Length; i++)
         {
-            if (픽셀[i].g == 시야.그늘(i)) continue;
+            if (바다칸[i] || 픽셀[i].g == 시야.그늘(i)) continue;
 
             float 진행 = Mathf.SmoothStep(0, 1, (현재시간 - 그늘변경시각) / 그늘전환시간);
             // Preserve the currently displayed value when a new sight update interrupts a fade.
             for (int 번호 = 0; 번호 < 픽셀.Length; 번호++)
             {
                 픽셀[번호].r = (byte)Mathf.RoundToInt(Mathf.LerpUnclamped(픽셀[번호].r, 픽셀[번호].g, 진행));
-                픽셀[번호].g = 시야.그늘(번호);
+                픽셀[번호].g = 바다칸[번호] ? (byte)0 : 시야.그늘(번호);
             }
             그늘변경시각 = 현재시간;
             그늘픽셀변경 = true;
@@ -179,8 +185,7 @@ sealed class 전장안개 : IDisposable
             byte 불투명도 = (byte)Mathf.RoundToInt(Mathf.SmoothStep(255, 0, 진행률));
             if (픽셀[번호].a == 불투명도) continue;
             픽셀[번호].a = 불투명도;
-            if (!바다칸[번호])
-                지도픽셀[번호] = Color32.Lerp(지형색[번호], 지도미탐사, 불투명도 / 255f);
+            if (!바다칸[번호]) 지도픽셀[번호] = 지도색(번호, 불투명도);
             변경 = true;
         }
 

@@ -2,6 +2,37 @@
     <Style src="project://database/Assets/DivineWar/food-inventory.uss" />
     <Style src="project://database/Assets/DivineWar/interaction-hints.uss" />
     <ui:VisualElement name="draw" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; display: none;" />
+    <ui:VisualElement name="multiplayer-hall-health" class="hall-health-row" picking-mode="Ignore" style="display: none;">
+        <ui:VisualElement name="hall-health-0" class="hall-health-card" picking-mode="Ignore">
+            <ui:Label class="hall-health-team" picking-mode="Ignore" />
+            <ui:VisualElement class="hall-health-track" picking-mode="Ignore">
+                <ui:VisualElement class="hall-health-fill" picking-mode="Ignore" />
+                <ui:Label class="hall-health-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="hall-health-1" class="hall-health-card" picking-mode="Ignore">
+            <ui:Label class="hall-health-team" picking-mode="Ignore" />
+            <ui:VisualElement class="hall-health-track" picking-mode="Ignore">
+                <ui:VisualElement class="hall-health-fill" picking-mode="Ignore" />
+                <ui:Label class="hall-health-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="hall-health-2" class="hall-health-card" picking-mode="Ignore">
+            <ui:Label class="hall-health-team" picking-mode="Ignore" />
+            <ui:VisualElement class="hall-health-track" picking-mode="Ignore">
+                <ui:VisualElement class="hall-health-fill" picking-mode="Ignore" />
+                <ui:Label class="hall-health-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="hall-health-3" class="hall-health-card" picking-mode="Ignore">
+            <ui:Label class="hall-health-team" picking-mode="Ignore" />
+            <ui:VisualElement class="hall-health-track" picking-mode="Ignore">
+                <ui:VisualElement class="hall-health-fill" picking-mode="Ignore" />
+                <ui:Label class="hall-health-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="hall-health-clock" class="hall-health-clock" picking-mode="Ignore" />
+    </ui:VisualElement>
     <ui:VisualElement name="building-tabs" class="building-tabs" picking-mode="Ignore">
         <ui:Button text="전체" />
         <ui:Button text="유틸" />
@@ -15,11 +46,15 @@
             <ui:Label name="respawn-countdown" picking-mode="Ignore" style="font-size: 24px; color: rgb(255, 240, 213); background-color: rgba(32, 22, 22, 0.91); padding-left: 18px; padding-right: 18px; padding-top: 3px; padding-bottom: 3px;" />
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement name="minimap" style="position: absolute; overflow: hidden; display: none; background-color: #271b14; background-size: 100% 100%;" />
+    <ui:VisualElement name="minimap-frame" style="position: absolute; overflow: hidden; display: none;">
+        <ui:VisualElement name="minimap" style="position: absolute; overflow: hidden; background-size: 100% 100%;" />
+    </ui:VisualElement>
     <ui:Label name="king-name-0" picking-mode="Ignore" style="display: none; position: absolute; width: 220px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 15px; text-shadow: 0 2px 2px black;" />
     <ui:Label name="king-name-1" picking-mode="Ignore" style="display: none; position: absolute; width: 220px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 15px; text-shadow: 0 2px 2px black;" />
+    <ui:Label name="king-name-2" picking-mode="Ignore" style="display: none; position: absolute; width: 220px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 15px; text-shadow: 0 2px 2px black;" />
+    <ui:Label name="king-name-3" picking-mode="Ignore" style="display: none; position: absolute; width: 220px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 15px; text-shadow: 0 2px 2px black;" />
     <ui:Label name="minimap-coordinates" picking-mode="Ignore" style="position: absolute; height: 20px; -unity-text-align: middle-center; font-size: 13px; color: white; text-shadow: 0 1px 2px black;" />
-    <ui:Label name="kill-feed" picking-mode="Ignore" style="display: none; position: absolute; right: 12px; top: 84px; min-width: 120px; padding: 5px 9px; -unity-text-align: upper-right; font-size: 14px; color: #fff0d6; background-color: rgba(39, 27, 20, 0.86);" />
+    <ui:Label name="network-latency" class="network-latency" picking-mode="Ignore" />
     <ui:VisualElement name="battle-status-strip" class="battle-status-strip" picking-mode="Ignore" style="display: none;">
         <ui:VisualElement name="status-skill-1" class="battle-status-slot" style="display: none;">
             <ui:VisualElement class="battle-status-icon" picking-mode="Ignore" />
@@ -147,7 +182,7 @@
         </ui:ScrollView>
     </ui:VisualElement>
     <ui:VisualElement picking-mode="Ignore" style="position: absolute; left: 4%; right: 4%; top: 62%; align-items: center;">
-        <ui:Label name="army-selection-hint" text="[Z] 주민 · [X] 병사 · [C] 브루저 · [V] 아처" picking-mode="Ignore" style="display: none; font-size: 20px; color: rgb(255, 235, 187); -unity-text-align: middle-center; white-space: normal; background-color: rgba(39, 29, 20, 0.92); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-left-color: rgb(126, 91, 53); border-right-color: rgb(126, 91, 53); border-top-color: rgb(159, 119, 74); border-bottom-color: rgb(81, 57, 34); padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px;" />
+        <ui:Label name="army-selection-hint" text="[Z] 주민 · [X] 병사 · [C] 브루저 · [V] 아처 · [N] 철거인 · [M] 방패병" picking-mode="Ignore" style="display: none; max-width: 100%; font-size: 20px; color: rgb(255, 235, 187); -unity-text-align: middle-center; white-space: normal; background-color: rgba(39, 29, 20, 0.92); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-left-color: rgb(126, 91, 53); border-right-color: rgb(126, 91, 53); border-top-color: rgb(159, 119, 74); border-bottom-color: rgb(81, 57, 34); padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px;" />
     </ui:VisualElement>
     <ui:VisualElement name="army-corps" class="army-corps" style="display: none;">
         <ui:Button name="corps-1" text="군단 · 0" class="filter-button" tooltip="선택한 병사를 제 1군단에 편입합니다. 1 키로 제 1군단을 선택합니다.">
@@ -170,6 +205,8 @@
             <ui:Button name="select-regular" text="병사 [X]" class="filter-button" />
             <ui:Button name="select-bruiser" text="브루저 [C]" class="filter-button" />
             <ui:Button name="select-archer" text="아처 [V]" class="filter-button" />
+            <ui:Button name="select-demolisher" text="철거인 [N]" class="filter-button" />
+            <ui:Button name="select-shieldbearer" text="방패병 [M]" class="filter-button" />
             <ui:Button name="restore-selection" text="선택 복원" class="filter-button" />
         </ui:VisualElement>
     </ui:VisualElement>
@@ -200,49 +237,52 @@
         </ui:VisualElement>
         <ui:Label name="training-cost-detail" class="training-cost-detail" picking-mode="Ignore" />
     </ui:VisualElement>
-    <ui:Button name="food-toggle" text="인벤토리 [I]" class="food-toggle" style="display: none;" />
-    <ui:VisualElement name="food-panel" class="food-panel" style="display: none;">
-        <ui:Label text="고기 인벤토리" class="food-title" />
-        <ui:VisualElement class="food-row">
-            <ui:VisualElement name="food-icon-0" class="food-icon" picking-mode="Ignore" />
-            <ui:VisualElement class="food-description" picking-mode="Ignore">
-                <ui:Label text="날돼지고기" class="food-name" />
-                <ui:Label name="food-recovery-0" class="food-detail" />
+    <ui:VisualElement name="battle-right-stack" class="battle-right-stack" picking-mode="Ignore">
+        <ui:Button name="food-toggle" text="인벤토리 [I]" class="food-toggle" style="display: none;" />
+        <ui:VisualElement name="food-panel" class="food-panel" style="display: none;">
+            <ui:Label text="고기 인벤토리" class="food-title" />
+            <ui:VisualElement class="food-row">
+                <ui:VisualElement name="food-icon-0" class="food-icon" picking-mode="Ignore" />
+                <ui:VisualElement class="food-description" picking-mode="Ignore">
+                    <ui:Label text="날돼지고기" class="food-name" />
+                    <ui:Label name="food-recovery-0" class="food-detail" />
+                </ui:VisualElement>
+                <ui:Label name="food-count-0" class="food-count" text="0" />
+                <ui:Button name="food-cook-0" text="굽기" class="food-small-button" />
+                <ui:Button name="food-use-0" text="사용" class="food-small-button" />
             </ui:VisualElement>
-            <ui:Label name="food-count-0" class="food-count" text="0" />
-            <ui:Button name="food-cook-0" text="굽기" class="food-small-button" />
-            <ui:Button name="food-use-0" text="사용" class="food-small-button" />
-        </ui:VisualElement>
-        <ui:VisualElement class="food-row">
-            <ui:VisualElement name="food-icon-1" class="food-icon" picking-mode="Ignore" />
-            <ui:VisualElement class="food-description" picking-mode="Ignore">
-                <ui:Label text="날닭고기" class="food-name" />
-                <ui:Label name="food-recovery-1" class="food-detail" />
+            <ui:VisualElement class="food-row">
+                <ui:VisualElement name="food-icon-1" class="food-icon" picking-mode="Ignore" />
+                <ui:VisualElement class="food-description" picking-mode="Ignore">
+                    <ui:Label text="날닭고기" class="food-name" />
+                    <ui:Label name="food-recovery-1" class="food-detail" />
+                </ui:VisualElement>
+                <ui:Label name="food-count-1" class="food-count" text="0" />
+                <ui:Button name="food-cook-1" text="굽기" class="food-small-button" />
+                <ui:Button name="food-use-1" text="사용" class="food-small-button" />
             </ui:VisualElement>
-            <ui:Label name="food-count-1" class="food-count" text="0" />
-            <ui:Button name="food-cook-1" text="굽기" class="food-small-button" />
-            <ui:Button name="food-use-1" text="사용" class="food-small-button" />
-        </ui:VisualElement>
-        <ui:VisualElement class="food-row">
-            <ui:VisualElement name="food-icon-2" class="food-icon" picking-mode="Ignore" />
-            <ui:VisualElement class="food-description" picking-mode="Ignore">
-                <ui:Label text="익힌 돼지고기" class="food-name" />
-                <ui:Label name="food-recovery-2" class="food-detail" />
+            <ui:VisualElement class="food-row">
+                <ui:VisualElement name="food-icon-2" class="food-icon" picking-mode="Ignore" />
+                <ui:VisualElement class="food-description" picking-mode="Ignore">
+                    <ui:Label text="익힌 돼지고기" class="food-name" />
+                    <ui:Label name="food-recovery-2" class="food-detail" />
+                </ui:VisualElement>
+                <ui:Label name="food-count-2" class="food-count" text="0" />
+                <ui:VisualElement class="food-cook-space" picking-mode="Ignore" />
+                <ui:Button name="food-use-2" text="사용" class="food-small-button" />
             </ui:VisualElement>
-            <ui:Label name="food-count-2" class="food-count" text="0" />
-            <ui:VisualElement class="food-cook-space" picking-mode="Ignore" />
-            <ui:Button name="food-use-2" text="사용" class="food-small-button" />
-        </ui:VisualElement>
-        <ui:VisualElement class="food-row">
-            <ui:VisualElement name="food-icon-3" class="food-icon" picking-mode="Ignore" />
-            <ui:VisualElement class="food-description" picking-mode="Ignore">
-                <ui:Label text="익힌 닭고기" class="food-name" />
-                <ui:Label name="food-recovery-3" class="food-detail" />
+            <ui:VisualElement class="food-row">
+                <ui:VisualElement name="food-icon-3" class="food-icon" picking-mode="Ignore" />
+                <ui:VisualElement class="food-description" picking-mode="Ignore">
+                    <ui:Label text="익힌 닭고기" class="food-name" />
+                    <ui:Label name="food-recovery-3" class="food-detail" />
+                </ui:VisualElement>
+                <ui:Label name="food-count-3" class="food-count" text="0" />
+                <ui:VisualElement class="food-cook-space" picking-mode="Ignore" />
+                <ui:Button name="food-use-3" text="사용" class="food-small-button" />
             </ui:VisualElement>
-            <ui:Label name="food-count-3" class="food-count" text="0" />
-            <ui:VisualElement class="food-cook-space" picking-mode="Ignore" />
-            <ui:Button name="food-use-3" text="사용" class="food-small-button" />
+            <ui:Label name="food-status" text="완공된 아군 모닥불 근처에서 조리" class="food-detail food-status" />
         </ui:VisualElement>
-        <ui:Label name="food-status" text="완공된 아군 모닥불 근처에서 조리" class="food-detail food-status" />
+        <ui:Label name="kill-feed" class="kill-feed" picking-mode="Ignore" style="display: none;" />
     </ui:VisualElement>
 </ui:UXML>

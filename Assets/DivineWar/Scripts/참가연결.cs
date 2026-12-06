@@ -14,7 +14,8 @@ using UnityEngine;
 
 public sealed class 참가연결 : IDisposable
 {
-    const ushort 프로토콜 = 38;
+    const ushort 프로토콜 = 47;
+    internal const int 기본방인원 = 2;
     const string 버전키 = "divinewarProtocol";
     const string 명령채널 = "dw.command";
     const string 상태채널 = "dw.state";
@@ -33,7 +34,7 @@ public sealed class 참가연결 : IDisposable
     }
 
     readonly NetworkManager 관리자;
-    readonly 참가자[] 팀원 = new 참가자[2];
+    readonly 참가자[] 팀원;
     readonly Queue<(int 팀, string 내용)> 명령함 = new();
     ISession 세션;
     uint 받은순번;
@@ -45,10 +46,27 @@ public sealed class 참가연결 : IDisposable
     public bool 방주인 { get; }
     public bool 서버권한 => 전용서버 || 방주인;
     public int 원격팀시작 => 방주인 ? 1 : 0;
+    internal double 서버시각 => 관리자.ServerTime.Time;
+    public int 참가슬롯수 => 팀원.Length;
+    public int 열린자리수 { get; private set; }
     bool 전투시작됨;
     public ulong? 원격참가자번호(int 팀) => 팀원[팀]?.번호;
     public bool 원격참가자있음(int 팀) => 원격참가자번호(팀).HasValue;
-    public void 경기시작() => 전투시작됨 = true;
+    public void 경기시작()
+    {
+        명령함.Clear();
+        전투시작됨 = true;
+    }
+
+    public bool 자리수변경가능(int 인원) => 방주인 && !전투시작됨 && 인원 >= 기본방인원
+        && 인원 <= 팀원.Length && Array.FindIndex(팀원, 인원, 참가자 => 참가자 != null) < 0;
+
+    public bool 자리수변경(int 인원)
+    {
+        if (!자리수변경가능(인원)) return false;
+        열린자리수 = 인원;
+        return true;
+    }
 #if DIVINEWAR_LOCAL_QA
     const string 로컬코드 = "LOCALQA";
     public string 코드 => 로컬코드;
@@ -57,9 +75,24 @@ public sealed class 참가연결 : IDisposable
 #endif
     public string 오류 { get; private set; }
     bool 통신중 => !닫힘 && 오류 == null && 관리자 && 관리자.IsListening;
-    public bool 연결됨 => 통신중 && (서버권한
-        ? (방주인 || 팀원[0] != null) && 팀원[1] != null
-        : 서버접속);
+    public bool 연결됨 => 통신중 && (서버권한 ? Array.Exists(팀원, 참가자 => 참가자 != null) : 서버접속);
+
+    internal ulong? 왕복지연밀리초()
+    {
+        if (!연결됨) return null;
+        var 전송 = 관리자.NetworkConfig.NetworkTransport;
+        if (!서버권한)
+        {
+            ulong 지연 = 전송.GetCurrentRtt(NetworkManager.ServerClientId);
+            return 지연 > 0 ? 지연 : null;
+        }
+
+        ulong 최대지연 = 0;
+        foreach (var 원격 in 팀원)
+            if (원격 != null)
+                최대지연 = Math.Max(최대지연, 전송.GetCurrentRtt(원격.번호));
+        return 최대지연 > 0 ? 최대지연 : null;
+    }
 
     public bool 상태전송가능
     {
@@ -67,13 +100,15 @@ public sealed class 참가연결 : IDisposable
         {
             if (!서버권한 || !연결됨) return false;
             bool 보낼수있음 = false;
-            foreach (var 참가자 in 팀원)
+            for (int 팀 = 원격팀시작; 팀 < 팀원.Length; 팀++)
             {
+                var 참가자 = 팀원[팀];
                 if (참가자 == null) continue;
                 if (참가자.보낸순번 != 참가자.확인순번 && Time.realtimeSinceStartup - 참가자.마지막확인 > 20f)
                 {
-                    오류 = "참가자의 전장 수신 응답이 없습니다.";
-                    return false;
+                    참가자해제(팀);
+                    관리자.DisconnectClient(참가자.번호);
+                    continue;
                 }
                 보낼수있음 |= 참가자.송신가능;
             }
@@ -86,6 +121,14 @@ public sealed class 참가연결 : IDisposable
         this.관리자 = 관리자;
         this.전용서버 = 전용서버;
         this.방주인 = 방주인;
+        int 슬롯수 = 전장규칙.최대진영수;
+        if (전용서버)
+        {
+            var 설정 = Environment.GetEnvironmentVariable("DIVINEWAR_DEDICATED_PLAYERS");
+            슬롯수 = int.TryParse(설정, out int 인원) && 인원 is >= 2 and <= 전장규칙.최대진영수 ? 인원 : 2;
+        }
+        팀원 = new 참가자[슬롯수];
+        열린자리수 = 방주인 ? 기본방인원 : 슬롯수;
         관리자.NetworkConfig.ProtocolVersion = 프로토콜;
         관리자.OnClientStarted += 통신등록;
         관리자.OnClientConnectedCallback += 접속;
@@ -141,7 +184,7 @@ public sealed class 참가연결 : IDisposable
             {
                 var 옵션 = new SessionOptions
                 {
-                    MaxPlayers = 연결.방주인 ? 2 : 3,
+                    MaxPlayers = 연결.방주인 ? 전장규칙.최대진영수 : 연결.참가슬롯수 + 1,
                     IsPrivate = true,
                     SessionProperties = new Dictionary<string, SessionProperty>
                     {
@@ -154,7 +197,7 @@ public sealed class 참가연결 : IDisposable
             {
                 연결.세션 = await MultiplayerService.Instance.JoinSessionByCodeAsync(코드,
                     new JoinSessionOptions().WithNetworkOptions(네트워크));
-                if (연결.세션.MaxPlayers is not (2 or 3) || !연결.세션.IsPrivate ||
+                if (연결.세션.MaxPlayers is < 3 or > 전장규칙.최대진영수 + 1 || !연결.세션.IsPrivate ||
                     !연결.세션.Properties.TryGetValue(버전키, out var 버전) || 버전.Value != 프로토콜.ToString())
                     throw new InvalidOperationException("상대와 게임 버전이 다릅니다.");
             }
@@ -207,9 +250,9 @@ public sealed class 참가연결 : IDisposable
         if (서버권한)
         {
             if (번호 == NetworkManager.ServerClientId || 팀찾기(번호) >= 0) return;
-            int 팀 = Array.FindIndex(팀원, 원격팀시작, 참가자 => 참가자 == null);
+            int 팀 = Array.FindIndex(팀원, 원격팀시작, 열린자리수 - 원격팀시작, 참가자 => 참가자 == null);
             if (팀 >= 0 && 오류 == null && !전투시작됨) 팀원[팀] = new 참가자 { 번호 = 번호, 마지막확인 = Time.realtimeSinceStartup };
-            else 관리자.DisconnectClient(번호);
+            else 관리자.DisconnectClient(번호, 전투시작됨 ? "이미 시작된 경기입니다." : "열린 플레이어 자리가 없습니다.");
         }
         else if (번호 == 관리자.LocalClientId) 서버접속 = true;
     }
@@ -226,13 +269,25 @@ public sealed class 참가연결 : IDisposable
         if (!서버권한)
         {
             // 다른 참가자의 알림과 내 서버 연결 종료를 구분한다.
-            if (번호 == 관리자.LocalClientId || 번호 == NetworkManager.ServerClientId) 중단();
+            if (번호 == 관리자.LocalClientId || 번호 == NetworkManager.ServerClientId)
+            {
+                var 이유 = 관리자.DisconnectReason;
+                if (이유 is "이미 시작된 경기입니다." or "열린 플레이어 자리가 없습니다.") 오류 ??= 이유;
+                중단();
+            }
         }
-        else if (팀찾기(번호) is int 팀 && 팀 >= 0)
+        else if (팀찾기(번호) is int 팀 && 팀 >= 0) 참가자해제(팀);
+    }
+
+    void 참가자해제(int 팀)
+    {
+        팀원[팀] = null;
+        for (int 남은명령 = 명령함.Count; 남은명령 > 0; 남은명령--)
         {
-            팀원[팀] = null;
-            if (전투시작됨) 중단();
+            var 명령 = 명령함.Dequeue();
+            if (명령.팀 != 팀) 명령함.Enqueue(명령);
         }
+        if (전투시작됨) 명령함.Enqueue((팀, "D"));
     }
 
     void 서버변경(string _) => 중단();
@@ -281,7 +336,7 @@ public sealed class 참가연결 : IDisposable
         try
         {
             string 문장 = 인코딩.GetString(바이트);
-            if (문장[0] != 'S') 명령함.Enqueue((팀, 문장));
+            if (문장[0] != 'S' && 문장 != "D") 명령함.Enqueue((팀, 문장));
         }
         catch (DecoderFallbackException) { 오류 = "명령의 문자 형식이 잘못되었습니다."; }
     }

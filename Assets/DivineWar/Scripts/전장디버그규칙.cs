@@ -8,8 +8,8 @@ public sealed partial class 전장규칙
     internal bool 디버그AI정지 { get; set; }
     internal bool 디버그AI수동조종 { get; set; }
     internal bool 디버그자동플레이 { get; private set; }
-    readonly bool[] 디버그무적팀 = new bool[2];
-    readonly bool[] 디버그즉시훈련팀 = new bool[2];
+    readonly bool[] 디버그무적팀 = new bool[최대진영수];
+    readonly bool[] 디버그즉시훈련팀 = new bool[최대진영수];
 
     bool 디버그조작가능(int 팀) => 디버그연습전 && 상태.승자 < 0 && (uint)팀 < 2;
 

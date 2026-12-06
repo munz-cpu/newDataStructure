@@ -18,7 +18,7 @@ public sealed partial class 전장규칙
 
     public static bool 건설영역안(전장상태 상태, int 팀, Vector2 위치)
     {
-        if (상태 == null || (uint)팀 >= 2 || !float.IsFinite(위치.x) || !float.IsFinite(위치.y)) return false;
+        if (상태 == null || !진영생존(상태, 팀) || !float.IsFinite(위치.x) || !float.IsFinite(위치.y)) return false;
         if (상태.대상들[회관번호(팀)] is { 생존: true } 회관 && (회관.위치 - 위치).sqrMagnitude <= 건설반경 * 건설반경) return true;
         for (int i = 깃발시작칸 + 팀 * 깃발제한; i < 깃발시작칸 + (팀 + 1) * 깃발제한; i++)
             if (상태.대상들[i] is { 생존: true, 종류: 대상종류.깃발, 완공대기: <= 0 } 깃발 && 깃발.팀 == 팀

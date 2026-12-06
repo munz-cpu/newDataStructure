@@ -355,6 +355,7 @@ public sealed partial class 전장규칙
         지대진행중 = true;
         for (int z = 상태.지대들.Count - 1; z >= 0; z--) {
             var 지대 = 상태.지대들[z]; var 왕 = 상태.대상들[왕번호(지대.팀)];
+            if (!진영생존(상태, 지대.팀)) { 상태.지대들.RemoveAt(z); continue; }
             if (지대.종류 == 지대종류.화살비)
             {
                 if (화살비진행(지대, 초)) 상태.지대들.RemoveAt(z);
@@ -517,10 +518,10 @@ public sealed partial class 전장규칙
 
     internal const float 수풀시야반경 = 2.5f;
 
-    bool 수풀안(Vector2 위치) => 길찾기.지형?.은신지형인가(위치) == true || 기술수풀안(상태, 위치);
+    bool 수풀안(Vector2 위치) => 수풀은신안(상태, 길찾기.지형, 위치);
 
     internal static bool 수풀은신안(전장상태 상태, 전장지형 지형, Vector2 위치) =>
-        지형?.수풀인가(위치) == true || 기술수풀안(상태, 위치);
+        지형?.은신지형인가(위치) == true || 기술수풀안(상태, 위치);
 
     static bool 기술수풀안(전장상태 상태, Vector2 위치)
     {
@@ -532,7 +533,7 @@ public sealed partial class 전장규칙
     internal static Vector2? 수풀시야중심(전장상태 상태, 전장지형 지형, int 팀)
     {
         var 왕 = 상태.대상들[왕번호(팀)];
-        return 왕 is { 생존: true } && (지형?.수풀인가(왕.위치) == true || 기술수풀안(상태, 왕.위치))
+        return 왕 is { 생존: true } && 수풀은신안(상태, 지형, 왕.위치)
             ? 왕.위치 : null;
     }
 

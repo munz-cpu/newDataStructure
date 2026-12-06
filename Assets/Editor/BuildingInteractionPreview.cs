@@ -52,11 +52,13 @@ public static class BuildingInteractionPreview
         Place(30,대상종류.병사,p+new Vector2(0,-3),105);
         Place(31,대상종류.병사,p+new Vector2(1,-2),165).병과=병과.브루저;
         Place(32,대상종류.병사,p+new Vector2(2,-2),125).병과=병과.아처;
+        Place(33,대상종류.병사,p+new Vector2(-1,-3),65).병과=병과.철거인;
+        Place(34,대상종류.병사,p+new Vector2(1,-3),420).병과=병과.방패병;
         typeof(전장규칙).GetProperty("디버그AI정지",Private).SetValue(rules,true);
         Set(game,"자동추적",false);Set(game,"배치",-1);
         Set(game,"일시정지",true);
         Call(game,"건축목록표시",false);
-        var selected=(HashSet<int>)Field(game,"선택부대");selected.Clear();selected.UnionWith(new[]{6,7,30,31,32});
+        var selected=(HashSet<int>)Field(game,"선택부대");selected.Clear();selected.UnionWith(new[]{6,7,30,31,32,33,34});
         Call(game,"선택훈련안내갱신");
         // Invoke the actual Clickable callback list, which also backs pointer and keyboard clicks.
         void Submit(string name)
@@ -71,7 +73,9 @@ public static class BuildingInteractionPreview
         Submit("select-bruiser");Require(selected.SetEquals(new[]{31}),"Bruiser UI filter failed");
         Submit("select-archer");Require(selected.SetEquals(new[]{32}),"Archer UI switch failed");
         Submit("select-regular");Require(selected.SetEquals(new[]{30}),"Regular soldier UI filter failed");
-        Submit("restore-selection");Require(selected.SetEquals(new[]{6,7,30,31,32}),"Selection restore failed");
+        Submit("select-demolisher");Require(selected.SetEquals(new[]{33}),"Demolisher UI filter failed");
+        Submit("select-shieldbearer");Require(selected.SetEquals(new[]{34}),"Shieldbearer UI filter failed");
+        Submit("restore-selection");Require(selected.SetEquals(new[]{6,7,30,31,32,33,34}),"Selection restore failed");
         var camera=(Camera)Field(game,"전장카메라");camera.transform.position=new Vector3(p.x,p.y-1,camera.transform.position.z);
         Call(game,"탐사갱신");Call(game,"장면반영",.05f);Call(game,"선택훈련안내갱신");
         var pixel=camera.WorldToScreenPoint(p+Vector2.up*.5f);
@@ -174,8 +178,8 @@ public static class BuildingInteractionPreview
         var keyboard=InputSystem.AddDevice<Keyboard>();
         try
         {
-            var keys=new[]{Key.Z,Key.X,Key.C,Key.V};
-            int[][] expected={new[]{6,7},new[]{30},new[]{31},new[]{32}};
+            var keys=new[]{Key.Z,Key.X,Key.C,Key.V,Key.N,Key.M};
+            int[][] expected={new[]{6,7},new[]{30},new[]{31},new[]{32},new[]{33},new[]{34}};
             for(int i=0;i<keys.Length;i++)
             {
                 InputSystem.QueueStateEvent(keyboard,new KeyboardState(keys[i]));InputSystem.Update();
@@ -189,7 +193,7 @@ public static class BuildingInteractionPreview
             bool ignored=(bool)game.GetType().GetMethod("병과선택단축키",Private).Invoke(game,new object[]{keyboard});
             Require(!ignored && (int)Field(game,"배치")==woodenFenceBuildId,"Filter stole the fence rotation key");
             Set(game,"배치",-1);Call(game,"선택복원");
-            int[] original={6,7,30,31,32};
+            int[] original={6,7,30,31,32,33,34};
             Require(selected.SetEquals(original),"Key filters lost the original selection");
             for(int i=0;i<keys.Length;i++)
             {
@@ -204,10 +208,10 @@ public static class BuildingInteractionPreview
             Call(game,"병과선택단축키",keyboard);
             InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.LeftShift,Key.C));InputSystem.Update();
             Call(game,"병과선택단축키",keyboard);
-            Require(selected.SetEquals(new[]{6,7,32}),"Successive exclusions reintroduced removed soldiers");
+            Require(selected.SetEquals(new[]{6,7,32,33,34}),"Successive exclusions reintroduced removed soldiers");
             Call(game,"선택복원");
             Require(selected.SetEquals(original),"Exclusions lost the original selection");
-            Write(File.ReadAllText("Temp/BuildingInteraction/live.txt")+"\nPASS: Z, X, C, V select their groups. Both Shift keys exclude cumulatively. Restore recovers the original selection. Fence placement keeps V.");
+            Write(File.ReadAllText("Temp/BuildingInteraction/live.txt")+"\nPASS: Z, X, C, V, N, M select their groups. Both Shift keys exclude cumulatively. Restore recovers the original selection. Fence placement keeps V.");
         }
         finally {InputSystem.RemoveDevice(keyboard);previous?.MakeCurrent();}
     }

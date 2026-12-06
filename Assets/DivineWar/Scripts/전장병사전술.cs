@@ -47,7 +47,7 @@ public sealed partial class 전장규칙
 
     void 병사교전기록(전장대상 대상)
     {
-        if (!성장병사(대상) || 대상.훈련남음 > 0 || (uint)대상.팀 >= 2) return;
+        if (!성장병사(대상) || 대상.훈련남음 > 0 || (uint)대상.팀 >= (uint)상태.진영들.Length) return;
         병사생존경험정산(대상);
         대상.병사교전만료 = 상태.시간 + 교전종료대기;
         대상.병사교전위치 = 대상.위치;
@@ -55,7 +55,7 @@ public sealed partial class 전장규칙
 
     void 병사쌍교전기록(전장대상 공격자, 전장대상 표적)
     {
-        if (공격자.팀 != 1 - 표적.팀 || 공격자.연습허수아비 || 표적.연습허수아비
+        if (공격자.팀 == 표적.팀 || (uint)표적.팀 >= (uint)상태.진영들.Length || 공격자.연습허수아비 || 표적.연습허수아비
             || 공격자.종류 is not (대상종류.왕 or 대상종류.병사)
             || 표적.종류 is not (대상종류.왕 or 대상종류.병사)) return;
         병사교전기록(공격자);
@@ -134,7 +134,7 @@ public sealed partial class 전장규칙
         int 표적 = -1, 우선순위 = 2;
         float 최단거리 = float.PositiveInfinity;
         float 시야제곱 = 전장안개.시야반경 * 전장안개.시야반경;
-        for (int i = 왕번호(1 - 유닛.팀); i < 왕번호(1 - 유닛.팀) + 진영칸; i++)
+        for (int i = 0; i < 진영칸 * 상태.진영들.Length; i++)
         {
             var 적 = 상태.대상들[i];
             if (적 is not { 생존: true, 건물: false, 연습허수아비: false } || 적.팀 == 유닛.팀
@@ -188,12 +188,11 @@ public sealed partial class 전장규칙
     {
         var 위협 = 표적;
         float 최단 = 3f * 3f;
-        int 시작 = 왕번호(1 - 아처.팀);
-        for (int i = 시작; i < 시작 + 진영칸; i++)
+        for (int i = 0; i < 진영칸 * 상태.진영들.Length; i++)
         {
             var 적 = 상태.대상들[i];
             if (적 is not { 생존: true, 건물: false, 연습허수아비: false }
-                || 적.종류 == 대상종류.주민 || 공격분류(적) != 기본공격종류.근접) continue;
+                || 적.팀 == 아처.팀 || 적.종류 == 대상종류.주민 || 공격분류(적) != 기본공격종류.근접) continue;
             float 거리 = (적.위치 - 아처.위치).sqrMagnitude;
             if (거리 >= 최단 || !표적보임(아처.팀, 적)) continue;
             위협 = 적;

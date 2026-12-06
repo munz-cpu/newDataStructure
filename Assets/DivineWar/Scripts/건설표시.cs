@@ -12,6 +12,7 @@ public sealed partial class 신들의전쟁
     VisualElement 건설설명상자;
     Label 건설설명제목, 건설설명본문;
     VisualElement 건축탭줄;
+    ScrollRect 건축스크롤;
     readonly List<UnityEngine.UIElements.Button> 건축탭버튼들 = new();
     enum 건축분류 { 전체, 유틸, 훈련소, 자원, 방어 }
     int 설명중인건물 = -1;
@@ -100,6 +101,7 @@ public sealed partial class 신들의전쟁
 
     void 건설표시준비()
     {
+        건축스크롤 = 건축목록.GetComponent<ScrollRect>();
         건설설명상자 = 뿌리.Q("building-tooltip");
         건설설명상자.style.unityFont = 도움.font.sourceFontFile;
         건설설명제목 = 건설설명상자.Q<Label>("building-tooltip-title");
@@ -165,6 +167,8 @@ public sealed partial class 신들의전쟁
 
     void 건축분류표시(건축분류 분류)
     {
+        const int 행간격 = 53, 버튼높이 = 47, 여백 = 10;
+        const int 열간격 = 194, 버튼너비 = 184;
         건설설명숨기기();
         for (int i = 0; i < 건축탭버튼들.Count; i++)
             건축탭버튼들[i].EnableInClassList("selected", i == (int)분류);
@@ -177,9 +181,17 @@ public sealed partial class 신들의전쟁
             var 위치 = (RectTransform)버튼.transform;
             위치.anchorMin = 위치.anchorMax = new Vector2(0, 1);
             위치.pivot = new Vector2(0, 1);
-            위치.anchoredPosition = new Vector2(8 + 칸 % 2 * 202, -12 - 칸 / 2 * 53);
+            위치.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 버튼너비);
+            위치.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 버튼높이);
+            위치.anchoredPosition = new Vector2(여백 + 칸 % 2 * 열간격, -여백 - 칸 / 2 * 행간격);
             칸++;
         }
+        int 행수 = (칸 + 1) / 2;
+        float 내용높이 = 여백 * 2 + Mathf.Max(0, 행수 * 행간격 - (행간격 - 버튼높이));
+        건축스크롤.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+            Mathf.Max(건축스크롤.viewport.rect.height, 내용높이));
+        건축스크롤.StopMovement();
+        건축스크롤.verticalNormalizedPosition = 1f;
     }
 
     void 건축탭화면변경(GeometryChangedEvent _) => 건축탭위치갱신();

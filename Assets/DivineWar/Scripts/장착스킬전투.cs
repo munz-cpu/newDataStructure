@@ -15,7 +15,7 @@ public sealed partial class 전장규칙
         public Dictionary<전장대상, (int 횟수, float 다음시각)> 회전타격들;
     }
 
-    readonly 스킬돌진[] 돌진들 = new 스킬돌진[2];
+    readonly 스킬돌진[] 돌진들 = new 스킬돌진[최대진영수];
     internal const float 장막반경 = 7;
     internal const float 돌진타격반경 = 1.25f;
     const float 회전접촉속도 = .38f, 회전타격간격 = .12f;
@@ -529,12 +529,15 @@ public sealed partial class 전장규칙
 
     bool 적시야밖(전장대상 왕)
     {
-        int 적팀 = 1 - 왕.팀;
-        foreach (var 지대 in 상태.지대들)
-            if (지대.팀 == 적팀 && 지대.종류 == 지대종류.시야 && 사거리안(왕.위치, 지대.위치, 지대.반경)) return false;
-        if (!직업표적보임(적팀, 왕)) return true;
-        foreach (var 유닛 in 상태.대상들)
-            if (유닛 is { 생존: true, 울타리: false } && 유닛.팀 == 적팀 && 사거리안(왕.위치, 유닛.위치, 전장안개.시야반경)) return false;
+        for (int 적팀 = 0; 적팀 < 상태.진영들.Length; 적팀++)
+        {
+            if (적팀 == 왕.팀 || !진영생존(상태, 적팀)) continue;
+            foreach (var 지대 in 상태.지대들)
+                if (지대.팀 == 적팀 && 지대.종류 == 지대종류.시야 && 사거리안(왕.위치, 지대.위치, 지대.반경)) return false;
+            if (!직업표적보임(적팀, 왕)) continue;
+            foreach (var 유닛 in 상태.대상들)
+                if (유닛 is { 생존: true, 울타리: false } && 유닛.팀 == 적팀 && 사거리안(왕.위치, 유닛.위치, 전장안개.시야반경)) return false;
+        }
         return true;
     }
 

@@ -3799,7 +3799,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -4296,7 +4296,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -6522,7 +6522,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -8337,7 +8337,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -8864,6 +8864,8 @@ GameObject:
   - component: {fileID: 408260090}
   - component: {fileID: 408260089}
   - component: {fileID: 408260088}
+  - component: {fileID: 408260091}
+  - component: {fileID: 408260092}
   m_Layer: 5
   m_Name: "\uAC74\uCD95 \uBAA9\uB85D"
   m_TagString: Untagged
@@ -8921,6 +8923,87 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 408260094}
+  - {fileID: 408260096}
+  m_Father: {fileID: 1543747580}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -202, y: 248}
+  m_SizeDelta: {x: 410, y: 286}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &408260091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 6, z: 0, w: 6}
+  m_Softness: {x: 0, y: 0}
+--- !u!114 &408260092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
+  m_Content: {fileID: 408260094}
+  m_Horizontal: 0
+  m_Vertical: 1
+  m_MovementType: 2
+  m_Elasticity: 0.1
+  m_Inertia: 0
+  m_DecelerationRate: 0.135
+  m_ScrollSensitivity: 53
+  m_Viewport: {fileID: 408260090}
+  m_HorizontalScrollbar: {fileID: 0}
+  m_VerticalScrollbar: {fileID: 408260099}
+  m_HorizontalScrollbarVisibility: 0
+  m_VerticalScrollbarVisibility: 1
+  m_HorizontalScrollbarSpacing: 0
+  m_VerticalScrollbarSpacing: 0
+  m_OnValueChanged:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &408260093
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 408260094}
+  m_Layer: 5
+  m_Name: "건설 항목"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &408260094
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260093}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
   - {fileID: 429723359}
   - {fileID: 1823681758}
   - {fileID: 1061280349}
@@ -8944,13 +9027,178 @@ RectTransform:
   - {fileID: 7940000002}
   - {fileID: 7950000002}
   - {fileID: 7950000102}
-  m_Father: {fileID: 1543747580}
+  m_Father: {fileID: 408260090}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -202, y: 248}
-  m_SizeDelta: {x: 410, y: 495}
-  m_Pivot: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 491}
+  m_Pivot: {x: 0, y: 1}
+--- !u!1 &408260095
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 408260096}
+  - component: {fileID: 408260097}
+  - component: {fileID: 408260098}
+  - component: {fileID: 408260099}
+  m_Layer: 5
+  m_Name: "건설 목록 스크롤바"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &408260096
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260095}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 408260101}
+  m_Father: {fileID: 408260090}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -13, y: 0}
+  m_SizeDelta: {x: 12, y: -20}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &408260097
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260095}
+  m_CullTransparentMesh: 1
+--- !u!114 &408260098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.18, g: 0.11, b: 0.07, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &408260099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4db7a114972834c8e4117be1d82ba3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Scrollbar
+  m_Navigation:
+    m_Mode: 0
+  m_Transition: 0
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 408260103}
+  m_HandleRect: {fileID: 408260101}
+  m_Direction: 2
+  m_Value: 1
+  m_Size: 0.58
+  m_NumberOfSteps: 0
+  m_OnValueChanged:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &408260100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 408260101}
+  - component: {fileID: 408260102}
+  - component: {fileID: 408260103}
+  m_Layer: 5
+  m_Name: "스크롤 손잡이"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &408260101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260100}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 408260096}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0.42}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -2, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &408260102
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260100}
+  m_CullTransparentMesh: 1
+--- !u!114 &408260103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408260100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.68, g: 0.49, b: 0.29, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_FillCenter: 1
+  m_FillAmount: 1
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &409860308
 GameObject:
   m_ObjectHideFlags: 0
@@ -9365,7 +9613,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -10549,7 +10797,7 @@ RectTransform:
   - {fileID: 2033073791}
   - {fileID: 1160001786}
   - {fileID: 1759469734}
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -11990,7 +12238,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -20583,7 +20831,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -20726,7 +20974,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -49387,7 +49635,7 @@ RectTransform:
   - {fileID: 230838674}
   - {fileID: 158699486}
   - {fileID: 1766146879}
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -54789,7 +55037,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -58577,7 +58825,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
@@ -70932,7 +71180,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -71158,7 +71406,7 @@ RectTransform:
   - {fileID: 7000000010}
   - {fileID: 7000000014}
   - {fileID: 7000000018}
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -71719,7 +71967,7 @@ RectTransform:
   - {fileID: 7000000110}
   - {fileID: 7000000114}
   - {fileID: 7000000118}
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -72280,7 +72528,7 @@ RectTransform:
   - {fileID: 7000000210}
   - {fileID: 7000000214}
   - {fileID: 7000000218}
-  m_Father: {fileID: 408260090}
+  m_Father: {fileID: 408260094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -75376,7 +75624,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -75733,7 +75981,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -77194,7 +77442,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -77827,7 +78075,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -78368,7 +78616,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -79093,7 +79341,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text
@@ -79266,7 +79514,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 408260090}
+    m_TransformParent: {fileID: 408260094}
     m_Modifications:
     - target: {fileID: 499513620120389114, guid: 8bfdd44de877d7842a4e7196bc0b6132, type: 3}
       propertyPath: m_text

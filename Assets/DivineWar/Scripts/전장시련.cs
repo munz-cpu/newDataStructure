@@ -42,7 +42,7 @@ public sealed partial class 전장규칙
     public const float 회관과시련간격 = 16f;
     public const float 시련간격 = 24f;
     internal const int 해골병사힘 = 36, 해골병사체력 = 640;
-    public const int 시련시작칸 = 시설시작칸 + 시설진영칸 * 2;
+    public const int 시련시작칸 = 시설시작칸 + 시설진영칸 * 최대진영수;
     public const int 골렘최대체력 = 1600;
     internal const float 골렘근접거리 = 1.55f;
     const float 시련유지거리 = 10;
@@ -81,11 +81,11 @@ public sealed partial class 전장규칙
     {
         if (상태.시련들.Length != 0 || 위치들 is not { Length: > 0 }) return;
         var 시련들 = new List<시련상태>(시련제한);
-        var 청록회관 = 상태.대상들[회관번호(0)].위치;
-        var 적색회관 = 상태.대상들[회관번호(1)].위치;
+        var 회관들 = new Vector2[상태.진영들.Length];
+        for (int 팀 = 0; 팀 < 회관들.Length; 팀++)
+            회관들[팀] = 상태.대상들[회관번호(팀)].위치;
         var 후보들 = 길찾기.연결된칸중심들(상태.대상들[왕번호(0)].위치);
-        후보들.RemoveAll(위치 => (위치 - 청록회관).sqrMagnitude < 회관과시련간격 * 회관과시련간격
-            || (위치 - 적색회관).sqrMagnitude < 회관과시련간격 * 회관과시련간격
+        후보들.RemoveAll(위치 => Array.Exists(회관들, 회관 => (위치 - 회관).sqrMagnitude < 회관과시련간격 * 회관과시련간격)
             || !시련공터인가(위치));
         for (int i = 0; i < 위치들.Length && 시련들.Count < 시련제한 && 후보들.Count > 0; i++)
         {
@@ -136,6 +136,12 @@ public sealed partial class 전장규칙
         for (int i = 0; i < 상태.시련들.Length; i++)
         {
             var 시련 = 상태.시련들[i];
+            if (시련.단계 is 시련단계.전투 or 시련단계.보상 && !진영생존(상태, 시련.팀))
+            {
+                if (상태.대상들[시련보스번호(i)] is { } 파수꾼) 파수꾼.체력 = 0;
+                상태.시련들[i] = new 시련상태 { 위치 = 시련.위치 };
+                continue;
+            }
             if (시련.단계 != 시련단계.전투) continue;
             int 칸 = 시련보스번호(i);
             if (시련.소환남음 > 0)
@@ -143,7 +149,7 @@ public sealed partial class 전장규칙
                 시련.소환남음 = Mathf.Max(0, 시련.소환남음 - 초);
                 if (시련.소환남음 > 0) continue;
                 var 위치 = 길찾기.중심정렬(시련.위치);
-                var 보스 = 배치(칸, 1 - 시련.팀, 대상종류.시련보스, 위치, 골렘최대체력);
+                var 보스 = 배치(칸, (시련.팀 + 1) % 상태.진영들.Length, 대상종류.시련보스, 위치, 골렘최대체력);
                 보스.목적지 = 위치;
                 continue;
             }
@@ -157,7 +163,7 @@ public sealed partial class 전장규칙
                 continue;
             }
             전장대상 표적 = null; int 표적번호 = -1; float 최단 = float.PositiveInfinity;
-            for (int j = 0; j < 진영칸 * 2; j++)
+            for (int j = 0; j < 진영칸 * 상태.진영들.Length; j++)
             {
                 var 유닛 = 상태.대상들[j];
                 if (유닛 is not { 생존: true, 건물: false, 훈련남음: <= 0, 연습허수아비: false }
@@ -246,7 +252,7 @@ public sealed partial class 전장규칙
         };
         var 반경 = 시련.예고반경;
         var 역회전 = Quaternion.Euler(0, 0, -시련.예고각도);
-        for (int j = 0; j < 진영칸 * 2; j++)
+        for (int j = 0; j < 진영칸 * 상태.진영들.Length; j++)
         {
             if (상태.대상들[j] is not { 생존: true, 건물: false, 연습허수아비: false } 유닛) continue;
             var 변위 = 역회전 * (유닛.위치 - 시련.예고중심);

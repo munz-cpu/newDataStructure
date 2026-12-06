@@ -64,7 +64,7 @@ public sealed partial class 신들의전쟁
                     돌.position = new Vector3(시련.위치.x, 시련.위치.y, 돌.position.z);
                 if (시련석프레임.Length >= 4) 표식.봉인그림.sprite = 시련석프레임[(int)시련.단계];
                 표식.봉인그림.color = 시련.단계 == 시련단계.완료 ? new Color(.6f, .6f, .6f) : Color.white;
-                표식.봉인그림.sortingOrder = (int)(-시련.위치.y * 80) + 1599;
+                표식.봉인그림.sortingOrder = 전장지형.깊이순서(시련.위치.y) - 1;
             }
             var 예고 = 표식.강타그림;
             예고.enabled = 보임 && 시련.패턴예고 > 0 && 시련.단계 == 시련단계.전투;
@@ -82,7 +82,7 @@ public sealed partial class 신들의전쟁
                 };
                 색.a = Mathf.Lerp(.45f, .85f, 1 - 시련.패턴예고 / 시련.예고길이);
                 예고.color = 색;
-                예고.sortingOrder = (int)(-시련.예고중심.y * 80) + 1598;
+                예고.sortingOrder = 전장지형.깊이순서(시련.예고중심.y) - 2;
             }
         }
     }

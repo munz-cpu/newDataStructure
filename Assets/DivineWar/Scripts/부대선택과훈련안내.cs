@@ -9,7 +9,7 @@ public sealed partial class 신들의전쟁
     VisualElement 병과선택막대, 훈련비용상자, 훈련비용합계;
     Label 병과선택제목, 훈련비용제목, 훈련대기표시, 훈련비용설명;
     readonly Label[] 훈련재화수량 = new Label[채집아이콘이름.Length];
-    Button 주민선택버튼, 일반선택버튼, 브루저선택버튼, 아처선택버튼, 선택복원버튼;
+    Button 주민선택버튼, 일반선택버튼, 브루저선택버튼, 아처선택버튼, 철거인선택버튼, 방패병선택버튼, 선택복원버튼;
     readonly HashSet<int> 필터원본 = new(), 필터결과 = new();
     readonly (int 병사, int 군단)[] 군단구성 = new (int, int)[전장규칙.전체칸];
     const int 군단수 = 4;
@@ -137,6 +137,8 @@ public sealed partial class 신들의전쟁
         일반선택버튼 = 뿌리.Q<Button>("select-regular");
         브루저선택버튼 = 뿌리.Q<Button>("select-bruiser");
         아처선택버튼 = 뿌리.Q<Button>("select-archer");
+        철거인선택버튼 = 뿌리.Q<Button>("select-demolisher");
+        방패병선택버튼 = 뿌리.Q<Button>("select-shieldbearer");
         선택복원버튼 = 뿌리.Q<Button>("restore-selection");
         훈련비용상자 = 뿌리.Q("training-cost");
         훈련비용제목 = 뿌리.Q<Label>("training-cost-title");
@@ -154,6 +156,8 @@ public sealed partial class 신들의전쟁
         일반선택버튼.clicked += 일반만선택;
         브루저선택버튼.clicked += 브루저만선택;
         아처선택버튼.clicked += 아처만선택;
+        철거인선택버튼.clicked += 철거인만선택;
+        방패병선택버튼.clicked += 방패병만선택;
         선택복원버튼.clicked += 선택복원;
         필터원본.Clear(); 필터결과.Clear();
     }
@@ -164,6 +168,8 @@ public sealed partial class 신들의전쟁
         if (일반선택버튼 != null) 일반선택버튼.clicked -= 일반만선택;
         if (브루저선택버튼 != null) 브루저선택버튼.clicked -= 브루저만선택;
         if (아처선택버튼 != null) 아처선택버튼.clicked -= 아처만선택;
+        if (철거인선택버튼 != null) 철거인선택버튼.clicked -= 철거인만선택;
+        if (방패병선택버튼 != null) 방패병선택버튼.clicked -= 방패병만선택;
         if (선택복원버튼 != null) 선택복원버튼.clicked -= 선택복원;
         if (병과선택막대 != null) 표시(병과선택막대, false);
         if (훈련비용상자 != null) 표시(훈련비용상자, false);
@@ -175,6 +181,8 @@ public sealed partial class 신들의전쟁
     void 일반만선택() => 병과필터(병과.일반);
     void 브루저만선택() => 병과필터(병과.브루저);
     void 아처만선택() => 병과필터(병과.아처);
+    void 철거인만선택() => 병과필터(병과.철거인);
+    void 방패병만선택() => 병과필터(병과.방패병);
 
     bool 부류선택가능(전장대상 대상, 병과? 종류) => 종류.HasValue
         ? 전장규칙.병과선택가능(대상, 내팀, 종류.Value) : 전장규칙.주민선택가능(대상, 내팀);
@@ -217,6 +225,8 @@ public sealed partial class 신들의전쟁
         else if (키.xKey.wasPressedThisFrame) 종류 = 병과.일반;
         else if (키.cKey.wasPressedThisFrame) 종류 = 병과.브루저;
         else if (키.vKey.wasPressedThisFrame) 종류 = 병과.아처;
+        else if (키.nKey.wasPressedThisFrame) 종류 = 병과.철거인;
+        else if (키.mKey.wasPressedThisFrame) 종류 = 병과.방패병;
         else return false;
         병과필터(종류, 키.shiftKey.isPressed);
         return true;
@@ -234,11 +244,14 @@ public sealed partial class 신들의전쟁
             var 후보 = 필터원본.Count > 0 ? 필터원본 : 선택부대;
             int 수(병과? 종류) { int 수 = 0; foreach (int i in 후보) if ((uint)i < (uint)상태.대상들.Length && 부류선택가능(상태.대상들[i], 종류)) 수++; return 수; }
             int 주민 = 수(null), 일반 = 수(병과.일반), 브루저 = 수(병과.브루저), 아처 = 수(병과.아처);
+            int 철거인 = 수(병과.철거인), 방패병 = 수(병과.방패병);
             병과선택제목.text = $"선택한 인간 {후보.Count}명 중 · 현재 {선택부대.Count}명";
             주민선택버튼.text = $"주민 {주민}  [Z]"; 주민선택버튼.SetEnabled(주민 > 0);
             일반선택버튼.text = $"병사 {일반}  [X]"; 일반선택버튼.SetEnabled(일반 > 0);
             브루저선택버튼.text = $"브루저 {브루저}  [C]"; 브루저선택버튼.SetEnabled(브루저 > 0);
             아처선택버튼.text = $"아처 {아처}  [V]"; 아처선택버튼.SetEnabled(아처 > 0);
+            철거인선택버튼.text = $"철거인 {철거인}  [N]"; 철거인선택버튼.SetEnabled(철거인 > 0);
+            방패병선택버튼.text = $"방패병 {방패병}  [M]"; 방패병선택버튼.SetEnabled(방패병 > 0);
             선택복원버튼.SetEnabled(필터원본.Count > 0);
         }
         훈련비용안내갱신();

@@ -134,16 +134,28 @@ public static class BattlefieldLayoutChecks
     [MenuItem("DivineWar/Validation/Generated Map Scale")]
     public static void RunGeneratedMapScale()
     {
-        var small = Generate(374, 90);
-        var large = Generate(374, 125);
-        Require(large.Land.Count > small.Land.Count * 1.25f, $"Room scale changes land area ({small.Land.Count} -> {large.Land.Count}).");
-        Require(large.Bounds.width > small.Bounds.width && large.Bounds.height > small.Bounds.height,
-            "Navigation and camera bounds grow with the room map size.");
-        Require(large.Land.SetEquals(Generate(374, 125).Land), "Same seed and map size generate the same land.");
-        Require(!large.Land.SetEquals(Generate(831, 125).Land), "Changing seed generates a different coastline.");
-        Debug.Log($"Generated map scale passed. Land tiles: {small.Land.Count} at 90%, {large.Land.Count} at 125%.");
+        int minimum = 전장규칙.최소지도너비, maximum = 전장규칙.최대지도너비;
+        var small = Generate(374, minimum);
+        var large = Generate(374, maximum);
+        Require(large.Land.Count > small.Land.Count * 3f && large.Walkable > small.Walkable * 3,
+            $"Room scale changes both land and playable area ({small.Walkable} -> {large.Walkable} walkable tiles).");
+        Require(large.Bounds.width == maximum && small.Bounds.width == minimum && large.Bounds.height > small.Bounds.height,
+            "Navigation and camera bounds match the selected width in tiles.");
+        const int customWidth = 173;
+        Require(Generate(374, customWidth).Bounds.width == customWidth, "An odd custom map width is applied exactly.");
+        Require(large.Land.SetEquals(Generate(374, maximum).Land), "Same seed and map width generate the same land.");
+        Require(!large.Land.SetEquals(Generate(831, maximum).Land), "Changing seed generates a different coastline.");
+        var sparse = Generate(374, minimum, 전장규칙.최소자원원천개수);
+        var dense = Generate(374, minimum, 전장규칙.최대자원원천개수);
+        Require(sparse.Nodes.Length == 전장규칙.최소자원원천개수 && dense.Nodes.Length == 전장규칙.최대자원원천개수,
+            "The selected absolute node count must be available even on the smallest map.");
+        Require(sparse.Land.SetEquals(dense.Land), "Resource quantity must preserve the seeded coastline.");
+        Require(dense.Nodes.SequenceEqual(Generate(374, minimum, 전장규칙.최대자원원천개수).Nodes),
+            "Peers must generate the same resource nodes in the same order.");
+        RunMinimapLayout();
+        Debug.Log($"Generated map dimensions passed. Land tiles: {small.Land.Count} at width {minimum}, {large.Land.Count} at width {maximum}.");
 
-        static (HashSet<Vector3Int> Land, Rect Bounds) Generate(int seed, int size)
+        static (HashSet<Vector3Int> Land, Rect Bounds, Vector3[] Nodes, int Walkable) Generate(int seed, int size, int nodeCount = 0)
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/Main.unity");
             try
@@ -154,19 +166,61 @@ public static class BattlefieldLayoutChecks
                 var obstacles = Field<Tilemap>("장애물타일맵");
                 var starts = Field<Transform[]>("시작지점들");
                 var terrainType = typeof(격자길찾기).Assembly.GetType("전장지형");
+                var resources = Field<자원지점[]>("자원들");
                 using var terrain = (IDisposable)Activator.CreateInstance(terrainType, ground, obstacles, Field<Tilemap>("지형타일맵"),
-                    Field<TileBase[]>("해변타일"), Field<TileBase[]>("흙타일"), Field<자원지점[]>("자원들"), Field<Array>("전술지형"),
-                    false, Field<SpriteRenderer>("숲나무프리팹"), seed, Field<Tilemap>("해안타일맵"), size, starts);
+                    Field<TileBase[]>("해변타일"), Field<TileBase[]>("흙타일"), resources, Field<Array>("전술지형"),
+                    false, Field<SpriteRenderer>("숲나무프리팹"), seed, Field<Tilemap>("해안타일맵"), size, starts, nodeCount);
+                var nodes = (자원지점[])terrainType.GetProperty("자원들", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(terrain);
                 var seaAt = (Func<Vector2, bool>)terrainType.GetMethod("바다인가").CreateDelegate(typeof(Func<Vector2, bool>), terrain);
                 var land = new HashSet<Vector3Int>();
                 foreach (var cell in ground.cellBounds.allPositionsWithin)
                     if (ground.HasTile(cell) && !seaAt(ground.GetCellCenterWorld(cell))) land.Add(cell);
                 var nav = (격자길찾기)Activator.CreateInstance(typeof(격자길찾기), BindingFlags.Instance | BindingFlags.NonPublic,
                     null, new object[] { ground, obstacles, terrain }, null);
-                Require(starts.All(start => nav.정적통행가능(start.position)), $"Authored fallback starts are walkable at {size}%.");
-                return (land, nav.전장범위);
+                int walkable = land.Count(cell => nav.정적통행가능(ground.GetCellCenterWorld(cell)));
+                var jobs = Enumerable.Repeat((왕직업.지휘관, 왕직업목록.기본장착), 전장규칙.최대진영수).ToArray();
+                var rules = new 전장규칙(nodes, nav, Array.ConvertAll(starts, start => (Vector2)start.position),
+                    jobs, seed, 자원원천개수: nodeCount, 지도크기: size);
+                var halls = Enumerable.Range(0, jobs.Length)
+                    .Select(team => rules.상태.대상들[전장규칙.회관번호(team)].위치).ToArray();
+                var path = new List<Vector2>();
+                var firstKing = rules.상태.대상들[전장규칙.왕번호(0)].위치;
+                var bounds = nav.전장범위;
+                for (int team = 0; team < halls.Length; team++)
+                {
+                    var king = rules.상태.대상들[전장규칙.왕번호(team)];
+                    Require(nav.정적통행가능(king.위치), $"Faction {team + 1} starts on walkable terrain at width {size}.");
+                    Require(halls[team].x >= bounds.xMin + 4 && halls[team].x < bounds.xMax - 4
+                        && halls[team].y >= bounds.yMin + 4 && halls[team].y < bounds.yMax - 4,
+                        $"Faction {team + 1} starts away from the edge at width {size}.");
+                    var approach = nav.중심정렬(halls[team] + Vector2.down * 1.1f);
+                    nav.구하기(firstKing, approach, path);
+                    Require(path.Count > 0 && path[^1] == approach,
+                        $"Faction {team + 1} hall entrance is reachable from the battlefield at width {size}.");
+                    for (int opponent = 0; opponent < team; opponent++)
+                        Require((halls[team] - halls[opponent]).sqrMagnitude >= 196f, "Four-faction starts are too close.");
+                }
+                return (land, nav.전장범위, Array.ConvertAll(nodes, node => node.위치), walkable);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+    }
+
+    [MenuItem("DivineWar/Validation/Minimap Layout")]
+    public static void RunMinimapLayout()
+    {
+        var fit = (Func<Rect, Vector2, Rect>)typeof(신들의전쟁)
+            .GetMethod("미니맵그림범위", BindingFlags.Static | BindingFlags.NonPublic)
+            .CreateDelegate(typeof(Func<Rect, Vector2, Rect>));
+        foreach (var frame in new[] { new Rect(40, 60, 300, 180), new Rect(40, 60, 120, 180) })
+        foreach (var world in new[] { new Vector2(96, 62), new Vector2(173, 112), new Vector2(220, 142) })
+        {
+            var map = fit(frame, world);
+            Require((map.center - frame.center).sqrMagnitude < .001f, "The terrain is centered in the sea frame.");
+            Require(map.width <= frame.width + .001f && map.height <= frame.height + .001f
+                && (Mathf.Approximately(map.width, frame.width) || Mathf.Approximately(map.height, frame.height)),
+                "Every map size fills the available frame along its limiting axis.");
+            Require(Mathf.Approximately(map.width / world.x, map.height / world.y), "The terrain aspect ratio is preserved.");
         }
     }
 
@@ -331,7 +385,8 @@ public static class BattlefieldLayoutChecks
             Require(frontTree.transform.localScale.x > backTree.transform.localScale.x
                 && frontTree.sortingOrder > backTree.sortingOrder, "The lower forest row is larger and renders in front");
             float betweenTrees = (frontTree.transform.position.y + backTree.transform.position.y) * .5f;
-            int unitOrder = (int)(-betweenTrees * 80) + 1600;
+            int unitOrder = (int)terrainType.GetMethod("깊이순서", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { betweenTrees });
             Require(frontTree.sortingLayerID == Field<SpriteRenderer[]>("슬롯")[0].sortingLayerID
                 && backTree.sortingOrder < unitOrder && unitOrder < frontTree.sortingOrder,
                 "A unit between forest rows renders in front of the upper tree and behind the lower tree");

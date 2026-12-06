@@ -1,39 +1,123 @@
-.title-layout { flex-grow: 1; color: #f9ead3; }
-.game-title { position: absolute; top: 10%; left: 15%; right: 15%; -unity-text-align: middle-center; font-size: 78px; -unity-font-style: bold; color: #ffe4ac; -unity-text-outline-width: 1.5px; -unity-text-outline-color: #21160f; text-shadow: 0 5px 3px #19120e; }
-.main-actions { position: absolute; top: 56%; translate: 0 -50%; left: 36%; width: 28%; }
-.title-layout Button { color: #fff2d9; background-color: transparent; background-image: url("Art/Interface/hewn-wood-button.png"); -unity-slice-left: 10; -unity-slice-right: 10; -unity-slice-top: 8; -unity-slice-bottom: 8; border-width: 0; min-height: 36px; font-size: 19px; text-shadow: 0 1px 2px #170e09; }
-.title-layout Button:hover { -unity-background-image-tint-color: #ffe1ad; }
-.title-layout Button:active { -unity-background-image-tint-color: #c8a180; }
-.main-actions Button { height: 54px; margin-bottom: 8px; -unity-font-style: bold; font-size: 23px; }
-.main-actions Button.primary { -unity-background-image-tint-color: #ffe5bf; }
-.scrim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; justify-content: center; align-items: center; background-color: rgba(14,10,8,0.72); display: none; }
-.card { width: 590px; max-width: 94%; padding: 22px; background-color: #302218; background-image: url("Art/Interface/hewn-wood-hud.png"); -unity-slice-left: 13; -unity-slice-right: 13; -unity-slice-top: 12; -unity-slice-bottom: 12; color: #fff2d9; }
-.heading { -unity-font-style: bold; font-size: 29px; margin-bottom: 14px; }
+.title-layout { flex-grow: 1; color: #f6e8cf; }
+.game-title {
+    position: absolute;
+    top: 6%;
+    height: 22%;
+    left: 13%;
+    right: 13%;
+    background-image: url("Art/Interface/tactical-unit-battle-title.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.main-actions {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 318px;
+    max-width: 30%;
+    padding: 14px;
+    background-image: url("Art/Interface/hewn-wood-hud.png");
+    -unity-slice-left: 13;
+    -unity-slice-right: 13;
+    -unity-slice-top: 12;
+    -unity-slice-bottom: 12;
+    -unity-background-image-tint-color: #aa947f;
+}
+.title-layout Button {
+    margin: 2px 0;
+    min-height: 38px;
+    padding: 3px 10px;
+    color: #f6e8cf;
+    background-color: transparent;
+    background-image: url("Art/Interface/hewn-wood-button.png");
+    -unity-slice-left: 10;
+    -unity-slice-right: 10;
+    -unity-slice-top: 5;
+    -unity-slice-bottom: 5;
+    -unity-background-image-tint-color: #d1b69b;
+    border-width: 1px;
+    border-color: transparent;
+    border-radius: 0;
+    font-size: 16px;
+    text-shadow: 0 1px 2px #170e09;
+}
+.title-layout Button:hover { -unity-background-image-tint-color: #ffe6c4; color: #fff7e8; }
+.title-layout Button:focus { border-color: #f4d294; }
+.title-layout Button:active { -unity-background-image-tint-color: #b99470; }
+.title-layout Button:disabled { opacity: 0.52; }
+.main-actions Button { height: 42px; margin: 3px 0; -unity-font-style: bold; font-size: 18px; }
+.main-actions Button.primary {
+    height: 53px;
+    margin-bottom: 6px;
+    color: #fff4d8;
+    font-size: 22px;
+    border-color: #c99b60;
+    -unity-background-image-tint-color: #ffcd8c;
+}
+.main-actions Button.primary:hover { -unity-background-image-tint-color: #ffdfa8; border-color: #ffe1ab; }
+.main-actions Button.primary:active { -unity-background-image-tint-color: #d4a570; }
+.scrim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; justify-content: center; align-items: center; background-color: rgba(13,10,8,0.79); display: none; }
+.card { width: 568px; max-width: 94%; padding: 20px; background-image: url("Art/Interface/hewn-wood-hud.png"); -unity-slice-left: 13; -unity-slice-right: 13; -unity-slice-top: 12; -unity-slice-bottom: 12; -unity-background-image-tint-color: #b8a18c; color: #f6e8cf; }
+.heading { -unity-font-style: bold; font-size: 26px; color: #ffe6b6; margin: 0 0 12px; padding-bottom: 9px; border-bottom-width: 1px; border-bottom-color: #8d6947; }
 .row { flex-direction: row; }
-.choice { flex-grow: 1; height: 113px; }
-.choice-name { font-size: 26px; -unity-font-style: bold; }
-.host .choice-name { color: #b0e68e; }
-.join .choice-name { color: #dbb5ff; }
-.caption { color: #e0cdb6; font-size: 13px; margin-top: 4px; }
+.title-layout .choice { flex-grow: 1; flex-basis: 0; min-width: 0; height: 92px; margin: 0 3px; }
+.choice-name { font-size: 22px; -unity-font-style: bold; color: #ffe6b6; }
+.caption { color: #ede0cc; font-size: 13px; margin: 4px 0 0; white-space: normal; }
 .close { align-self: flex-end; margin-top: 12px; min-width: 100px; }
 .code-input { flex-grow: 1; margin: 6px 10px 6px 0; }
-.tabs Button { flex-grow: 1; font-size: 17px; }
-.tabs Button.selected { -unity-background-image-tint-color: #ffd292; }
-.settings-page { min-height: 115px; padding-top: 15px; }
+.tabs Button { flex-grow: 1; flex-basis: 0; margin: 0 2px; font-size: 16px; }
+.tabs Button.selected { -unity-background-image-tint-color: #ffd292; border-bottom-color: #eac184; -unity-font-style: bold; }
+.settings-page { min-height: 115px; margin-top: 8px; padding: 13px 10px 4px; background-color: #261c16; }
 .settings-page > * { color: #ffecd1; margin-bottom: 7px; font-size: 17px; }
-.room { position: absolute; left: 3%; top: 14%; bottom: 9%; width: 38%; max-width: 550px; display: none; }
-.in-room .game-title { top: 2%; font-size: 48px; }
-.room Button { margin-top: 8px; flex-shrink: 0; }
-.room Label { font-size: 17px; margin-top: 4px; }
-.room .heading { font-size: 25px; }
-.room .rules-heading { margin-top: 14px; margin-bottom: 5px; }
-.room SliderInt { margin-bottom: 6px; color: #ffecd1; }
-.title-status { position: absolute; bottom: 7%; left: 10%; right: 10%; -unity-text-align: middle-center; font-size: 19px; color: #fff0d2; text-shadow: 0 2px 3px black; }
-.version { position: absolute; bottom: 8px; right: 13px; color: #fff0d9; text-shadow: 0 2px 3px black; font-size: 15px; }
-.palette { margin-top: 8px; }
-.palette Button { flex-grow: 1; min-height: 25px; height: 27px; border-radius: 2px; background-image: none; border-width: 2px; border-color: #241911; }
+.room { position: absolute; left: 2%; top: 17%; bottom: 3%; width: 31%; max-width: 470px; padding: 14px; display: none; }
+.in-room .game-title { top: 2%; height: 15%; }
+.room Button { min-height: 30px; margin: 3px 0; font-size: 15px; flex-shrink: 0; }
+.room Label { font-size: 14px; }
+.room .heading { font-size: 22px; margin: 0; padding: 0; border-bottom-width: 0; flex-grow: 1; }
+.room-header { align-items: center; margin-bottom: 6px; padding-bottom: 5px; border-bottom-width: 1px; border-bottom-color: #8d6947; }
+.room .room-leave { margin-left: 4px; padding: 0 9px; color: #ffb4a7; -unity-background-image-tint-color: #e3a392; }
+.room-body { flex-grow: 1; flex-shrink: 1; min-height: 0; margin-top: 4px; }
+.room-section { flex-shrink: 0; margin: 2px 3px 6px 0; padding: 7px 8px; background-color: #261c16; border-width: 1px; border-color: #664a34; }
+.room .room-section-title { margin: 2px 0 4px; color: #f1d4a0; -unity-font-style: bold; }
+.room SliderInt { flex-direction: column; align-items: stretch; margin: 0 0 5px; color: #ffecd1; }
+.room SliderInt > .unity-base-field__label { margin: 0; min-width: 0; width: auto; }
+.room SliderInt > .unity-base-field__input { min-height: 20px; }
+.title-status { position: absolute; bottom: 7%; left: 10%; right: 10%; -unity-text-align: middle-center; white-space: normal; font-size: 17px; color: #fff0d2; text-shadow: 0 2px 3px black; }
+.version { position: absolute; bottom: 8px; right: 13px; color: #e4d4ba; text-shadow: 0 2px 3px black; font-size: 13px; }
+.room .palette Button { flex-grow: 1; flex-shrink: 1; min-width: 0; min-height: 20px; height: 23px; margin: 0 2px; border-radius: 2px; background-image: none; border-width: 2px; border-color: #241911; }
+.room .palette Button.selected { border-color: #fff4dd; opacity: 1; }
 .title-layout .unity-base-field__label { color: #fff2d9; text-shadow: 0 1px 2px #170e09; }
-.title-layout .unity-text-input { color: #fff2d9; background-color: #241811; background-image: url("Art/Interface/inset-field.png"); -unity-slice-left: 7; -unity-slice-right: 7; -unity-slice-top: 7; -unity-slice-bottom: 7; border-color: #aa8056; }
-.title-layout .unity-text-input:focus { border-color: #ffcf8a; }
-.room #room-self, .room #room-peer { text-shadow: 0 1px 2px #130c08; }
-.connect-cancel { position: absolute; bottom: 12%; left: 45%; width: 10%; min-width: 100px; display: none; }
+.title-layout TextField > .unity-base-text-field__input {
+    color: #fff2d9;
+    background-color: #211913;
+    background-image: none;
+    border-width: 1px;
+    border-color: #96714b;
+    border-radius: 0;
+    padding: 4px 7px;
+}
+.title-layout TextField:focus > .unity-base-text-field__input,
+.title-layout TextField > .unity-base-text-field__input:focus { border-color: #f4d294; }
+.title-layout .unity-base-slider__tracker { background-color: #493323; border-color: #8b6747; border-radius: 0; }
+.title-layout .unity-base-slider__dragger { background-color: #d2a66d; border-color: #745335; border-radius: 0; }
+.title-layout .unity-base-slider__text-field, .title-layout .unity-base-slider__text-field .unity-base-text-field__input {
+    color: #261810;
+    background-color: #e8cca0;
+    background-image: none;
+    border-color: #9b7048;
+    text-shadow: 0 0 #00000000;
+}
+.room-player { align-items: center; margin-bottom: 3px; background-color: #2e2017; }
+.room-player-name { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; padding: 4px 6px; background-color: #483321; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; text-shadow: 0 1px 2px #130c08; }
+.room .room-player-status { flex-shrink: 0; margin: 0; padding: 4px 5px; color: #f4dfbe; font-size: 12px; }
+.room-seats { align-items: center; margin-bottom: 6px; }
+.room-seats Label { flex-grow: 1; }
+.room-seats Button { min-width: 26px; min-height: 25px; margin: 0 0 0 3px; }
+.room .unity-scroll-view__vertical-scroller { width: 13px; background-color: #352419; }
+.room .unity-scroller__low-button, .room .unity-scroller__high-button { display: none; }
+.room .unity-scroller__slider .unity-base-slider__tracker { background-color: #352419; border-width: 0; }
+.room .unity-scroller__slider .unity-base-slider__dragger { background-color: #b08756; border-color: #5c3a24; }
+.title-layout .close { margin-top: 12px; }
+.title-layout .connect-cancel { position: absolute; bottom: 12%; left: 50%; translate: -50% 0; min-width: 100px; display: none; }

@@ -60,11 +60,13 @@ public static class ArmySelectionChecks
             Require(selected.Count == 0, "No living soldiers must produce an empty selection.");
             var ui = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/DivineWar/전장.uxml").CloneTree();
             var hint = ui.Q<Label>("army-selection-hint");
-            Require(hint != null && hint.text.Contains("[Z]") && hint.text.Contains("[X]") && hint.text.Contains("[C]") && hint.text.Contains("[V]") && hint.pickingMode == PickingMode.Ignore,
+            Require(hint != null && hint.text == "[Z] 주민 · [X] 병사 · [C] 브루저 · [V] 아처 · [N] 철거인 · [M] 방패병" && hint.pickingMode == PickingMode.Ignore,
                 "Authored shortcut hint must exist and allow pointer input through it.");
             var markup = System.IO.File.ReadAllText("Assets/DivineWar/전장.uxml");
-            Require(markup.Contains("top: 62%;") && markup.Contains("name=\"army-selection-hint\" text=\"[Z] 주민 · [X] 병사 · [C] 브루저 · [V] 아처\" picking-mode=\"Ignore\" style=\"display: none;"),
+            Require(markup.Contains("top: 62%;") && hint.style.display.value == DisplayStyle.None,
                 "Hint must start hidden and sit slightly below the screen center.");
+            Require(ui.Q<Button>("select-demolisher")?.text == "철거인 [N]" &&
+                ui.Q<Button>("select-shieldbearer")?.text == "방패병 [M]", "New roles must expose their shortcut in the selection bar.");
             var skills = ui.Q<ScrollView>("debug-scroll");
             for (int i = 0; i < 8; i++)
                 Require(skills.Q<Button>($"debug-skill-{i}") != null, $"Debug skill option {i + 1} must be reachable in the scroll view.");
@@ -103,7 +105,7 @@ public static class ArmySelectionChecks
             state.대상들[2].체력 = 0;
             Recount();
             Require(corpsCounts[0] == 0, "An empty corps must not appear on the minimap.");
-            Debug.Log("[ArmySelectionChecks] ALL PASSED: 24 selection, corps, and authored UI checks.");
+            Debug.Log("[ArmySelectionChecks] ALL PASSED: selection, corps, and authored UI checks.");
         }
         finally
         {

@@ -42,7 +42,8 @@ sealed class 전장그림자 : IDisposable
             0, SpriteMeshType.FullRect);
 
         유닛 = new (SpriteRenderer, SpriteRenderer)[슬롯.Length];
-        for (int i = 0; i < 슬롯.Length; i++) 유닛[i] = (슬롯[i], 그림자생성());
+        for (int i = 0; i < 슬롯.Length; i++)
+            if (슬롯[i] != null) 유닛[i] = (슬롯[i], 그림자생성());
 
         var 지형원본 = new HashSet<SpriteRenderer>(자원);
         if (장식지형 != null)
@@ -77,6 +78,7 @@ sealed class 전장그림자 : IDisposable
         for (int i = 0; i < 유닛.Length; i++)
         {
             var (원본, 그림자) = 유닛[i];
+            if (그림자 == null) continue;
             var 대상 = 대상들[i];
             그림자.enabled = 대상 is { 생존: true } && 본체표시됨(원본);
             if (!그림자.enabled) continue;

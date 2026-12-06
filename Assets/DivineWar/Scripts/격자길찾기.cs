@@ -37,7 +37,7 @@ public sealed class 격자길찾기
     {
         this.바닥 = 바닥;
         this.지형 = 지형;
-        구역 = 바닥.cellBounds;
+        구역 = 지형?.칸범위 ?? 바닥.cellBounds;
         var 왼쪽아래 = 바닥.CellToWorld(구역.min);
         var 오른쪽위 = 바닥.CellToWorld(구역.max);
         전장범위 = Rect.MinMaxRect(왼쪽아래.x, 왼쪽아래.y, 오른쪽위.x, 오른쪽위.y);
@@ -56,7 +56,7 @@ public sealed class 격자길찾기
         for (int i = 0; i < 칸수; i++)
         {
             var 칸 = 칸좌표(i);
-            통행[i] = 바닥.HasTile(칸) && !장애물.HasTile(칸) && 지형?.차단됨(칸) != true;
+            통행[i] = 바닥.HasTile(칸) && (장애물 == null || !장애물.HasTile(칸)) && 지형?.차단됨(칸) != true;
             이동비용[i] = 지형?.이동비용(칸) ?? 전장지형.평지비용;
             중심[i] = 바닥.GetCellCenterWorld(칸);
             채집물중심차단[i] = 지형?.채집물에막힘(중심[i]) == true;
@@ -114,11 +114,25 @@ public sealed class 격자길찾기
 
     internal List<Vector2> 연결된칸중심들(Vector2 시작위치)
     {
-        var 위치들 = new List<Vector2>();
-        var 시작 = 위치칸(시작위치);
-        if (!통행가능(시작위치)) return 위치들;
+        return 통행가능(시작위치) ? 연결탐색(위치칸(시작위치), 시작위치, new bool[통행.Length]) : new();
+    }
 
+    internal List<Vector2> 가장넓은연결구역()
+    {
         var 방문 = new bool[통행.Length];
+        var 최대구역 = new List<Vector2>();
+        for (int 번호 = 0; 번호 < 통행.Length; 번호++)
+        {
+            if (방문[번호] || !통행가능(번호)) continue;
+            var 후보 = 연결탐색(번호, 중심[번호], 방문);
+            if (후보.Count > 최대구역.Count) 최대구역 = 후보;
+        }
+        return 최대구역;
+    }
+
+    List<Vector2> 연결탐색(int 시작, Vector2 시작위치, bool[] 방문)
+    {
+        var 위치들 = new List<Vector2>();
         var 대기 = new Queue<int>();
         방문[시작] = true;
         대기.Enqueue(시작);

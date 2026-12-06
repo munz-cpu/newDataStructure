@@ -4,7 +4,7 @@ public sealed partial class 전장규칙
 {
     void 왕능력치갱신()
     {
-        for (int 팀 = 0; 팀 < 2; 팀++)
+        for (int 팀 = 0; 팀 < 상태.진영들.Length; 팀++)
         {
             var 왕 = 상태.대상들[왕번호(팀)];
             var 진영 = 상태.진영들[팀];

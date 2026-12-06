@@ -50,6 +50,7 @@ public static class DivineWarBuild
         Build(BuildTarget.StandaloneLinux64, "development", server: true, localTest: true);
     }
 
+    [MenuItem("DivineWar/Validation/Build Windows Local Multiplayer")]
     public static void LocalValidationWindows() => Build(BuildTarget.StandaloneWindows64, "development", localTest: true);
 
     static void Build(BuildTarget target, string environment, bool server = false, bool localTest = false)

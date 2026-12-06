@@ -136,7 +136,7 @@ public sealed class 전장상태
     public List<Vector2> 제거된수풀 = new();
     public string[] 플레이어이름;
     public int[] 진영색;
-    public int 자원생성률 = 100, 지도크기 = 100;
+    public int 자원원천개수, 지도크기 = 전장규칙.기본지도너비;
     public float 초반보호종료;
     public int 지도시드;
     public 전장대상[] 대상들;
@@ -145,12 +145,18 @@ public sealed class 전장상태
     public 진영상태[] 진영들;
     public int[] 자원잔량;
     public float[] 자원재생완료시각;
-    public List<Vector2> 청록왕경로, 적색왕경로;
+    public 왕경로상태[] 왕경로들;
     public List<스킬지대> 지대들 = new();
     public List<처치기록> 처치들 = new();
     public int 처치순번;
     public float 시간;
     public int 승자 = -1;
+}
+
+[Serializable]
+public sealed class 왕경로상태
+{
+    public List<Vector2> 지점들 = new();
 }
 
 [Serializable]
@@ -169,9 +175,10 @@ public struct 자원지점
     public int 재화번호;
     [Min(0)] public int 최대수량;
     [NonSerialized] public bool 숲나무;
+    [NonSerialized] internal bool 생성자원;
     [NonSerialized] public Vector3 숲위치;
 
-    public Vector3 위치 => 숲나무 ? 숲위치 : 오브젝트.position;
+    public Vector3 위치 => 숲나무 || 생성자원 ? 숲위치 : 오브젝트.position;
     public int 채집한도
     {
         get
@@ -188,23 +195,28 @@ public sealed partial class 전장규칙
     const float 달리기배율 = 1.45f, 초당스태미나소모 = 22f, 초당스태미나회복 = 26f;
     const float 스태미나회복지연 = .75f, 달리기재개스태미나 = 20f;
     public const int 병력제한 = 48;
+    public const int 최대진영수 = 4;
+    public const int 최소자원원천개수 = 85, 기본자원원천개수 = 180, 최대자원원천개수 = 300;
+    public const int 최소지도너비 = 96, 기본지도너비 = 136, 최대지도너비 = 220;
+    public const int 최소회관체력 = 250, 기본회관체력 = 1350, 최대회관체력 = 6000;
+    public const int 최대초반보호분 = 30;
     public const int 주민제한 = 24;
     public const int 병사시작칸 = 6 + 주민제한;
     public const int 진영칸 = 병사시작칸 + 병력제한;
     public const float 주민훈련시간 = 6f;
-    public const int 울타리시작칸 = 진영칸 * 2;
+    public const int 울타리시작칸 = 진영칸 * 최대진영수;
     public const int 울타리제한 = 기본울타리한도 + 울타리보상증가;
     public const int 울타리보상증가 = 12;
-    internal const int 모닥불시작칸 = 울타리시작칸 + 울타리제한 * 2;
-    const int 추가모닥불시작칸 = 깃발시작칸 + 깃발제한 * 2;
-    public const int 채굴시설시작칸 = 추가모닥불시작칸 + 2;
+    internal const int 모닥불시작칸 = 울타리시작칸 + 울타리제한 * 최대진영수;
+    const int 추가모닥불시작칸 = 깃발시작칸 + 깃발제한 * 최대진영수;
+    public const int 채굴시설시작칸 = 추가모닥불시작칸 + 최대진영수;
     internal const int 제재소한도 = 3;
     const int 기본제재소슬롯 = 2;
-    const int 추가제재소시작칸 = 채굴시설시작칸 + 기존채굴시설종류수 * 채굴시설한도 * 2;
-    internal const int 추가채굴시설시작칸 = 추가제재소시작칸 + (제재소한도 - 기본제재소슬롯) * 2;
-    public const int 천막시작칸 = 추가채굴시설시작칸 + 추가채굴시설종류수 * 채굴시설한도 * 2;
-    public const int 신규훈련소시작칸 = 천막시작칸 + 천막한도 * 2;
-    public const int 전체칸 = 신규훈련소시작칸 + 신규훈련소한도 * 4;
+    const int 추가제재소시작칸 = 채굴시설시작칸 + 기존채굴시설종류수 * 채굴시설한도 * 최대진영수;
+    internal const int 추가채굴시설시작칸 = 추가제재소시작칸 + (제재소한도 - 기본제재소슬롯) * 최대진영수;
+    public const int 천막시작칸 = 추가채굴시설시작칸 + 추가채굴시설종류수 * 채굴시설한도 * 최대진영수;
+    public const int 신규훈련소시작칸 = 천막시작칸 + 천막한도 * 최대진영수;
+    public const int 전체칸 = 신규훈련소시작칸 + 신규훈련소한도 * 최대진영수 * 2;
     internal const int 모닥불한도 = 2;
     internal const int 나무울타리건설 = 4, 돌울타리건설 = 5, 모닥불건설 = 6;
     internal const float 울타리건설시간 = 3f, 모닥불건설시간 = 3f;
@@ -269,9 +281,10 @@ public sealed partial class 전장규칙
     readonly List<Vector2> 도달확인경로 = new();
     readonly 격자길찾기 길찾기;
     readonly 격자길찾기.이동경로[] 경로들 = new 격자길찾기.이동경로[전체칸];
-    readonly (Vector2 방향, float 만료)[] 왕방향입력 = new (Vector2, float)[2];
-    readonly float[] 달리기입력종료 = new float[2];
+    readonly (Vector2 방향, float 만료)[] 왕방향입력 = new (Vector2, float)[최대진영수];
+    readonly float[] 달리기입력종료 = new float[최대진영수];
     readonly System.Random 난수;
+    readonly int AI팀마스크;
     readonly 전장짐승 짐승들;
     // 실제 주민/건물 참조를 보관해 사망 후 같은 슬롯에 생긴 새 대상을 훈련하지 않는다.
     sealed class 훈련신청
@@ -281,10 +294,29 @@ public sealed partial class 전장규칙
         public int 비용산정병력;
         public float 남은시간;
     }
-    readonly Queue<훈련신청>[] 훈련대기열 = { new(), new() };
+    readonly Queue<훈련신청>[] 훈련대기열;
     public 전장상태 상태 { get; }
     public static int 왕번호(int 팀) => 팀 * 진영칸;
     public static int 회관번호(int 팀) => 왕번호(팀) + 1;
+    internal static bool 진영생존(전장상태 상태, int 팀) =>
+        (uint)팀 < (uint)상태.진영들.Length && 상태.대상들[회관번호(팀)] is { 생존: true };
+
+    internal static 전장대상 가까운적회관(전장상태 상태, int 팀, Vector2 위치)
+    {
+        전장대상 회관 = null;
+        float 최단거리 = float.PositiveInfinity;
+        int 진영수 = 상태.진영들?.Length ?? 2;
+        for (int 상대 = 0; 상대 < 진영수; 상대++)
+        {
+            int 번호 = 회관번호(상대);
+            if (상대 == 팀 || 번호 >= 상태.대상들.Length || 상태.대상들[번호] is not { 생존: true } 후보) continue;
+            float 거리 = (후보.위치 - 위치).sqrMagnitude;
+            if (거리 >= 최단거리) continue;
+            회관 = 후보;
+            최단거리 = 거리;
+        }
+        return 회관;
+    }
     internal static int 주민순번(int 팀, int 슬롯번호) => 슬롯번호 - 왕번호(팀) - (병사시작칸 - 주민제한);
     internal static int 제재소번호(int 팀, int 순번) => 순번 < 기본제재소슬롯 ? 왕번호(팀) + 2 + 순번
         : 추가제재소시작칸 + 팀 * (제재소한도 - 기본제재소슬롯) + 순번 - 기본제재소슬롯;
@@ -387,71 +419,128 @@ public sealed partial class 전장규칙
     }
 
     public 전장규칙(자원지점[] 자원들, 격자길찾기 길찾기, Vector2[] 거점들, 왕직업 청, 왕직업 적, int 시드,
-        int 청장착 = 왕직업목록.기본장착, int 적장착 = 왕직업목록.기본장착, bool 디버그연습전 = false, int 자원생성률 = 100, int 회관체력률 = 100, int 보호시간 = 0, int 지도크기 = 100)
+        int 청장착 = 왕직업목록.기본장착, int 적장착 = 왕직업목록.기본장착, bool 디버그연습전 = false,
+        int 자원원천개수 = 0, int 회관체력 = 기본회관체력, int 보호시간 = 0, int 지도크기 = 기본지도너비)
+        : this(자원들, 길찾기, 거점들, new[] { (청, 청장착), (적, 적장착) }, 시드,
+            디버그연습전, 자원원천개수, 회관체력, 보호시간, 지도크기) { }
+
+    public 전장규칙(자원지점[] 자원들, 격자길찾기 길찾기, Vector2[] 거점들, (왕직업 직업, int 장착)[] 참가직업들,
+        int 시드, bool 디버그연습전 = false, int 자원원천개수 = 0, int 회관체력 = 기본회관체력,
+        int 보호시간 = 0, int 지도크기 = 기본지도너비,
+        int AI팀마스크 = 0, Vector2[] 확정회관들 = null, Vector2[] 확정시련들 = null)
     {
+        if (참가직업들.Length is < 2 or > 최대진영수) throw new ArgumentOutOfRangeException(nameof(참가직업들));
         this.자원들 = 자원들;
         this.길찾기 = 길찾기;
-        this.디버그연습전 = 디버그연습전;
+        this.AI팀마스크 = AI팀마스크;
+        this.디버그연습전 = 디버그연습전 && 참가직업들.Length == 2;
         for (int i = 0; i < 경로들.Length; i++) 경로들[i] = new 격자길찾기.이동경로();
+        훈련대기열 = Array.ConvertAll(참가직업들, _ => new Queue<훈련신청>());
         난수 = new System.Random(시드);
         상태 = new 전장상태
         {
             지도시드 = 시드,
             대상들 = new 전장대상[전체칸],
-            진영들 = new[] { 새진영(청, 청장착), 새진영(적, 적장착) },
-            자원생성률 = Mathf.Clamp(자원생성률, 50, 200),
-            지도크기 = Mathf.Clamp(지도크기, 90, 125),
-            초반보호종료 = Mathf.Clamp(보호시간, 0, 900),
-            자원잔량 = Array.ConvertAll(자원들, 지점 => Mathf.Max(1, Mathf.RoundToInt(지점.채집한도 * Mathf.Clamp(자원생성률, 50, 200) / 100f))),
+            진영들 = Array.ConvertAll(참가직업들, 선택 => 새진영(선택.직업, 선택.장착)),
+            자원원천개수 = 자원원천개수,
+            지도크기 = Mathf.Clamp(지도크기, 최소지도너비, 최대지도너비),
+            초반보호종료 = Mathf.Clamp(보호시간, 0, 최대초반보호분 * 60),
             자원재생완료시각 = new float[자원들.Length]
         };
-        var (청록거점, 적색거점) = 시작거점쌍선택(거점들);
-        for (int 팀 = 0; 팀 < 2; 팀++)
+        상태.자원잔량 = Array.ConvertAll(자원들, 지점 => 지점.채집한도);
+        Vector2[] 경기거점들;
+        if (확정회관들 != null)
+            경기거점들 = 확정회관들;
+        else if (길찾기.지형 != null)
+            경기거점들 = 연결시작거점선택(참가직업들.Length);
+        else if (참가직업들.Length == 2)
         {
-            Vector2 거점 = 팀 == 0 ? 청록거점 : 적색거점;
-            float 안쪽 = -Mathf.Sign(거점.x);
-            배치(회관번호(팀), 팀, 대상종류.회관, 거점, Mathf.RoundToInt(1350 * Mathf.Clamp(회관체력률, 50, 250) / 100f));
+            var (첫거점, 다음거점) = 시작거점쌍선택(거점들);
+            경기거점들 = new[] { 첫거점, 다음거점 };
+        }
+        else 경기거점들 = 다인시작거점선택(거점들, 참가직업들.Length);
+        for (int 팀 = 0; 팀 < 참가직업들.Length; 팀++)
+        {
+            Vector2 거점 = 경기거점들[팀];
+            float 안쪽 = 안쪽방향(거점);
+            배치(회관번호(팀), 팀, 대상종류.회관, 거점, Mathf.Clamp(회관체력, 최소회관체력, 최대회관체력));
             배치(왕번호(팀), 팀, 대상종류.왕, 거점 + new Vector2(안쪽 * 2, 0), 능력치(대상종류.왕, 상태.진영들[팀].직업).체력);
             배치(빈칸(상태, 팀, 대상종류.주민), 팀, 대상종류.주민, 거점 + new Vector2(안쪽, -1.8f), 능력치(대상종류.주민).체력);
         }
+        if (확정시련들 != null)
+            상태.시련들 = Array.ConvertAll(확정시련들, 위치 => new 시련상태 { 위치 = 위치 });
         짐승들 = new 전장짐승(상태, 길찾기, 시드);
         왕기술효과갱신();
         왕능력치갱신();
     }
 
-    (Vector2, Vector2) 시작거점쌍선택(Vector2[] 거점들)
+    static float 안쪽방향(Vector2 거점) => 거점.x < 0 ? 1 : -1;
+
+    Vector2[] 연결시작거점선택(int 인원)
     {
-        if (길찾기.지형 != null)
+        var 연결구역 = 길찾기.가장넓은연결구역();
+        var 연결칸 = new HashSet<Vector2>(연결구역);
+        bool 접근가능(Vector2 위치) => 길찾기.정적통행가능(위치) && 연결칸.Contains(길찾기.중심정렬(위치));
+        var 전장 = 길찾기.전장범위;
+        var 내부 = Rect.MinMaxRect(전장.xMin + 4, 전장.yMin + 4, 전장.xMax - 4, 전장.yMax - 4);
+        var 후보들 = 연결구역.FindAll(위치 =>
         {
-            const float 최소간격 = 38f;
-            var 후보들 = new List<Vector2>();
-            foreach (var 후보 in 길찾기.연결된칸중심들(거점들[0]))
-            {
-                if (!시작거점가능(후보) || !시작자원가까움(후보)) continue;
-                float 안쪽 = -Mathf.Sign(후보.x);
-                if (!길찾기.정적통행가능(후보 + new Vector2(안쪽, 0))
-                    || !길찾기.정적통행가능(후보 + new Vector2(안쪽, -1))
-                    || !길찾기.정적통행가능(후보 + new Vector2(안쪽 * 5, 0))
-                    || !길찾기.정적통행가능(후보 - new Vector2(안쪽 * 3, 0))) continue;
-                후보들.Add(후보);
-            }
+            float 안쪽 = 안쪽방향(위치);
+            return 내부.Contains(위치) && 시작건물자리가능(위치)
+                && 접근가능(위치 + Vector2.down * 1.1f)
+                && 접근가능(위치 + new Vector2(안쪽 * 2, 0))
+                && 접근가능(위치 + new Vector2(안쪽, -1.8f));
+        });
+        var 넓은후보들 = 후보들.FindAll(위치 => 시작거점가능(위치) && 시작자원가까움(위치)
+            && 접근가능(위치 + Vector2.up * 2.5f) && 접근가능(위치 + Vector2.down * 2.5f)
+            && 접근가능(위치 + Vector2.left * 2.5f) && 접근가능(위치 + Vector2.right * 2.5f));
+        if (넓은후보들.Count >= 인원) 후보들 = 넓은후보들;
+        return 멀리떨어진거점선택(후보들, 인원);
+    }
 
-            while (후보들.Count > 1)
-            {
-                int 번호 = 난수.Next(후보들.Count);
-                var 첫거점 = 후보들[번호];
-                var 상대후보들 = 후보들.FindAll(후보 => (후보 - 첫거점).sqrMagnitude >= 최소간격 * 최소간격);
-                if (상대후보들.Count > 0)
-                {
-                    var 상대거점 = 상대후보들[난수.Next(상대후보들.Count)];
-                    return 난수.Next(2) == 0 ? (첫거점, 상대거점) : (상대거점, 첫거점);
-                }
+    Vector2[] 다인시작거점선택(Vector2[] 거점들, int 인원)
+    {
+        var 후보들 = 길찾기.연결된칸중심들(거점들[0]);
+        후보들.RemoveAll(후보 =>
+        {
+            float 안쪽 = 안쪽방향(후보);
+            return !시작거점가능(후보) || !시작자원가까움(후보)
+                || !길찾기.정적통행가능(후보 + new Vector2(안쪽 * 2, 0))
+                || !길찾기.정적통행가능(후보 + new Vector2(안쪽, -1.8f));
+        });
+        if (후보들.Count < 인원)
+            return 거점들[..인원];
+        return 멀리떨어진거점선택(후보들, 인원);
+    }
 
-                후보들[번호] = 후보들[^1];
-                후보들.RemoveAt(후보들.Count - 1);
+    Vector2[] 멀리떨어진거점선택(List<Vector2> 후보들, int 인원)
+    {
+        if (후보들.Count < 인원) throw new InvalidOperationException("연결된 전장에 시작 지점이 부족합니다.");
+        var 결과 = new Vector2[인원];
+        결과[0] = 후보들[난수.Next(후보들.Count)];
+        for (int 팀 = 1; 팀 < 인원; 팀++)
+        {
+            float 최적거리 = -1;
+            foreach (var 후보 in 후보들)
+            {
+                float 최소거리 = float.PositiveInfinity;
+                for (int 앞 = 0; 앞 < 팀; 앞++)
+                    최소거리 = Mathf.Min(최소거리, (후보 - 결과[앞]).sqrMagnitude);
+                if (최소거리 <= 최적거리) continue;
+                결과[팀] = 후보;
+                최적거리 = 최소거리;
             }
         }
+        for (int 팀 = 결과.Length - 1; 팀 > 0; 팀--)
+        {
+            int 교환 = 난수.Next(팀 + 1);
+            (결과[팀], 결과[교환]) = (결과[교환], 결과[팀]);
+        }
+        return 결과;
+    }
 
+    (Vector2, Vector2) 시작거점쌍선택(Vector2[] 거점들)
+    {
         int 왼쪽팀 = 난수.Next(2);
         var 왼쪽 = 시작거점선택(거점들[0], 거점들[1], -1);
         var 오른쪽 = 시작거점선택(거점들[2], 거점들[3], 1);
@@ -617,7 +706,7 @@ public sealed partial class 전장규칙
 
     public void 명령(int 팀, 전장명령 내용)
     {
-        if (상태.승자 >= 0 || 내용 == null || 팀 < 0 || 팀 > 1) return;
+        if (상태.승자 >= 0 || 내용 == null || !진영생존(상태, 팀)) return;
         if (팀 == 0 && 디버그자동플레이) return;
         if (!float.IsFinite(내용.위치.x) || !float.IsFinite(내용.위치.y)) return;
         var 위치 = 제한(내용.위치);
@@ -689,8 +778,8 @@ public sealed partial class 전장규칙
                 break;
             case 명령종류.부대이동:
                 var 이동부대 = new List<전장대상>(내부대(팀, 내용.부대));
-                var 적회관 = 상태.대상들[회관번호(1 - 팀)];
-                if ((위치 - 적회관.위치).sqrMagnitude > 12f * 12f || !울타리돌파명령(이동부대, 위치))
+                var 적회관 = 가까운적회관(상태, 팀, 위치);
+                if (적회관 == null || (위치 - 적회관.위치).sqrMagnitude > 12f * 12f || !울타리돌파명령(이동부대, 위치))
                     부대이동지정(이동부대, 위치, true);
                 break;
             case 명령종류.건설:
@@ -1064,9 +1153,6 @@ public sealed partial class 전장규칙
         메시지(팀, "자원 원천을 제거했습니다.");
     }
 
-    internal static int 자원저장량(전장상태 상태, 자원지점 지점) =>
-        Mathf.Max(1, Mathf.RoundToInt(지점.채집한도 * 상태.자원생성률 / 100f));
-
     void 자원재생()
     {
         for (int i = 고갈자원들.Count - 1; i >= 0; i--)
@@ -1074,7 +1160,7 @@ public sealed partial class 전장규칙
             int 번호 = 고갈자원들[i];
             if (상태.시간 < 상태.자원재생완료시각[번호]) continue;
             var 지점 = 자원들[번호];
-            상태.자원잔량[번호] = 자원저장량(상태, 지점);
+            상태.자원잔량[번호] = 지점.채집한도;
             상태.자원재생완료시각[번호] = 0;
             if (지점.숲나무) 길찾기.숲나무반영(지점.위치, true);
             고갈자원들.RemoveAt(i);
@@ -1364,7 +1450,7 @@ public sealed partial class 전장규칙
         float 최대 = 신청.건물.종류 switch
         {
             대상종류.철거인훈련소 => 65,
-            대상종류.방패병훈련소 => 340,
+            대상종류.방패병훈련소 => 420,
             _ => 전문 ? Mathf.Max(기본병사.체력, 신청.주민.최대체력) + (궁수 ? 20 : 160) : 기본병사.체력
         };
         var 병사 = 배치(칸, 팀, 대상종류.병사, 신청.주민.위치, 최대);
@@ -1598,7 +1684,8 @@ public sealed partial class 전장규칙
     bool 표적보임(int 팀, 전장대상 대상) => 대상.훈련남음 <= 0 && 직업표적보임(팀, 대상);
 
     static bool 초반보호중(전장상태 상태, int 공격팀, 전장대상 대상) =>
-        상태.시간 < 상태.초반보호종료 && 공격팀 is 0 or 1 && 대상.팀 is 0 or 1 && 공격팀 != 대상.팀
+        상태.시간 < 상태.초반보호종료 && (uint)공격팀 < (uint)상태.진영들.Length
+        && (uint)대상.팀 < (uint)상태.진영들.Length && 공격팀 != 대상.팀
         && 대상.종류 != 대상종류.시련보스 && !대상.연습허수아비;
 
     void 피해(int 번호, float 피해량, int 공격팀) => 피해적용(번호, 피해량, 공격팀, 진영공격: true);
@@ -1661,13 +1748,36 @@ public sealed partial class 전장규칙
             건물자리해제(번호, 대상);
             if (적진영공격) 적재화약탈(공격팀, 대상.팀);
         }
-        if (대상.종류 == 대상종류.회관) 상태.승자 = 공격팀;
+        if (대상.종류 == 대상종류.회관) 진영탈락(대상.팀);
         if (대상.종류 == 대상종류.왕)
         {
             왕방향입력[대상.팀] = default;
             돌진들[대상.팀] = null;
             대상.재등장 = 14;
         }
+    }
+
+    internal void 진영탈락(int 팀)
+    {
+        if ((uint)팀 >= (uint)상태.진영들.Length || 상태.승자 >= 0) return;
+        for (int 번호 = 0; 번호 < 상태.대상들.Length; 번호++)
+        {
+            if (상태.대상들[번호] is not { } 대상 || 대상.팀 != 팀 || 대상.종류 == 대상종류.시련보스) continue;
+            if (대상.생존 && 대상.건물) 건물자리해제(번호, 대상);
+            대상.체력 = 0;
+            대상.재등장 = 0;
+        }
+        왕방향입력[팀] = default;
+        돌진들[팀] = null;
+        훈련대기열[팀].Clear();
+        int 생존팀 = -1;
+        for (int 상대 = 0; 상대 < 상태.진영들.Length; 상대++)
+        {
+            if (!진영생존(상태, 상대)) continue;
+            if (생존팀 >= 0) return;
+            생존팀 = 상대;
+        }
+        상태.승자 = 생존팀;
     }
 
     internal static bool 철거가능(전장대상 대상, int 팀) =>
@@ -1715,13 +1825,16 @@ public sealed partial class 전장규칙
     {
         if (상태.승자 >= 0) return;
         if (!float.IsFinite(초) || 초 < 0) return;
+        혼자 &= 상태.진영들.Length == 2;
         상태.시간 += 초;
         자원재생();
         기본공격진행(초);
         직업지대진행(초);
         대규모교전확인();
-        for (int 팀 = 0; 팀 < 2; 팀++) 경제(팀, 초);
-        Span<bool> 달린팀 = stackalloc bool[2] { false, false };
+        for (int 팀 = 0; 팀 < 상태.진영들.Length; 팀++)
+            if (진영생존(상태, 팀)) 경제(팀, 초);
+        Span<bool> 달린팀 = stackalloc bool[최대진영수];
+        달린팀.Clear();
         for (int i = 0; i < 전체칸 && 상태.승자 < 0; i++)
         {
             var 대상 = 상태.대상들[i];
@@ -1733,7 +1846,7 @@ public sealed partial class 전장규칙
             }
             if (!대상.생존)
             {
-                if (대상.종류 == 대상종류.왕 && (대상.재등장 -= 초) <= 0)
+                if (대상.종류 == 대상종류.왕 && 진영생존(상태, 대상.팀) && (대상.재등장 -= 초) <= 0)
                     왕부활(i, 대상);
                 continue;
             }
@@ -1765,7 +1878,8 @@ public sealed partial class 전장규칙
                 && 범위안모닥불(상태, 대상.팀, 대상.위치, 모닥불회복반경) != null)
                 대상.체력 = Mathf.Min(대상.최대체력, 대상.체력 + 모닥불초당회복 * 초);
             if (!진영.진격완료 && 대상.종류 == 대상종류.병사
-                && Vector2.Distance(대상.위치, 상태.대상들[회관번호(1 - 대상.팀)].위치) < 8)
+                && 가까운적회관(상태, 대상.팀, 대상.위치) is { } 상대회관
+                && (대상.위치 - 상대회관.위치).sqrMagnitude < 64)
                 진영.진격완료 = true;
             if (대상.종류 == 대상종류.왕 && 스킬돌진진행(대상, 초)) continue;
             if (제어진행(대상, 초)) continue;
@@ -1775,8 +1889,9 @@ public sealed partial class 전장규칙
             if (대상.종류 == 대상종류.왕 && !진영.스태미나고갈
                 && 달리기입력종료[대상.팀] > 상태.시간)
                 달리기시간 = Mathf.Min(초, 진영.스태미나 / 초당스태미나소모);
-            if (혼자 && 대상.종류 == 대상종류.왕 && AI조종중(대상.팀)) AI왕표적확인(대상);
-            유닛진행(i, 대상, 초, 달리기시간, 혼자 && AI조종중(대상.팀));
+            bool AI조종 = AI조종중(대상.팀, 혼자);
+            if (AI조종 && 대상.종류 == 대상종류.왕) AI왕표적확인(대상);
+            유닛진행(i, 대상, 초, 달리기시간, AI조종);
             벽차단(대상, 이전위치);
             if (달리기시간 > 0 && 대상.위치 != 이전위치)
             {
@@ -1792,16 +1907,13 @@ public sealed partial class 전장규칙
         }
         if (상태.승자 < 0)
         {
-            for (int 팀 = 0; 팀 < 2; 팀++)
+            for (int 팀 = 0; 팀 < 상태.진영들.Length; 팀++)
                 if (!달린팀[팀]) 스태미나회복(팀, 초);
             시련진행(초);
             병사간격유지(초);
             짐승들.진행(초);
-            if (혼자)
-            {
-                if (AI조종중(1)) AI진행(1, 초);
-                if (AI조종중(0)) AI진행(0, 초);
-            }
+            for (int 팀 = 상태.진영들.Length - 1; 팀 >= 0; 팀--)
+                if (AI조종중(팀, 혼자) && 진영생존(상태, 팀)) AI진행(팀, 초);
         }
         왕기술효과갱신();
         왕능력치갱신();
@@ -2109,10 +2221,11 @@ public sealed partial class 전장규칙
     {
         int 찾음 = -1;
         float 거리 = 사거리 * 사거리;
-        for (int i = 왕번호(1 - 유닛.팀); i < 왕번호(1 - 유닛.팀) + 진영칸; i++)
+        for (int i = 0; i < 진영칸 * 상태.진영들.Length; i++)
         {
             var 대상 = 상태.대상들[i];
-            if (대상 == null || !대상.생존 || 대상.연습허수아비 || (건물제외 && 대상.건물)) continue;
+            if (대상 == null || 대상.팀 == 유닛.팀 || !대상.생존 || 대상.연습허수아비
+                || (건물제외 && 대상.건물)) continue;
             float 후보 = (대상.위치 - 유닛.위치).sqrMagnitude;
             if (후보 >= 거리 || !표적보임(유닛.팀, 대상)) continue;
             거리 = 후보;

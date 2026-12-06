@@ -26,11 +26,13 @@ public sealed class 전장입장
     public 참가연결 연결;
     public 왕직업 청록직업, 적색직업;
     public int 청록장착 = 왕직업목록.기본장착, 적색장착 = 왕직업목록.기본장착;
+    public (왕직업 직업, int 장착)[] 참가직업들;
     public int 내팀;
     public string[] 닉네임들;
     public int[] 색들;
-    public bool AI상대;
-    public int 자원생성률 = 100, 회관체력률 = 100, 보호시간, 지도크기 = 100;
+    public int AI팀마스크;
+    public int 회관체력 = 전장규칙.기본회관체력, 보호시간;
+    public 전장지도설정 지도설정;
     public static readonly Color32[] 진영색들 = { new(78, 212, 192, 255), new(255, 109, 103, 255), new(127, 175, 255, 255), new(255, 212, 113, 255), new(198, 151, 244, 255), new(153, 214, 100, 255) };
     public bool 디버그연습전;
     public static 전장입장 대기;
@@ -45,6 +47,7 @@ public sealed class 전장입장
 
 public sealed class 타이틀화면 : MonoBehaviour
 {
+    전장지도설정 로비지도 = 전장지도설정.기본;
     [SerializeField] Camera 타이틀카메라;
     [SerializeField] SpriteRenderer 타이틀문장;
     [SerializeField] CanvasGroup 메뉴카드;
@@ -72,17 +75,19 @@ public sealed class 타이틀화면 : MonoBehaviour
     int 장착구성, 고른칸;
     static string 장착저장키(왕직업 직업) => $"DivineWar.Loadout.V1.{(int)직업}";
     CancellationTokenSource 연결시도;
-    bool 이동중, 준비전달대기, 내준비, 상대준비, 로비상태전송;
-    readonly (왕직업 직업, int 장착)?[] 참가준비 = new (왕직업, int)?[2];
+    bool 이동중, 준비전달대기, 내준비, 로비상태전송;
+    readonly (왕직업 직업, int 장착)?[] 참가준비 = new (왕직업, int)?[전장규칙.최대진영수];
     float 재시도시각;
     TMP_Text 준비버튼글;
 
     const string 닉네임키 = "DivineWar.Nickname";
-    readonly string[] 참가이름 = { "", "" };
-    readonly int[] 참가색 = { 0, 1 };
+    readonly string[] 참가이름 = new string[전장규칙.최대진영수];
+    readonly int[] 참가색 = { 0, 1, 2, 3 };
     static readonly string[] 설정탭 = { "general", "sound", "controls", "graphics" };
     UnityEngine.UIElements.VisualElement 타이틀루트;
-    ulong? 마지막게스트;
+    readonly ulong?[] 마지막게스트들 = new ulong?[전장규칙.최대진영수];
+    int 방내팀 = -1, 방자리수 = 참가연결.기본방인원, 참가마스크, 준비마스크;
+    bool 호스트있는방;
     RectTransform 타이틀캔버스;
     bool 이름전달대기;
 
@@ -134,6 +139,22 @@ public sealed class 타이틀화면 : MonoBehaviour
             if (입력.keyCode is KeyCode.Return or KeyCode.KeypadEnter) { 입력.StopPropagation(); 참가제출(); }
         }, TrickleDown.TrickleDown);
         타이틀버튼("room-ready").clicked += 준비전환;
+        타이틀버튼("room-seat-add").clicked += () => 방자리수변경(1);
+        타이틀버튼("room-seat-remove").clicked += () => 방자리수변경(-1);
+        방설정준비("map-width", 전장규칙.최소지도너비, 전장규칙.최대지도너비, 전장규칙.기본지도너비);
+        방설정준비("resource-count", 24, 전장지도설정.최대원천수(로비지도.너비), 로비지도.원천수);
+        방설정준비("trial-count", 0, 전장지도설정.최대시련수(로비지도.너비), 로비지도.시련수);
+        지도설정표시();
+        foreach (string 항목 in new[] { "map-width", "resource-count", "trial-count" })
+            타이틀루트.Q<SliderInt>(항목).RegisterValueChangedCallback(_ => 지도설정변경());
+        타이틀루트.Q<TextField>("map-seed").RegisterValueChangedCallback(_ => 지도설정변경());
+        타이틀버튼("map-seed-reroll").clicked += () =>
+        {
+            if (연결?.방주인 != true || 이동중) return;
+            타이틀루트.Q<TextField>("map-seed").value = 전장지도설정.새시드().ToString();
+        };
+        방설정준비("hall-health", 전장규칙.최소회관체력, 전장규칙.최대회관체력, 전장규칙.기본회관체력);
+        방설정준비("peace-time", 0, 전장규칙.최대초반보호분, 0);
         타이틀버튼("room-leave").clicked += () => 방취소("");
         타이틀버튼("connect-cancel").clicked += () => 방취소("");
         타이틀버튼("room-code").clicked += () => GUIUtility.systemCopyBuffer = 연결?.코드 ?? "";
@@ -156,7 +177,14 @@ public sealed class 타이틀화면 : MonoBehaviour
         {
             PlayerPrefs.SetString(닉네임키, 이름표시(닉네임정리(이름란.value), "플레이어"));
             PlayerPrefs.Save();
+            if (연결?.방주인 == true)
+            {
+                참가이름[0] = 닉네임;
+                로비상태전송 = true;
+            }
+            else if (연결 != null) 이름전달대기 = true;
             타이틀팝업(null);
+            타이틀방표시();
         };
         foreach (string 탭 in 설정탭) 타이틀버튼(탭 + "-tab").clicked += () => 설정켜기(탭);
         설정토글("deselect", "DivineWar.DeselectWorkersAfterOrder", 1);
@@ -203,15 +231,23 @@ public sealed class 타이틀화면 : MonoBehaviour
         타이틀루트.Q("dialog").style.display = 선택 == null ? DisplayStyle.None : DisplayStyle.Flex;
         메뉴카드.interactable = 선택 == null;
         메뉴카드.blocksRaycasts = 선택 == null;
-        타이틀루트.Q("main-actions").SetEnabled(선택 == null && 연결 == null && 연결시도 == null);
+        주메뉴활성갱신(선택 == null);
         if (선택 == "join-panel") 타이틀루트.Q<TextField>("join-code").Focus();
+    }
+
+    void 주메뉴활성갱신(bool 팝업닫힘)
+    {
+        bool 사용가능 = 팝업닫힘 && 연결시도 == null;
+        bool 방밖 = 사용가능 && 연결 == null;
+        타이틀버튼("practice").SetEnabled(방밖);
+        타이틀버튼("multiplayer").SetEnabled(방밖);
+        타이틀버튼("tutorial").SetEnabled(방밖);
+        타이틀버튼("settings").SetEnabled(사용가능);
     }
 
     void 색변경(int 색)
     {
-        if (연결 == null) return;
-        int 팀 = 연결.방주인 ? 0 : 1;
-        if (색 == 참가색[1 - 팀]) return;
+        if (연결 == null || 이동중 || 방내팀 < 0 || 사용중인색(색, 방내팀)) return;
         if (!연결.방주인 && !연결.보내기($"P{색}")) return;
         if (!연결.방주인) return;
         참가색[0] = 색;
@@ -219,31 +255,78 @@ public sealed class 타이틀화면 : MonoBehaviour
         로비표시();
     }
 
+    bool 사용중인색(int 색, int 제외팀)
+    {
+        int 색예약 = 호스트있는방 ? (1 << 방자리수) - 1 : 참가마스크;
+        for (int 팀 = 0; 팀 < 참가색.Length; 팀++)
+            if (팀 != 제외팀 && (색예약 & (1 << 팀)) != 0 && 참가색[팀] == 색) return true;
+        return false;
+    }
+
+    void 방자리수변경(int 차이)
+    {
+        int 새자리수 = 방자리수 + 차이;
+        if (이동중 || 연결?.자리수변경(새자리수) != true) return;
+        if (차이 > 0)
+        {
+            int 자리 = 새자리수 - 1;
+            int 색 = 자리;
+            while (사용중인색(색, 자리)) 색 = (색 + 1) % 전장입장.진영색들.Length;
+            참가색[자리] = 색;
+        }
+        방자리수 = 새자리수;
+        로비상태전송 = true;
+        타이틀방표시();
+    }
+
+    bool 모든게스트준비() => (참가마스크 & ~1 & ~준비마스크) == 0;
+
     void 타이틀방표시()
     {
         if (타이틀루트 == null) return;
         제목글("title-status").text = 연결 == null ? 방상태.text : "";
         타이틀버튼("connect-cancel").style.display = 연결시도 != null && 연결 == null ? DisplayStyle.Flex : DisplayStyle.None;
         타이틀루트.Q("room").style.display = 연결 == null ? DisplayStyle.None : DisplayStyle.Flex;
-        타이틀루트.Q("main-actions").style.display = 연결 == null ? DisplayStyle.Flex : DisplayStyle.None;
-        타이틀루트.Q("main-actions").SetEnabled(연결시도 == null);
+        주메뉴활성갱신(타이틀루트.Q("dialog").style.display == DisplayStyle.None);
         타이틀루트.EnableInClassList("in-room", 연결 != null);
         if (연결 == null) return;
         bool 호스트 = 연결.방주인;
-        int 팀 = 호스트 ? 0 : 1;
-        string 내이름 = 이름표시(닉네임, "플레이어");
-        string 상대이름 = 호스트 && !연결.원격참가자있음(1) ? "AI1" : 이름표시(참가이름[1 - 팀], 호스트 ? "게스트" : "호스트");
         타이틀버튼("room-code").text = $"방 코드  {연결.코드}  ·  복사";
-        제목글("room-self").text = $"{내이름}  ·  {(호스트 ? "호스트" : 내준비 ? "준비 완료" : "준비 중")}";
-        제목글("room-peer").text = $"{상대이름}  ·  {(상대준비 || (호스트 && !연결.원격참가자있음(1)) ? "준비 완료" : "준비 중")}";
-        제목글("room-self").style.color = (Color)전장입장.진영색들[참가색[팀]];
-        제목글("room-peer").style.color = (Color)전장입장.진영색들[참가색[1 - 팀]];
-        타이틀루트.Q("host-rules").style.display = 호스트 ? DisplayStyle.Flex : DisplayStyle.None;
+        for (int 팀 = 0; 팀 < 참가색.Length; 팀++)
+        {
+            var 글 = 제목글($"room-player-{팀}");
+            글.parent.style.display = 팀 < 방자리수 ? DisplayStyle.Flex : DisplayStyle.None;
+            bool 참가 = (참가마스크 & (1 << 팀)) != 0;
+            bool AI자리 = 호스트있는방 && 팀 < 방자리수 && !참가;
+            string 이름 = 이름표시(팀 == 방내팀 ? 닉네임 : 참가이름[팀], $"플레이어 {팀 + 1}");
+            string 표시 = 팀 == 0 && 호스트있는방 ? "호스트"
+                : (준비마스크 & (1 << 팀)) != 0 ? "준비 완료" : "준비 중";
+            글.text = 참가 ? 이름 : AI자리 ? $"AI{팀}" : "빈자리";
+            글.tooltip = 글.text;
+            제목글($"room-status-{팀}").text = 참가 ? 표시 : AI자리 ? "준비 완료" : "입장 대기";
+            글.style.color = 참가 || AI자리 ? (Color)전장입장.진영색들[참가색[팀]] : (Color)new Color32(230, 208, 180, 255);
+        }
+        타이틀루트.Q("host-rules").SetEnabled(호스트);
+        타이틀버튼("map-seed-reroll").style.display = 호스트 ? DisplayStyle.Flex : DisplayStyle.None;
+        타이틀루트.Q("hall-health").style.display = 호스트 ? DisplayStyle.Flex : DisplayStyle.None;
+        타이틀루트.Q("peace-time").style.display = 호스트 ? DisplayStyle.Flex : DisplayStyle.None;
+        타이틀루트.Q("room-seats").style.display = 호스트 ? DisplayStyle.Flex : DisplayStyle.None;
+        if (호스트)
+        {
+            제목글("room-seat-count").text = $"플레이어 자리  {방자리수} / {전장규칙.최대진영수}";
+            타이틀버튼("room-seat-remove").SetEnabled(연결.자리수변경가능(방자리수 - 1));
+            타이틀버튼("room-seat-add").SetEnabled(연결.자리수변경가능(방자리수 + 1));
+        }
         var 준비 = 타이틀버튼("room-ready");
         준비.text = 호스트 ? "게임 시작" : 내준비 ? "준비 취소" : "준비 완료";
-        준비.SetEnabled(호스트 ? 상대준비 || !연결.원격참가자있음(1) : 연결.연결됨);
+        준비.SetEnabled(호스트 ? 모든게스트준비() : 연결.연결됨 && 방내팀 >= 0);
         for (int i = 0; i < 전장입장.진영색들.Length; i++)
-            타이틀버튼($"color-{i}").SetEnabled(i != 참가색[1 - 팀] && i != 참가색[팀] && (호스트 || 연결.연결됨));
+        {
+            var 색버튼 = 타이틀버튼($"color-{i}");
+            bool 선택됨 = 방내팀 >= 0 && i == 참가색[방내팀];
+            색버튼.EnableInClassList("selected", 선택됨);
+            색버튼.SetEnabled(방내팀 >= 0 && !선택됨 && !사용중인색(i, 방내팀) && (호스트 || 연결.연결됨));
+        }
     }
 
     static bool 이름읽기(string 부호, out string 이름)
@@ -367,29 +450,55 @@ public sealed class 타이틀화면 : MonoBehaviour
         }
         while (연결.받기(out int 팀, out string 문장))
         {
-            if (팀 == -1 && 문장 is "L0" or "L1")
-            {
-                상대준비 = 문장 == "L1";
-                로비표시();
-                continue;
-            }
+            if (팀 != -1) continue;
             var 값 = 문장.Split(',');
-            if (팀 == -1 && 값.Length == 4 && 값[0] == "I" && 이름읽기(값[1], out var 호스트이름)
-                && int.TryParse(값[2], out int 호스트색) && int.TryParse(값[3], out int 게스트색)
-                && (uint)호스트색 < 전장입장.진영색들.Length && (uint)게스트색 < 전장입장.진영색들.Length)
+            if (값[0] == "I")
             {
-                참가이름[0] = 호스트이름;
-                참가색[0] = 호스트색;
-                참가색[1] = 게스트색;
-                타이틀방표시();
+                방상태읽기(값);
                 continue;
             }
-            if (팀 != -1 || 값.Length != 4 || 값[0] != "R"
-                || !int.TryParse(값[1], out int 내진영) || 내진영 is < 0 or > 1
-                || !준비읽기(값[2], out var 청) || !준비읽기(값[3], out var 적)) continue;
-            전장이동(내진영, 청, 적);
+            const int 시작머리길이 = 6;
+            if (값[0] != "R" || 값.Length is < 시작머리길이 + 2 or > 시작머리길이 + 전장규칙.최대진영수
+                || !int.TryParse(값[1], out int 내진영) || (uint)내진영 >= (uint)(값.Length - 시작머리길이)
+                || !전장지도설정.읽기(값, 2, out var 확정지도)) continue;
+            var 선택들 = new (왕직업, int)[값.Length - 시작머리길이];
+            bool 유효 = true;
+            for (int i = 0; i < 선택들.Length; i++) 유효 &= 준비읽기(값[i + 시작머리길이], out 선택들[i]);
+            if (!유효) continue;
+            로비지도 = 확정지도;
+            경기입장(내진영, 선택들, false);
             return;
         }
+    }
+
+    void 방상태읽기(string[] 값)
+    {
+        const int 머리길이 = 10;
+        if (값.Length != 머리길이 + 전장규칙.최대진영수 * 2
+            || !int.TryParse(값[1], out int 내자리) || (uint)내자리 >= 전장규칙.최대진영수
+            || !int.TryParse(값[5], out int 자리수) || 자리수 is < 참가연결.기본방인원 or > 전장규칙.최대진영수
+            || !int.TryParse(값[2], out int 참가) || (uint)참가 >= (1 << 자리수)
+            || !int.TryParse(값[3], out int 준비) || (준비 & 참가) != 준비
+            || (참가 & (1 << 내자리)) == 0 || 값[4] is not ("0" or "1")
+            || !전장지도설정.읽기(값, 6, out var 설정)) return;
+        var 이름들 = new string[참가이름.Length];
+        var 색들 = new int[참가색.Length];
+        for (int i = 0; i < 이름들.Length; i++)
+        {
+            if (!이름읽기(값[머리길이 + i * 2], out 이름들[i])
+                || !int.TryParse(값[머리길이 + i * 2 + 1], out 색들[i])
+                || (uint)색들[i] >= 전장입장.진영색들.Length) return;
+        }
+        방내팀 = 내자리;
+        방자리수 = 자리수;
+        참가마스크 = 참가;
+        준비마스크 = 준비;
+        호스트있는방 = 값[4] == "1";
+        로비지도 = 설정;
+        지도설정표시();
+        Array.Copy(이름들, 참가이름, 이름들.Length);
+        Array.Copy(색들, 참가색, 색들.Length);
+        타이틀방표시();
     }
 
     static string 준비부호((왕직업 직업, int 장착) 준비) => $"{(int)준비.직업}:{준비.장착}";
@@ -407,18 +516,31 @@ public sealed class 타이틀화면 : MonoBehaviour
 
     void 서버준비갱신()
     {
-        if (연결.방주인 && 연결.원격참가자번호(1) != 마지막게스트)
+        for (int 팀 = 연결.원격팀시작; 팀 < 연결.참가슬롯수; 팀++)
         {
-            마지막게스트 = 연결.원격참가자번호(1);
-            참가준비[1] = null;
-            참가이름[1] = "";
-            상대준비 = false;
+            var 접속번호 = 연결.원격참가자번호(팀);
+            if (접속번호 == 마지막게스트들[팀]) continue;
+            마지막게스트들[팀] = 접속번호;
+            참가준비[팀] = null;
+            참가이름[팀] = "";
+            int 비트 = 1 << 팀;
+            참가마스크 &= ~비트;
+            준비마스크 &= ~비트;
+            if (접속번호.HasValue)
+            {
+                if (!연결.방주인)
+                {
+                    int 색 = 팀;
+                    while (사용중인색(색, 팀)) 색 = (색 + 1) % 전장입장.진영색들.Length;
+                    참가색[팀] = 색;
+                }
+                참가마스크 |= 비트;
+            }
             로비상태전송 = true;
-            타이틀방표시();
         }
         while (연결.받기(out int 팀, out string 문장))
         {
-            if (팀 < 연결.원격팀시작 || 팀 >= 참가준비.Length || 문장.Length < 1) continue;
+            if (팀 < 연결.원격팀시작 || 팀 >= 연결.참가슬롯수 || !연결.원격참가자있음(팀) || 문장.Length < 1) continue;
             if (문장[0] == 'N' && 이름읽기(문장.Substring(1), out var 이름))
             {
                 참가이름[팀] = 이름;
@@ -426,7 +548,7 @@ public sealed class 타이틀화면 : MonoBehaviour
                 continue;
             }
             if (문장[0] == 'P' && int.TryParse(문장.Substring(1), out int 색) && (uint)색 < 전장입장.진영색들.Length
-                && 색 != 참가색[1 - 팀])
+                && !사용중인색(색, 팀))
             {
                 참가색[팀] = 색;
                 로비상태전송 = true;
@@ -436,42 +558,43 @@ public sealed class 타이틀화면 : MonoBehaviour
             if (문장 == "J-") 참가준비[팀] = null;
             else if (준비읽기(문장.Substring(1), out var 선택)) 참가준비[팀] = 선택;
             else continue;
+            if (참가준비[팀].HasValue) 준비마스크 |= 1 << 팀;
+            else 준비마스크 &= ~(1 << 팀);
             로비상태전송 = true;
         }
-        if (!연결.연결됨) return;
-
-        if (참가준비[0].HasValue && 참가준비[1].HasValue)
+        if (연결.전용서버 && 준비마스크 == (1 << 연결.참가슬롯수) - 1)
         {
-            전장시작전송();
+            전장시작전송(연결.열린자리수);
             return;
         }
         if (!로비상태전송) return;
         로비상태전송 = false;
-        for (int 팀 = 연결.원격팀시작; 팀 < 참가준비.Length; 팀++)
+        var 참가정보 = new string[참가이름.Length * 2];
+        for (int 팀 = 0; 팀 < 참가이름.Length; 팀++)
         {
-            연결.팀에보내기(팀, 참가준비[1 - 팀].HasValue || 연결.방주인 ? "L1" : "L0");
-            연결.팀에보내기(팀, $"I,{이름부호(참가이름[0])},{참가색[0]},{참가색[1]}");
+            참가정보[팀 * 2] = 이름부호(참가이름[팀]);
+            참가정보[팀 * 2 + 1] = 참가색[팀].ToString();
         }
-        if (!연결.방주인) return;
-        상대준비 = 참가준비[1].HasValue;
-        로비표시();
+        string 목록 = string.Join(",", 참가정보);
+        for (int 팀 = 연결.원격팀시작; 팀 < 연결.참가슬롯수; 팀++)
+            if (연결.원격참가자있음(팀))
+                연결.팀에보내기(팀, $"I,{팀},{참가마스크},{준비마스크},{(연결.방주인 ? 1 : 0)},{연결.열린자리수},{로비지도.부호},{목록}");
+        if (연결.방주인) 로비표시();
     }
 
     void 준비전환()
     {
-        if (연결 == null || (!연결.방주인 && !연결.연결됨) || 이동중) return;
+        if (연결 == null || 방내팀 < 0 || (!연결.방주인 && !연결.연결됨) || 이동중) return;
         효과음재생(클릭효과음);
         if (연결.방주인)
         {
-            if (연결.원격참가자있음(1) && !참가준비[1].HasValue) return;
-            참가준비[0] = (고른직업, 장착구성);
-            if (!연결.원격참가자있음(1))
+            for (int 팀 = 연결.원격팀시작; 팀 < 연결.열린자리수; 팀++)
             {
-                참가이름[1] = "AI1";
-                연결.경기시작();
-                전장이동(0, 참가준비[0].Value, (왕직업.아처, 왕직업목록.기본장착), AI상대: true);
+                if (!연결.원격참가자있음(팀)) continue;
+                if (!참가준비[팀].HasValue || 마지막게스트들[팀] != 연결.원격참가자번호(팀)) return;
             }
-            else 전장시작전송();
+            참가준비[0] = (고른직업, 장착구성);
+            전장시작전송(연결.열린자리수);
             return;
         }
         준비기록(!내준비);
@@ -492,24 +615,35 @@ public sealed class 타이틀화면 : MonoBehaviour
     void 로비표시()
     {
         if (준비버튼글 != null) 준비버튼글.text = 내준비 ? "준비 취소" : "준비 완료";
-        string 내상태 = 내준비 ? "준비 완료" : "준비 중";
-        string 상대상태 = 연결.방주인 && !연결.연결됨 ? "입장 대기" : 상대준비 ? "준비 완료" : "준비 중";
-        방상태.text = $"코드 {연결.코드} · 나 {내상태} · 상대 {상대상태}";
+        방상태.text = 내준비 ? "준비 완료" : "준비 중";
         타이틀방표시();
     }
 
-    void 전장시작전송()
+    void 전장시작전송(int 인원)
     {
-        var 청록 = 참가준비[0].Value;
-        var 적색 = 참가준비[1].Value;
-        for (int 팀 = 연결.원격팀시작; 팀 < 참가준비.Length; 팀++)
+        지도설정변경(확정: true);
+        int AI팀들 = 0;
+        var 선택들 = new (왕직업 직업, int 장착)[인원];
+        for (int 팀 = 0; 팀 < 인원; 팀++)
         {
-            if (연결.팀에보내기(팀, $"R,{팀},{준비부호(청록)},{준비부호(적색)}")) continue;
+            if (팀 < 연결.원격팀시작 || 연결.원격참가자있음(팀))
+            {
+                선택들[팀] = 참가준비[팀].Value;
+                continue;
+            }
+            AI팀들 |= 1 << 팀;
+            참가이름[팀] = $"AI{팀}";
+            선택들[팀] = (왕직업.아처, 왕직업목록.기본장착);
+        }
+        string 직업목록 = string.Join(",", Array.ConvertAll(선택들, 준비부호));
+        for (int 팀 = 연결.원격팀시작; 팀 < 인원; 팀++)
+        {
+            if ((AI팀들 & (1 << 팀)) != 0 || 연결.팀에보내기(팀, $"R,{팀},{로비지도.부호},{직업목록}")) continue;
             방취소("전장 시작 정보를 전달하지 못했습니다.");
             return;
         }
         연결.경기시작();
-        전장이동(연결.방주인 ? 0 : -1, 청록, 적색);
+        경기입장(연결.방주인 ? 0 : -1, 선택들, true, AI팀들: AI팀들);
     }
 
     void 연습전시작(bool 디버그)
@@ -520,23 +654,64 @@ public sealed class 타이틀화면 : MonoBehaviour
         전장이동(0, (고른직업, 장착구성), (상대, 왕직업목록.기본장착), 디버그연습전: 디버그);
     }
 
-    void 전장이동(int 팀, (왕직업 직업, int 장착) 청록, (왕직업 직업, int 장착) 적색, bool 디버그연습전 = false, bool AI상대 = false)
+    void 전장이동(int 팀, (왕직업 직업, int 장착) 청록, (왕직업 직업, int 장착) 적색, bool 디버그연습전 = false)
+        => 경기입장(팀, new[] { 청록, 적색 }, false, 디버그연습전);
+
+    void 경기입장(int 팀, (왕직업 직업, int 장착)[] 선택들, bool 서버입장, bool 디버그연습전 = false, int AI팀들 = 0)
     {
         if (이동중) return;
         이동중 = true;
         전장입장.대기 = new 전장입장
         {
-            연결 = 연결, 청록직업 = 청록.직업, 적색직업 = 적색.직업,
-            청록장착 = 청록.장착, 적색장착 = 적색.장착, 내팀 = 팀,
+            연결 = 연결, 참가직업들 = 선택들, 내팀 = 팀,
             디버그연습전 = 디버그연습전 && 연결 == null,
-            닉네임들 = (string[])참가이름.Clone(), 색들 = (int[])참가색.Clone(), AI상대 = AI상대,
-            자원생성률 = 방설정값("resource-scale", 100),
-            회관체력률 = 방설정값("hall-scale", 100),
-            보호시간 = 방설정값("peace-time", 0) * 60,
-            지도크기 = 방설정값("map-scale", 100)
+            닉네임들 = 서버입장 ? 참가이름[..선택들.Length] : null,
+            색들 = 서버입장 ? 참가색[..선택들.Length] : null, AI팀마스크 = AI팀들,
+            지도설정 = 연결 == null ? 전장지도설정.기본 : 로비지도,
+            회관체력 = 방설정값("hall-health", 전장규칙.기본회관체력),
+            보호시간 = 방설정값("peace-time", 0) * 60
         };
         연결 = null;
         SceneManager.LoadScene("Main");
+    }
+
+    void 지도설정변경(bool 확정 = false)
+    {
+        if (연결?.방주인 != true || 이동중 || 타이틀루트 == null) return;
+        var 시드칸 = 타이틀루트.Q<TextField>("map-seed");
+        if (!int.TryParse(시드칸.value, out int 시드))
+        {
+            시드 = 로비지도.시드;
+            if (확정) 시드칸.SetValueWithoutNotify(시드.ToString());
+        }
+        int 값(string 이름, int 기본값) => 확정 ? 방설정값(이름, 기본값) : 타이틀루트.Q<SliderInt>(이름).value;
+        로비지도 = 전장지도설정.제한(값("map-width", 로비지도.너비), 값("resource-count", 로비지도.원천수),
+            시드, 값("trial-count", 로비지도.시련수));
+        지도설정표시(시드반영: 확정);
+        로비상태전송 = true;
+    }
+
+    void 지도설정표시(bool 시드반영 = true)
+    {
+        if (타이틀루트 == null) return;
+        타이틀루트.Q<SliderInt>("map-width").SetValueWithoutNotify(로비지도.너비);
+        var 자원 = 타이틀루트.Q<SliderInt>("resource-count");
+        var 시련 = 타이틀루트.Q<SliderInt>("trial-count");
+        자원.SetValueWithoutNotify(로비지도.원천수);
+        자원.highValue = 전장지도설정.최대원천수(로비지도.너비);
+        자원.SetValueWithoutNotify(로비지도.원천수);
+        시련.SetValueWithoutNotify(로비지도.시련수);
+        시련.highValue = 전장지도설정.최대시련수(로비지도.너비);
+        시련.SetValueWithoutNotify(로비지도.시련수);
+        if (시드반영) 타이틀루트.Q<TextField>("map-seed").SetValueWithoutNotify(로비지도.시드.ToString());
+    }
+
+    void 방설정준비(string 이름, int 최소, int 최대, int 기본값)
+    {
+        var 슬라이더 = 타이틀루트.Q<SliderInt>(이름);
+        슬라이더.highValue = 최대;
+        슬라이더.lowValue = 최소;
+        슬라이더.SetValueWithoutNotify(기본값);
     }
 
     int 방설정값(string 이름, int 기본값)
@@ -592,7 +767,11 @@ public sealed class 타이틀화면 : MonoBehaviour
     {
         if (타이틀문장 == null) return;
         if (타이틀카메라 != null)
-            타이틀문장.transform.position = 타이틀카메라.ViewportToWorldPoint(new Vector3(.75f + 아바타옆이동, .47f, 10));
+        {
+            var 선택중심 = (이전직업.transform.position + 다음직업.transform.position) * .5f;
+            float 가로 = 타이틀카메라.WorldToViewportPoint(선택중심).x;
+            타이틀문장.transform.position = 타이틀카메라.ViewportToWorldPoint(new Vector3(가로 + 아바타옆이동, .47f, 10));
+        }
         if (아바타대기?.Length == 120)
         {
             int 프레임 = (int)((Time.unscaledTime - 아바타대기시작) * 12.5f) % 15;
@@ -745,7 +924,16 @@ public sealed class 타이틀화면 : MonoBehaviour
                     멀티시작버튼.interactable = 연결.방주인 || 연결.연결됨;
                 }
                 준비전달대기 = 이름전달대기 = !연결.방주인;
-                참가이름[연결.방주인 ? 0 : 1] = 닉네임;
+                호스트있는방 = 연결.방주인;
+                if (연결.방주인)
+                {
+                    로비지도 = 전장지도설정.기본;
+                    지도설정표시();
+                    방내팀 = 0;
+                    방자리수 = 연결.열린자리수;
+                    참가마스크 = 1;
+                    참가이름[0] = 닉네임;
+                }
                 로비상태전송 = 연결.방주인;
                 로비표시();
             }
@@ -783,11 +971,14 @@ public sealed class 타이틀화면 : MonoBehaviour
     {
         if (연결?.방주인 == true) 참가코드.text = "";
         연결정리();
-        준비전달대기 = 내준비 = 상대준비 = 로비상태전송 = false;
+        준비전달대기 = 내준비 = 로비상태전송 = 호스트있는방 = false;
         Array.Clear(참가준비, 0, 참가준비.Length);
         Array.Clear(참가이름, 0, 참가이름.Length);
-        참가색[0] = 0; 참가색[1] = 1;
-        마지막게스트 = null;
+        for (int 팀 = 0; 팀 < 참가색.Length; 팀++) 참가색[팀] = 팀;
+        Array.Clear(마지막게스트들, 0, 마지막게스트들.Length);
+        방내팀 = -1;
+        방자리수 = 참가연결.기본방인원;
+        참가마스크 = 준비마스크 = 0;
         이름전달대기 = false;
         if (전장입장.서버빌드)
         {

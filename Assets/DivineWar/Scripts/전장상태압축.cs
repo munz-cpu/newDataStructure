@@ -5,8 +5,8 @@ using System.Text;
 
 public static class 전장상태압축
 {
-    // Allow the fully occupied battlefield and 64 skill zones before compression.
-    public const int 최대원본길이 = 688 * 1024;
+    // Allow four fully occupied armies and the active skill zones before compression.
+    public const int 최대원본길이 = 1536 * 1024;
     public const int 최대압축길이 = 최대원본길이 + 1024;
     static readonly UTF8Encoding 인코딩 = new(false, true);
 

@@ -182,10 +182,10 @@ public static class TrainingQueueChecks
             {
                 var source = UnityEngine.Object.FindFirstObjectByType<신들의전쟁>();
                 var renderers = (SpriteRenderer[])typeof(신들의전쟁).GetField("슬롯", Private).GetValue(source);
-                Require(renderers.Length == 전장규칙.울타리시작칸
+                Require(renderers.Length == 전장규칙.진영칸 * 2
                     || Application.isPlaying && renderers.Length == 전장규칙.전체칸, "Authored unit slot count incorrect");
                 var unique = new HashSet<SpriteRenderer>();
-                for (int i = 0; i < 전장규칙.울타리시작칸; i++)
+                for (int i = 0; i < 전장규칙.진영칸 * 2; i++)
                     Require(renderers[i] != null && renderers[i].sprite != null && unique.Add(renderers[i]), "Missing or duplicate renderer");
             });
             Results.Add("ALL PASSED");
