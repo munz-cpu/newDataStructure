@@ -53,7 +53,7 @@
     <ui:Label name="king-name-1" picking-mode="Ignore" style="display: none; position: absolute; width: 220px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 15px; text-shadow: 0 2px 2px black;" />
     <ui:Label name="king-name-2" picking-mode="Ignore" style="display: none; position: absolute; width: 220px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 15px; text-shadow: 0 2px 2px black;" />
     <ui:Label name="king-name-3" picking-mode="Ignore" style="display: none; position: absolute; width: 220px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 15px; text-shadow: 0 2px 2px black;" />
-    <ui:Label name="minimap-coordinates" picking-mode="Ignore" style="position: absolute; height: 20px; -unity-text-align: middle-center; font-size: 13px; color: white; text-shadow: 0 1px 2px black;" />
+    <ui:Label name="minimap-coordinates" picking-mode="Ignore" style="position: absolute; height: 20px; margin: 0; padding: 0; -unity-text-align: middle-right; font-size: 13px; color: white; text-shadow: 0 1px 2px black;" />
     <ui:Label name="network-latency" class="network-latency" picking-mode="Ignore" />
     <ui:VisualElement name="battle-status-strip" class="battle-status-strip" picking-mode="Ignore" style="display: none;">
         <ui:VisualElement name="status-skill-1" class="battle-status-slot" style="display: none;">

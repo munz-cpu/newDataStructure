@@ -229,9 +229,14 @@ public sealed class 타이틀화면 : MonoBehaviour
         foreach (string 이름 in new[] { "multiplayer-panel", "join-panel", "settings-panel" })
             타이틀루트.Q(이름).style.display = 이름 == 선택 ? DisplayStyle.Flex : DisplayStyle.None;
         타이틀루트.Q("dialog").style.display = 선택 == null ? DisplayStyle.None : DisplayStyle.Flex;
-        메뉴카드.interactable = 선택 == null;
-        메뉴카드.blocksRaycasts = 선택 == null;
-        주메뉴활성갱신(선택 == null);
+        bool 팝업닫힘 = 선택 == null;
+        메뉴카드.interactable = 팝업닫힘;
+        메뉴카드.blocksRaycasts = 팝업닫힘;
+        이전직업.interactable = 팝업닫힘;
+        다음직업.interactable = 팝업닫힘;
+        foreach (var 버튼 in 스킬칸버튼) 버튼.interactable = 팝업닫힘;
+        foreach (var 버튼 in 스킬후보버튼) 버튼.interactable = 팝업닫힘;
+        주메뉴활성갱신(팝업닫힘);
         if (선택 == "join-panel") 타이틀루트.Q<TextField>("join-code").Focus();
     }
 
@@ -941,7 +946,15 @@ public sealed class 타이틀화면 : MonoBehaviour
         catch (Exception 오류)
         {
             if (시도.IsCancellationRequested) return;
-            Debug.LogWarning($"방 연결 실패 ({오류.GetType().Name})");
+            string 작업 = 방생성 || 전장입장.서버빌드 ? "방 생성" : "방 참가";
+            var 진단 = new System.Text.StringBuilder($"{작업} 실패");
+            for (var 원인 = 오류; 원인 != null; 원인 = 원인.InnerException)
+            {
+                진단.Append(" → ").Append(원인.GetType().Name);
+                if (원인 is SessionException 세션오류) 진단.Append('/').Append(세션오류.Error);
+                if (원인 is Unity.Services.Core.RequestFailedException 요청오류) 진단.Append('/').Append(요청오류.ErrorCode);
+            }
+            Debug.LogWarning(진단.ToString());
             방취소(방생성 ? "방을 생성할 수 없습니다. 연결을 확인하고 다시 시도해 주세요." : 오류안내(오류));
         }
         finally
@@ -962,6 +975,8 @@ public sealed class 타이틀화면 : MonoBehaviour
                 return "참가 코드를 다시 확인해 주세요.";
             if (원인 is SessionException { Error: SessionError.SessionNotFound or SessionError.SessionDeleted })
                 return "방을 찾을 수 없습니다. 코드를 확인해 주세요.";
+            if (원인 is SessionException { Error: SessionError.SessionConflict })
+                return "방 참가 요청이 충돌했습니다. 잠시 후 다시 시도해 주세요.";
             if (원인 is InvalidOperationException { Message: "상대와 게임 버전이 다릅니다." }) return 원인.Message;
         }
         return "온라인 방에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도해 주세요.";

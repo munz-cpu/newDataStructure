@@ -24,6 +24,9 @@ public sealed class 참가연결 : IDisposable
     const uint 최대미확인전송 = 4;
     static readonly SemaphoreSlim 세션차례 = new(1, 1);
     static readonly UTF8Encoding 인코딩 = new(false, true);
+#if (UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN) && !DIVINEWAR_LOCAL_QA
+    static string 자동인증프로필;
+#endif
 
     sealed class 참가자
     {
@@ -168,6 +171,9 @@ public sealed class 참가연결 : IDisposable
                 if (!string.IsNullOrWhiteSpace(환경)) 옵션.SetEnvironmentName(환경.Trim());
 #endif
                 string 프로필 = Environment.GetEnvironmentVariable("DIVINEWAR_UGS_PROFILE");
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+                if (string.IsNullOrEmpty(프로필)) 프로필 = 같은PC인증프로필();
+#endif
                 if (!string.IsNullOrEmpty(프로필)) 옵션.SetProfile(프로필);
                 await UnityServices.InitializeAsync(옵션);
             }
@@ -215,6 +221,35 @@ public sealed class 참가연결 : IDisposable
             throw;
         }
     }
+
+#if (UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN) && !DIVINEWAR_LOCAL_QA
+    static string 같은PC인증프로필()
+    {
+        if (자동인증프로필 != null) return 자동인증프로필;
+
+        for (int 번호 = 1; ; 번호++)
+        {
+            string 프로필 = 번호 == 1 ? "default" : $"divinewar-local-{번호}";
+            var 예약 = new Mutex(false, $"DivineWar.{Application.cloudProjectId}.{프로필}", out bool 확보);
+            if (!확보)
+            {
+                예약.Dispose();
+                continue;
+            }
+
+            // 방을 나간 뒤에도 UGS 로그인은 유지되므로 프로필은 게임을 종료할 때 반환한다.
+            Application.quitting += 프로필반환;
+            return 자동인증프로필 = 프로필;
+
+            void 프로필반환()
+            {
+                Application.quitting -= 프로필반환;
+                예약.Dispose();
+                자동인증프로필 = null;
+            }
+        }
+    }
+#endif
 
 #if DIVINEWAR_LOCAL_QA
     static void 로컬시험시작(참가연결 연결, string 코드)

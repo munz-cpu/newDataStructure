@@ -2462,7 +2462,10 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         {
             동작.공격여운 = Mathf.Max(0, 동작.공격여운 - 초);
             동작.피격여운 = 피격 ? 피격길이 : Mathf.Max(0, 동작.피격여운 - 초);
-            if (이동.sqrMagnitude > .000001f)
+            bool 이동중 = 이동.sqrMagnitude > .000001f;
+            bool 방패병걷기 = 병사.병과 == 병과.방패병 && 이동중;
+            if (방패병걷기) 동작.공격여운 = 0;
+            if (이동중)
             {
                 if (동작.이동여운 <= 0) 동작.걷기거리 = 0;
                 동작.이동여운 = 규칙 != null ? .12f : Mathf.Max(.16f, 최근상태간격 * 1.6f);
@@ -2471,7 +2474,8 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
             }
             else 동작.이동여운 = Mathf.Max(0, 동작.이동여운 - 초);
 
-            if (병사.공격순번 != 동작.이전공격순번 || 병사.공격대기 > 0 && 병사.공격대기 > 동작.이전공격대기 + .12f)
+            if (!방패병걷기 && (병사.공격순번 != 동작.이전공격순번
+                || 병사.공격대기 > 0 && 병사.공격대기 > 동작.이전공격대기 + .12f))
             {
                 동작.공격여운 = 공격길이;
                 if ((uint)병사.표적 < (uint)상태.대상들.Length && 상태.대상들[병사.표적] is { } 적)
@@ -2764,8 +2768,9 @@ public sealed partial class 신들의전쟁 : MonoBehaviour
         지도.style.top = 범위.y;
         지도.style.width = 범위.width;
         지도.style.height = 범위.height;
-        float 좌표너비 = Mathf.Min(160, 틀.width);
-        미니맵좌표.style.left = Mathf.Max(0, 틀.x - 좌표너비 - 8);
+        float 좌표오른쪽 = Mathf.Max(0, 틀.x - 8);
+        float 좌표너비 = Mathf.Min(160, 좌표오른쪽);
+        미니맵좌표.style.left = 좌표오른쪽 - 좌표너비;
         미니맵좌표.style.top = 틀.yMax - 20;
         미니맵좌표.style.width = 좌표너비;
     }
